@@ -44,7 +44,35 @@ document.getElementById("cartButton").addEventListener("click",()=>document.getE
 document.getElementById("closeCart").addEventListener("click",()=>document.getElementById("cartPanel").classList.add("hidden"));
 document.getElementById("cartPanel").addEventListener("click",e=>{if(e.target.id==="cartPanel")e.currentTarget.classList.add("hidden")});
 document.getElementById("checkoutButton").addEventListener("click",()=>showToast("Checkout is not connected in this demo."));
-renderCategories();renderProducts();saveCart();
+renderCategories();async function loadProducts(){
+  const { data, error } = await supabase
+    .from("products")
+    .select("*");
+
+  if(error){
+    console.error(error);
+    showToast("Could not load products");
+    return;
+  }
+
+  if(data && data.length){
+    products.length = 0;
+    data.forEach(p => products.push({
+      id: p.id,
+      name: p.name,
+      category: p.category_id || "Other",
+      seller: "Founders Seller",
+      price: Number(p.price_ugx),
+      source: "Founders Market",
+      image: p.image || ""
+    }));
+    renderCategories();
+    renderProducts();
+  }
+}
+
+loadProducts();
+saveCart();();
 const SUPABASE_URL = "https://tvcudegehieddykfiuti.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg";
