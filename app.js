@@ -45,4 +45,11 @@ document.getElementById("closeCart").addEventListener("click",()=>document.getEl
 document.getElementById("cartPanel").addEventListener("click",e=>{if(e.target.id==="cartPanel")e.currentTarget.classList.add("hidden")});
 document.getElementById("checkoutButton").addEventListener("click",()=>showToast("Checkout is not connected in this demo."));
 renderCategories();renderProducts();saveCart();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const SUPABASE_URL = "https://tvcudegehieddykfiuti.supabase.co";
+
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
