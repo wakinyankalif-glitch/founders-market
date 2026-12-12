@@ -71,7 +71,7 @@ renderCategories();async function loadProducts(){
   }
 }
 
-loadProducts();
+
 saveCart();();
 const SUPABASE_URL = "https://tvcudegehieddykfiuti.supabase.co";
 
@@ -80,4 +80,5 @@ const SUPABASE_KEY = "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg";
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
+ );,loadProducts();
 );if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
