@@ -47,7 +47,7 @@ document.getElementById("checkoutButton").addEventListener("click",()=>showToast
 renderCategories();renderProducts();saveCart();
 const SUPABASE_URL = "https://tvcudegehieddykfiuti.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA";
+const SUPABASE_KEY = "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg";
 
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
