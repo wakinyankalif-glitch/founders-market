@@ -141,11 +141,12 @@ if (error) {
   return;
 }
 
-grid.innerHTML = `
+   grid.innerHTML = `
   <div style="padding:20px;color:green">
     SUPABASE CONNECTED.
     PRODUCTS RECEIVED: ${(data || []).length}
   </div>
+`;
 `;
 console.log("SUPABASE DATA:", data);
 console.log("SUPABASE ERROR:", error);
