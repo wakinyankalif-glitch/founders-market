@@ -131,11 +131,21 @@ async function loadProducts() {
     .from("products")
     .select("*");
 
-  if (error) {
-    console.error("Product loading error:", error);
-    showToast("Could not load products");
-    return;
-  }
+if (error) {
+  grid.innerHTML = `
+    <div style="color:red;padding:20px">
+      SUPABASE ERROR: ${error.message}
+    </div>
+  `;
+  return;
+}
+
+grid.innerHTML = `
+  <div style="padding:20px;color:green">
+    SUPABASE CONNECTED.
+    PRODUCTS RECEIVED: ${(data || []).length}
+  </div>
+`;
 console.log("SUPABASE DATA:", data);
 console.log("SUPABASE ERROR:", error);
   products = (data || []).map(p => ({
