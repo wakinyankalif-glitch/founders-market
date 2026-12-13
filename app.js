@@ -5,6 +5,7 @@
 const SUPABASE_URL = "https://tvcudegehieddykfiuti.supabase.co";
 const SUPABASE_KEY = "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA";
 
+
 const grid = document.getElementById("productGrid");
 const categoriesEl = document.getElementById("categories");
 const searchInput = document.getElementById("searchInput");
@@ -13,40 +14,32 @@ const resultCount = document.getElementById("resultCount");
 
 let activeCategory = "All";
 let allProducts = [];
-async function loadProducts() {
-  if (!grid) {
-    console.error("Product grid not found in index.html");
-    return;
-  }
-// Continue to display products below
 
-  try {
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/products?select=*`,
-      {
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`
-        }
-      }
-    );
+const categoryOptions = [
+  { name: "All", id: "All" },
+  { name: "Electronics", id: "2b948692-2365-416c-92a6-8546983e0942" },
+  { name: "Home & Furniture", id: "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a" },
+  { name: "Beauty", id: "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2" },
+  { name: "Food", id: "feb7d243-6646-4acf-bb4d-b587f24e1799" }
+];
 
-    if (!response.ok) {
-      throw new Error(await response.text());
-    }
+function renderCategories() {
+  categoriesEl.innerHTML = categoryOptions.map(category => `
+    <button class="category-button"
+      data-category="${category.id}">
+      ${category.name}
+    </button>
+  `).join("");
 
-const data = await response.json();
-console.log("SUPABASE DATA:", data);
-console.log("PRODUCT COUNT:", data.length);
-grid.innerHTML = "<h2>DATABASE TEST: " + data.length + " products received</h2>";
-allProducts = data.filter(
-  product => String(product["Active"]).toLowerCase() === "active"
-);
+  categoriesEl.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+      renderProducts();
+    });
+  });
+}
 
-
-  
-
-    function renderProducts() {
+function renderProducts() {
   let filtered = [...allProducts];
 
   if (activeCategory !== "All") {
@@ -55,20 +48,22 @@ allProducts = data.filter(
     );
   }
 
-  const search = searchInput.value.toLowerCase();
+  const search = searchInput.value.toLowerCase().trim();
 
   if (search) {
     filtered = filtered.filter(product =>
-      String(product["Fashion"] || "").toLowerCase().includes(search)
+      String(product["Fashion"] || "").toLowerCase().includes(search) ||
+      String(product["The Founders sample products"] || "")
+        .toLowerCase().includes(search)
     );
   }
 
   if (sortSelect.value === "low") {
-    filtered.sort((a, b) => a.price_ugx - b.price_ugx);
+    filtered.sort((a, b) => Number(a.price_ugx) - Number(b.price_ugx));
   }
 
   if (sortSelect.value === "high") {
-    filtered.sort((a, b) => b.price_ugx - a.price_ugx);
+    filtered.sort((a, b) => Number(b.price_ugx) - Number(a.price_ugx));
   }
 
   resultCount.textContent = filtered.length + " products";
@@ -93,31 +88,49 @@ allProducts = data.filter(
       </div>
     </div>
   `).join("");
+}
+
+async function loadProducts() {
+  if (!grid) {
+    console.error("Product grid not found");
+    return;
+  }
+
+  grid.innerHTML = "<p>Loading products...</p>";
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/products?select=*`,
+      {
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
     }
-    const categoryOptions = [
-  { name: "All", id: "All" },
-  { name: "Electronics", id: "2b948692-2365-416c-92a6-8546983e0942" },
-  { name: "Home & Furniture", id: "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a" },
-  { name: "Beauty", id: "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2" },
-  { name: "Food", id: "feb7d243-6646-4acf-bb4d-b587f24e1799" }
-];
 
-categoriesEl.innerHTML = categoryOptions.map(category => `
-  <button class="category-button" data-category="${category.id}">
-    ${category.name}
-  </button>
-`).join("");
+    const data = await response.json();
 
-categoriesEl.querySelectorAll("button").forEach(button => {
-  button.addEventListener("click", () => {
-    activeCategory = button.dataset.category;
+    allProducts = data.filter(product =>
+      String(product["Active"]).toLowerCase() === "active"
+    );
+
+    renderCategories();
     renderProducts();
-  });
-});
+
+  } catch (error) {
+    console.error("Product loading error:", error);
+    grid.innerHTML =
+      "<p>Could not load products. Please try again.</p>";
+  }
+}
 
 searchInput.addEventListener("input", renderProducts);
 sortSelect.addEventListener("change", renderProducts);
 
-renderProducts();
-} catch (error) {
 loadProducts();
+
