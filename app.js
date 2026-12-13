@@ -51,7 +51,7 @@ allProducts = data.filter(
 
   if (activeCategory !== "All") {
     filtered = filtered.filter(
-      product => product.category === activeCategory
+      product => product.category_id === activeCategory
     );
   }
 
