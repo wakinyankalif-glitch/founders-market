@@ -12,7 +12,7 @@ async function loadProducts() {
     console.error("Product grid not found in index.html");
     return;
   }
-alert("Supabase received " + data.length + " products");
+// Continue to display products below
 
   try {
     const response = await fetch(
