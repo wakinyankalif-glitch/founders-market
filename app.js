@@ -126,36 +126,32 @@ function renderProducts() {
 }
 
 
+
 // LOAD REAL PRODUCTS FROM SUPABASE
 async function loadProducts() {
   const { data, error } = await supabase
     .from("products")
     .select("*");
-grid.innerHTML = `
-  <div style="padding:20px;background:#eee;color:#111">
-    <h3>SUPABASE TEST</h3>
-    <p>Error: ${error ? error.message : "None"}</p>
-    <p>Products received: ${(data || []).length}</p>
-    <pre>${JSON.stringify(data, null, 2)}</pre>
-  </div>
-`;
-if (error) {
+
+  if (error) {
+    grid.innerHTML = `
+      <div style="color:red;padding:20px">
+        SUPABASE ERROR: ${error.message}
+      </div>
+    `;
+    console.error("SUPABASE ERROR:", error);
+    return;
+  }
+
   grid.innerHTML = `
-    <div style="color:red;padding:20px">
-      SUPABASE ERROR: ${error.message}
+    <div style="padding:20px;color:green">
+      SUPABASE CONNECTED.
+      PRODUCTS RECEIVED: ${(data || []).length}
     </div>
   `;
-  return;
-}
 
-   grid.innerHTML = `
-  <div style="padding:20px;color:green">
-    SUPABASE CONNECTED.
-    PRODUCTS RECEIVED: ${(data || []).length}
-  </div>
-`;
-`;
-console.log("SUPABASE DATA:", data);
+  console.log("PRODUCT DATA:", data);
+
 console.log("SUPABASE ERROR:", error);
   products = (data || []).map(p => ({
     id: p["Founders Sample Products"],
