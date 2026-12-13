@@ -151,8 +151,6 @@ async function loadProducts() {
   `;
 
   console.log("PRODUCT DATA:", data);
-
-console.log("SUPABASE ERROR:", error);
   products = (data || []).map(p => ({
     id: p["Founders Sample Products"],
     name: p["Fashion"],
