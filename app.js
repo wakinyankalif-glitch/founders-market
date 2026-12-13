@@ -15,7 +15,8 @@ const supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
+console.log("SUPABASE LIBRARY:", window.supabase);
+console.log("SUPABASE CLIENT:", supabase);
 
 // APPLICATION DATA
 let products = [];
