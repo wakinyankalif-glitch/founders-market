@@ -160,7 +160,7 @@ async function loadProducts() {
     price: Number(p.price_ugx),
     stock: Number(p.stock_quantity || 0),
     source: "Founders Market",
-    image: p["Image url"] || p.image_url || ""
+    image: p.image_url || ""
   }));
 
   categories = [
