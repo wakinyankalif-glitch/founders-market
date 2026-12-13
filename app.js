@@ -6,7 +6,13 @@ const SUPABASE_URL = "https://tvcudegehieddykfiuti.supabase.co";
 const SUPABASE_KEY = "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA";
 
 const grid = document.getElementById("productGrid");
+const categoriesEl = document.getElementById("categories");
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
+const resultCount = document.getElementById("resultCount");
 
+let activeCategory = "All";
+let allProducts = [];
 async function loadProducts() {
   if (!grid) {
     console.error("Product grid not found in index.html");
