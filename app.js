@@ -30,7 +30,8 @@ async function loadProducts() {
       throw new Error(await response.text());
     }
 
-    const data = await response.json();
+  const data = await response.json();
+grid.innerHTML = "<p>Supabase connected! Products received: " + data.length + "</p>";
 
     const products = data.filter(
       product =>
