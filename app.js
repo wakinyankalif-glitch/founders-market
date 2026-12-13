@@ -39,10 +39,7 @@ const products = data.filter(
 );
 
 
-    const products = data.filter(
-      product =>
-        String(product["Active"]).toLowerCase() === "active"
-    );
+  
 
     if (products.length === 0) {
       grid.innerHTML = "<p>No active products found.</p>";
