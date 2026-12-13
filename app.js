@@ -7,7 +7,7 @@
 // SUPABASE CONNECTION
 const SUPABASE_URL = "https://tvcudegehieddykfiuti.supabase.co";
 
-const SUPABASE_KEY = "YOUR_EXISTING_PUBLISHABLE_KEY";
+const SUPABASE_KEY == "JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA";";
 
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
