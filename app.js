@@ -185,7 +185,7 @@ return;
     </div>
   `;
 
-  console.log("PRODUCT DATA:", data);
+  
   products = (data || []).map(p => ({
     id: p["Founders Sample Products"],
     name: p["Fashion"],
