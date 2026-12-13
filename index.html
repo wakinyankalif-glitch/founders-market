@@ -3,22 +3,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111827">
-  <meta name="description" content="FOUNDERS MARKET — Shop trusted Ugandan businesses in one place.">
+  <meta name="description" content="FOUNDERS MARKET - Shop trusted Ugandan businesses.">
   <title>FOUNDERS MARKET</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Founders Market home">
+    <a class="brand" href="#">
       <span class="brand-mark">F</span>
-      <span>FOUNDERS <b>MARKET</b><small>AFRICA SHOPS HERE.</small></span>
+      <span>FOUNDERS <b>MARKET</b>
+        <small>AFRICA SHOPS HERE.</small>
+      </span>
     </a>
-    <button id="cartButton" class="cart-button" aria-label="Open cart">
+    <button id="cartButton" class="cart-button">
       Cart <span id="cartCount">0</span>
     </button>
   </header>
@@ -27,30 +27,24 @@
     <section class="hero">
       <p class="eyebrow">THE FOUNDERS GROUP PRESENTS</p>
       <h1>Everything you need.<br><em>One marketplace.</em></h1>
-      <p>Discover products from trusted Ugandan businesses and the Founders store.</p>
+      <p>Discover products from trusted Ugandan businesses.</p>
       <a href="#shop" class="primary-link">Explore products</a>
     </section>
 
-    <section class="trust-row" aria-label="Marketplace benefits">
-      <span>✓ Local sellers</span>
-      <span>✓ Clear prices</span>
-      <span>✓ Support when you need it</span>
-    </section>
-
-    <section id="shop" class="shop-section">
+    <section class="shop-section" id="shop">
       <div class="section-heading">
         <div>
           <p class="eyebrow">SHOP FOUNDERS MARKET</p>
-          <h2>Find your next essential</h2>
+          <h2>Discover products</h2>
         </div>
       </div>
 
-      <label class="search-wrap">
-        <span>⌕</span>
-        <input id="searchInput" type="search"
-          placeholder="Search products or shops..."
-          aria-label="Search products">
-      </label>
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search products or shops..."
+        aria-label="Search products"
+      >
 
       <div id="categories" class="category-list"></div>
 
@@ -65,52 +59,43 @@
 
       <div id="productGrid" class="product-grid"></div>
     </section>
-
-    <section class="seller-callout">
-      <div>
-        <p class="eyebrow">GROW WITH US</p>
-        <h2>Have a business?</h2>
-        <p>Bring your products to a growing Ugandan marketplace.</p>
-      </div>
-      <a href="mailto:sellers@foundersmarket.africa?subject=Seller%20application"
-        class="secondary-link">Become a seller</a>
-    </section>
   </main>
 
   <footer>
     <strong>FOUNDERS MARKET</strong>
-    <span>A business of The Founders Group</span>
-    <small>real founders market</small>
+    <p>A business of The Founders Group</p>
   </footer>
 
-  <div id="cartPanel" class="drawer hidden"
-    role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div id="cartPanel" class="drawer hidden">
     <div class="drawer-card">
       <div class="drawer-head">
-        <h2 id="cartTitle">Your cart</h2>
-        <button id="closeCart" class="icon-button"
-          aria-label="Close cart">×</button>
+        <h2>Your cart</h2>
+        <button id="closeCart" class="icon-button">×</button>
       </div>
       <div id="cartItems"></div>
       <div class="cart-total">
         <span>Subtotal</span>
         <strong id="cartTotal">UGX 0</strong>
       </div>
-      <p class="notice">This is a demonstration checkout. Payments and order processing are not connected yet.</p>
-      <button id="checkoutButton" class="primary-button" disabled>
-        Checkout coming soon
+      <p class="notice">
+        Demonstration checkout. Payments and orders are not connected yet.
+      </p>
+      <button id="checkoutButton" class="primary-button">
+        Checkout
       </button>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status"></div>
+  <div id="toast" class="toast"></div>
 
-  <!-- Load Supabase first -->
+  <!-- Supabase library must load first -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- Then load the marketplace application once -->
+  <!-- Load the application once -->
   <script src="app.js"></script>
+
 </body>
 </html>
+
 
 
