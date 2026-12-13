@@ -28,8 +28,8 @@ function money(value) {
 }
 
 // 5. LOAD PRODUCTS FROM SUPABASE
-async function loadProducts() {
-  grid.innerHTML = "<p>Loading products...</p>";
+async function loadProducts(){
+  grid.innerHTML = "<p>Loading Founders Market products...</p>";
 
   try {
     const { data, error } = await supabase
@@ -38,29 +38,38 @@ async function loadProducts() {
 
     if (error) throw error;
 
-    products = (data || []).map(p => ({
-      id: p["Founders Sample Products"],
-      name: p["Fashion"],
-      description: p["The Founders sample products"] || "",
-      category: p.category_id || "Other",
-      seller: "Founders Store",
-      price: Number(p.price_ugx || 0),
-      stock: Number(p.stock_quantity || 0),
-      source: "Founders Market",
-      image: p.image_url || ""
-    }));
+    const categoryNames = {
+      "2b948692-2365-416c-92a6-8546983e0942": "Electronics",
+      "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a": "Home & Furniture",
+      "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2": "Beauty",
+      "feb7d243-6646-4acf-bb4d-b587f24e1799": "Food"
+    };
 
-    console.log("Products received:", products.length);
+    products = (data || [])
+      .filter(p => String(p["Active"]).toLowerCase() === "active")
+      .map(p => ({
+        id: p["Founders Sample Products"],
+        name: p["Fashion"],
+        description: p["The Founders sample products"] || "",
+        category: categoryNames[p.category_id] || "Other",
+        seller: "Founders Store",
+        price: Number(p.price_ugx || 0),
+        stock: Number(p.stock_quantity || 0),
+        source: "Founders Market",
+        image: p.image_url || ""
+      }));
+
+    console.log("Active products loaded:", products);
 
     renderCategories();
     renderProducts();
 
   } catch (error) {
-    console.error("SUPABASE ERROR:", error);
+    console.error("PRODUCT LOADING ERROR:", error);
 
     grid.innerHTML = `
       <div class="empty">
-        <h3>Unable to load products</h3>
+        <h3>Products could not load</h3>
         <p>${error.message}</p>
       </div>
     `;
