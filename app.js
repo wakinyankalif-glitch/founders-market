@@ -46,33 +46,53 @@ allProducts = data.filter(
 
   
 
-    if (products.length === 0) {
-      grid.innerHTML = "<p>No active products found.</p>";
-      return;
-    }
+    function renderProducts() {
+  let filtered = [...allProducts];
 
-    grid.innerHTML = products.map(product => `
-      <div class="product-card">
-        <div class="product-image">
-          ${
-            product.image_url
-              ? `<img src="${product.image_url}" alt="Product">`
-              : "🛍️"
-          }
-        </div>
-        <div class="product-info">
-          <h3>${product["Fashion"] || "Product"}</h3>
-          <p>${product["The Founders sample products"] || ""}</p>
-          <strong>UGX ${Number(product.price_ugx || 0).toLocaleString()}</strong>
-          <p>Stock: ${Number(product.stock_quantity || 0)}</p>
-        </div>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    console.error("Product loading error:", error);
-    grid.innerHTML = "<p>Could not load products. Please try again.</p>";
+  if (activeCategory !== "All") {
+    filtered = filtered.filter(
+      product => product.category === activeCategory
+    );
   }
-}
+
+  const search = searchInput.value.toLowerCase();
+
+  if (search) {
+    filtered = filtered.filter(product =>
+      String(product["Fashion"] || "").toLowerCase().includes(search)
+    );
+  }
+
+  if (sortSelect.value === "low") {
+    filtered.sort((a, b) => a.price_ugx - b.price_ugx);
+  }
+
+  if (sortSelect.value === "high") {
+    filtered.sort((a, b) => b.price_ugx - a.price_ugx);
+  }
+
+  resultCount.textContent = filtered.length + " products";
+
+  if (filtered.length === 0) {
+    grid.innerHTML = "<p>No matching products found.</p>";
+    return;
+  }
+
+  grid.innerHTML = filtered.map(product => `
+    <div class="product-card">
+      <div class="product-image">
+        ${product.image_url
+          ? `<img src="${product.image_url}" alt="Product">`
+          : "🛍️"}
+      </div>
+      <div class="product-info">
+        <h3>${product["Fashion"] || "Product"}</h3>
+        <p>${product["The Founders sample products"] || ""}</p>
+        <strong>UGX ${Number(product.price_ugx || 0).toLocaleString()}</strong>
+        <p>Stock: ${Number(product.stock_quantity || 0)}</p>
+      </div>
+    </div>
+  `).join("");
+    }
 
 loadProducts();
