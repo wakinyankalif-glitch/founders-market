@@ -13,7 +13,7 @@ const SUPABASE_KEY = "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA";
 
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEYhttps://tvcudegehieddykfiuti.supabase.co/rest/v1/
+  SUPABASE_KEYsb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA
 );
 console.log("SUPABASE LIBRARY:", window.supabase);
 console.log("SUPABASE CLIENT:", supabase);
