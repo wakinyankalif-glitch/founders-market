@@ -114,7 +114,7 @@ async function loadProducts() {
     }
 
     const data = await response.json();
-
+alert("Supabase returned " + data.length + " products");
     allProducts = data.filter(product =>
       String(product["Active"]).toLowerCase() === "active"
     );
