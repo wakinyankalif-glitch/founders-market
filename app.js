@@ -129,25 +129,33 @@ function renderProducts() {
 
 // LOAD REAL PRODUCTS FROM SUPABASE
 async function loadProducts() {
-  const response = await fetch(
-  `${SUPABASE_URL}/rest/v1/products?select=*`,
-  {
-    headers: {
-      apikey: SUPABASE_KEY,
-      Authorization: `Bearer ${SUPABASE_KEY}`
-    }
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/products?select=*`,
+      {
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+
+    const result = await response.text();
+
+    grid.innerHTML = `
+      <div style="padding:20px;overflow-wrap:anywhere">
+        <h3>SUPABASE TEST</h3>
+        <p>HTTP STATUS: ${response.status}</p>
+        <pre>${result}</pre>
+      </div>
+    `;
+
+  } catch (error) {
+    grid.innerHTML = `
+      <p style="color:red">CONNECTION ERROR: ${error.message}</p>
+    `;
   }
-);
-
-const result = await response.text();
-
-grid.innerHTML = `
-  <div style="padding:20px;overflow-wrap:anywhere">
-    <h3>SUPABASE TEST</h3>
-    <p>HTTP STATUS: ${response.status}</p>
-    <pre>${result}</pre>
-  </div>
-`;
+}
 
 return;
 
