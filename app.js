@@ -141,7 +141,8 @@ async function loadProducts() {
     );
 
     const result = await response.text();
-
+console.log("SUPABASE HTTP STATUS:", response.status);
+console.log("SUPABASE RESPONSE:", result);
     grid.innerHTML = `
       <div style="padding:20px;overflow-wrap:anywhere">
         <h3>SUPABASE TEST</h3>
