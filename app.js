@@ -136,7 +136,8 @@ async function loadProducts() {
     showToast("Could not load products");
     return;
   }
-
+console.log("SUPABASE DATA:", data);
+console.log("SUPABASE ERROR:", error);
   products = (data || []).map(p => ({
     id: p["Founders Sample Products"],
     name: p["Fashion"],
