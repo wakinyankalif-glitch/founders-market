@@ -301,9 +301,13 @@ document.getElementById("checkoutButton")
 
 
 // START APPLICATION
+console.log("FOUNDERS MARKET APP STARTED");
 renderCategories();
 saveCart();
-loadProducts();
+loadProducts().catch(error => {
+  console.error("STARTUP ERROR:", error);
+});
+
 
 
 // SERVICE WORKER
