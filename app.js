@@ -33,6 +33,7 @@ async function loadProducts() {
 const data = await response.json();
 console.log("SUPABASE DATA:", data);
 console.log("PRODUCT COUNT:", data.length);
+grid.innerHTML = "<h2>DATABASE TEST: " + data.length + " products received</h2>";
 const products = data.filter(
   product => String(product["Active"]).toLowerCase() === "active"
 );
