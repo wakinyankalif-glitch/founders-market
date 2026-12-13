@@ -131,7 +131,14 @@ async function loadProducts() {
   const { data, error } = await supabase
     .from("products")
     .select("*");
-
+grid.innerHTML = `
+  <div style="padding:20px;background:#eee;color:#111">
+    <h3>SUPABASE TEST</h3>
+    <p>Error: ${error ? error.message : "None"}</p>
+    <p>Products received: ${(data || []).length}</p>
+    <pre>${JSON.stringify(data, null, 2)}</pre>
+  </div>
+`;
 if (error) {
   grid.innerHTML = `
     <div style="color:red;padding:20px">
