@@ -165,7 +165,6 @@ async function loadProducts() {
 
   console.log("Founders Market products loaded:", products);
 }
-
 console.log("PRODUCT COUNT:", products.length);
 console.log("PRODUCT DATA:", data);
 
