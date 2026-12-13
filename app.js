@@ -94,5 +94,5 @@ allProducts = data.filter(
     </div>
   `).join("");
     }
-
+} catch (error) {
 loadProducts();
