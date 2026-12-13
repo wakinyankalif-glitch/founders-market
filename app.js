@@ -94,5 +94,30 @@ allProducts = data.filter(
     </div>
   `).join("");
     }
+    const categoryOptions = [
+  { name: "All", id: "All" },
+  { name: "Electronics", id: "2b948692-2365-416c-92a6-8546983e0942" },
+  { name: "Home & Furniture", id: "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a" },
+  { name: "Beauty", id: "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2" },
+  { name: "Food", id: "feb7d243-6646-4acf-bb4d-b587f24e1799" }
+];
+
+categoriesEl.innerHTML = categoryOptions.map(category => `
+  <button class="category-button" data-category="${category.id}">
+    ${category.name}
+  </button>
+`).join("");
+
+categoriesEl.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.category;
+    renderProducts();
+  });
+});
+
+searchInput.addEventListener("input", renderProducts);
+sortSelect.addEventListener("change", renderProducts);
+
+renderProducts();
 } catch (error) {
 loadProducts();
