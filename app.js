@@ -178,8 +178,7 @@ console.log("SUPABASE ERROR:", error);
 
   console.log("Founders Market products loaded:", products);
 }
-console.log("PRODUCT COUNT:", products.length);
-console.log("PRODUCT DATA:", data);
+
 
 // ADD PRODUCT TO CART
 function addToCart(id) {
