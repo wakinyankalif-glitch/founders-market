@@ -31,7 +31,8 @@ async function loadProducts() {
     }
 
 const data = await response.json();
-
+console.log("SUPABASE DATA:", data);
+console.log("PRODUCT COUNT:", data.length);
 const products = data.filter(
   product => String(product["Active"]).toLowerCase() === "active"
 );
