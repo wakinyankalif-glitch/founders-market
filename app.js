@@ -265,7 +265,40 @@ checkoutButton.addEventListener("click", () => {
   const total = cart.reduce(
     (sum, item) => sum + Number(item.price_ugx) * item.quantity, 0
   );
+const orderData = {
+  currency: "UGX",
+  subtotal_ugx: total,
+  delivery_fee_ugx: 0,
+  total_ugx: total,
+  delivery_name: name,
+  delivery_phone: phone,
+  delivery_address: location,
+  items: cart.map(item => ({
+    product_id: item.id,
+    name: item["Fashion"],
+    quantity: item.quantity,
+    unit_price_ugx: Number(item.price_ugx)
+  }))
+};
 
+const orderResponse = await fetch(
+  `${SUPABASE_URL}/rest/v1/orders`,
+  {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_KEY,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal"
+    },
+    body: JSON.stringify(orderData)
+  }
+);
+
+if (!orderResponse.ok) {
+  const errorText = await orderResponse.text();
+  alert("Order could not be saved: " + errorText);
+  return;
+}
   const message = `NEW FOUNDERS MARKET ORDER\n\nCustomer: ${name}\nPhone: ${phone}\nDelivery location: ${location}\n\n${orderItems}\n\nTOTAL: UGX ${total.toLocaleString()}`;
 
   window.open(
