@@ -114,23 +114,90 @@ function addToCart(productId) {
   );
 
   if (existing) {
-    existing.quantity += 1;
+    if (existing.quantity >= Number(product.stock_quantity || 0)) {
+      alert("Sorry, maximum available stock reached.");
+      return;
+    }
+    existing.quantity++;
   } else {
-    cart.push({
-      ...product,
-      quantity: 1
-    });
+    if (Number(product.stock_quantity || 0) < 1) {
+      alert("This product is out of stock.");
+      return;
+    }
+
+    cart.push({ ...product, quantity: 1 });
   }
 
+  localStorage.setItem("fm-cart", JSON.stringify(cart));
+  renderCart();
+  cartPanel.classList.remove("hidden");
+}
+
+function renderCart() {
   const totalItems = cart.reduce(
-    (sum, item) => sum + item.quantity,
-    0
+    (sum, item) => sum + item.quantity, 0
   );
 
   cartCount.textContent = totalItems;
 
-  localStorage.setItem("fm-cart", JSON.stringify(cart));
+  cartItems.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <strong>${item["Fashion"] || "Product"}</strong>
+      <p>UGX ${Number(item.price_ugx).toLocaleString()}</p>
+      <p>Quantity: ${item.quantity}</p>
+      <button onclick="changeCartQuantity('${item.id}', -1)">−</button>
+      <button onclick="changeCartQuantity('${item.id}', 1)">+</button>
+      <button onclick="removeFromCart('${item.id}')">Remove</button>
+    </div>
+  `).join("");
+
+  const total = cart.reduce(
+    (sum, item) => sum + Number(item.price_ugx) * item.quantity, 0
+  );
+
+  cartTotal.textContent = "UGX " + total.toLocaleString();
 }
+
+function changeCartQuantity(productId, amount) {
+  const item = cart.find(
+    product => String(product.id) === String(productId)
+  );
+
+  if (!item) return;
+
+  const newQuantity = item.quantity + amount;
+
+  if (newQuantity <= 0) {
+    removeFromCart(productId);
+    return;
+  }
+
+  if (newQuantity > Number(item.stock_quantity || 0)) {
+    alert("Maximum available stock reached.");
+    return;
+  }
+
+  item.quantity = newQuantity;
+  localStorage.setItem("fm-cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(
+    item => String(item.id) !== String(productId)
+  );
+
+  localStorage.setItem("fm-cart", JSON.stringify(cart));
+  renderCart();
+}
+
+cartButton.addEventListener("click", () => {
+  cartPanel.classList.remove("hidden");
+});
+
+closeCart.addEventListener("click", () => {
+  cartPanel.classList.add("hidden");
+});
 async function loadProducts() {
   if (!grid) {
     console.error("Product grid not found");
