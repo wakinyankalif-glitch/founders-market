@@ -31,14 +31,7 @@ const SUPABASE_KEY = "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA";";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function trackOrder(){
-  const id = document.getElementById("orderId").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const result = document.getElementById("result");
-
-  if(!id || !phone){
-    result.textContent = "Enter your Order ID and phone number.";
-    return;
-  }
+  
 
   result.textContent = "Checking your order...";
 
