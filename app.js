@@ -124,6 +124,7 @@ alert("Supabase returned " + data.length + " products");
 
   } catch (error) {
     console.error("Product loading error:", error);
+    alert(error.message);
     grid.innerHTML =
       "<p>Could not load products. Please try again.</p>";
   }
