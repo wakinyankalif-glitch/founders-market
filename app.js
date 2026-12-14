@@ -243,7 +243,7 @@ sortSelect.addEventListener("change", renderProducts);
 // WHATSAPP CHECKOUT
 const checkoutButton = document.getElementById("checkoutButton");
 
-checkoutButton.addEventListener("click", () => {
+checkoutButton.addEventListener("click", async () => {
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
   const location = document.getElementById("customerLocation").value.trim();
