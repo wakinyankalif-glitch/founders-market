@@ -102,10 +102,10 @@ async function loadProducts() {
     const response = await fetch(
       `${SUPABASE_URL}/rest/v1/products?select=*`,
       {
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`
-        }
+      headers: {
+  apikey: SUPABASE_KEY
+      }
+        
       }
     );
 
