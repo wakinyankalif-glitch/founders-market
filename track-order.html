@@ -74,11 +74,15 @@ async function trackOrder(){
     .select("id,status,created_at")
     .eq("id",id)
     .maybeSingle();
-
-  if(error || !data){
-    result.textContent = "Order not found. Please check your Order ID.";
+if(error){
+    result.textContent = "Supabase error: " + error.message;
     return;
-  }
+}
+
+if(!data || data.length === 0){
+    result.textContent = "Order not found. Check your Order ID and phone number.";
+    return;
+}
 
   result.innerHTML = `
     <h3>Order Found</h3>
