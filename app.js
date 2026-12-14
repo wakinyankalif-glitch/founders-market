@@ -93,6 +93,10 @@ function renderProducts() {
         <h3>${product["Fashion"] || "Product"}</h3>
         <p>${product["The Founders sample products"] || ""}</p>
         <strong>UGX ${Number(product.price_ugx || 0).toLocaleString()}</strong>
+        <button class="add-to-cart"
+  onclick="addToCart('${product.id}')">
+  Add to Cart
+</button>
         <p>Stock: ${Number(product.stock_quantity || 0)}</p>
       </div>
     </div>
