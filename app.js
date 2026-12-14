@@ -14,7 +14,16 @@ const resultCount = document.getElementById("resultCount");
 
 let activeCategory = "All";
 let allProducts = [];
+// SHOPPING CART
+let cart = [];
 
+const cartButton = document.getElementById("cartButton");
+const cartCount = document.getElementById("cartCount");
+const cartPanel = document.getElementById("cartPanel");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const closeCart = document.getElementById("closeCart");
+const toast = document.getElementById("toast");
 const categoryOptions = [
   { name: "All", id: "All" },
   { name: "Electronics", id: "2b948692-2365-416c-92a6-8546983e0942" },
