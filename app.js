@@ -102,7 +102,35 @@ function renderProducts() {
     </div>
   `).join("");
 }
+function addToCart(productId) {
+  const product = allProducts.find(
+    item => String(item.id) === String(productId)
+  );
 
+  if (!product) return;
+
+  const existing = cart.find(
+    item => String(item.id) === String(productId)
+  );
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      ...product,
+      quantity: 1
+    });
+  }
+
+  const totalItems = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  cartCount.textContent = totalItems;
+
+  localStorage.setItem("fm-cart", JSON.stringify(cart));
+}
 async function loadProducts() {
   if (!grid) {
     console.error("Product grid not found");
