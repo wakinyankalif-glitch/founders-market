@@ -248,7 +248,16 @@ async function loadOrders() {
       <p><b>Phone:</b> ${safe(order.delivery_phone)}</p>
       <p><b>Address:</b> ${safe(order.delivery_address)}</p>
       <p><b>Total:</b> UGX ${Number(order.total_ugx).toLocaleString()}</p>
-      <p><b>Status:</b> ${safe(order.status)}</p>
+      <p><b>Status:</b></p>
+<select onchange="updateOrderStatus('${safe(order.id)}', this.value)">
+  <option value="pending_payment" ${order.status === "pending_payment" ? "selected" : ""}>Pending Payment</option>
+  <option value="paid" ${order.status === "paid" ? "selected" : ""}>Paid</option>
+  <option value="processing" ${order.status === "processing" ? "selected" : ""}>Processing</option>
+  <option value="shipped" ${order.status === "shipped" ? "selected" : ""}>Shipped</option>
+  <option value="delivered" ${order.status === "delivered" ? "selected" : ""}>Delivered</option>
+  <option value="cancelled" ${order.status === "cancelled" ? "selected" : ""}>Cancelled</option>
+  <option value="refunded" ${order.status === "refunded" ? "selected" : ""}>Refunded</option>
+</select>
       <p><b>Products:</b> ${safe(JSON.stringify(order.items))}</p>
       <p class="small">${safe(order.created_at)}</p>
     </div>
