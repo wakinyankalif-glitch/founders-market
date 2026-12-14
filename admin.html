@@ -135,7 +135,20 @@ document.getElementById("loginButton").onclick = async () => {
 };
 
 document.getElementById("refreshButton").onclick = loadOrders;
+async function updateOrderStatus(orderId, newStatus) {
+  const { error } = await db
+    .from("orders")
+    .update({ status: newStatus })
+    .eq("id", orderId);
 
+  if (error) {
+    alert("Status update failed: " + error.message);
+    return;
+  }
+
+  alert("Order status updated successfully.");
+  await loadOrders();
+}
 document.getElementById("logoutButton").onclick = async () => {
   await db.auth.signOut();
   location.reload();
