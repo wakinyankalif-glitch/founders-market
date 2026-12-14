@@ -35,7 +35,8 @@ async function trackOrder(){
 
   result.textContent = "Checking your order...";
 
-  const {data, error} = await db.rpc("track_order_secure", {
+  result.textContent = "Connecting to order database...";
+const {data, error} = await db.rpc("track_order_secure", {
     p_order_id: id,
     p_phone: phone
   });
