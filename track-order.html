@@ -32,6 +32,34 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function trackOrder(){
   const id = document.getElementById("orderId").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const result = document.getElementById("result");
+
+  if(!id || !phone){
+    result.textContent = "Enter your Order ID and phone number.";
+    return;
+  }
+
+  result.textContent = "Checking your order...";
+
+  const {data, error} = await db.rpc("track_order_secure", {
+    p_order_id: id,
+    p_phone: phone
+  });
+
+  if(error || !data || data.length === 0){
+    result.textContent = "Order not found. Check your Order ID and phone number.";
+    return;
+  }
+
+  const order = data[0];
+
+  result.textContent =
+    "Order ID: " + order.order_id +
+    "\nStatus: " + order.order_status.replaceAll("_", " ").toUpperCase() +
+    "\nDate: " + new Date(order.order_date).toLocaleString();
+}
+  const id = document.getElementById("orderId").value.trim();
   const result = document.getElementById("result");
 
   if(!id){
