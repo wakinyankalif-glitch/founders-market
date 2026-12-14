@@ -240,6 +240,38 @@ alert("Supabase returned " + data.length + " products");
 
 searchInput.addEventListener("input", renderProducts);
 sortSelect.addEventListener("change", renderProducts);
+// WHATSAPP CHECKOUT
+const checkoutButton = document.getElementById("checkoutButton");
 
+checkoutButton.addEventListener("click", () => {
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const location = document.getElementById("customerLocation").value.trim();
+
+  if (!name || !phone || !location) {
+    alert("Please enter your name, phone number and delivery location.");
+    return;
+  }
+
+  if (cart.length === 0) {
+    alert("Your cart is empty.");
+    return;
+  }
+
+  const orderItems = cart.map(item =>
+    `${item["Fashion"]} x ${item.quantity} - UGX ${(Number(item.price_ugx) * item.quantity).toLocaleString()}`
+  ).join("\n");
+
+  const total = cart.reduce(
+    (sum, item) => sum + Number(item.price_ugx) * item.quantity, 0
+  );
+
+  const message = `NEW FOUNDERS MARKET ORDER\n\nCustomer: ${name}\nPhone: ${phone}\nDelivery location: ${location}\n\n${orderItems}\n\nTOTAL: UGX ${total.toLocaleString()}`;
+
+  window.open(
+    "https://wa.me/256774189070?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+});
 loadProducts();
 
