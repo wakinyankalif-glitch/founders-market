@@ -139,7 +139,6 @@ document.getElementById("loginButton").onclick = async () => {
 };
 
 document.getElementById("refreshButton").onclick = loadOrders;
-  
 async function updateOrderStatus(orderId, newStatus) {
   const { data, error } = await db
     .from("orders")
