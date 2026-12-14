@@ -138,65 +138,7 @@ document.getElementById("loginButton").onclick = async () => {
   await checkAdmin(data.user);
 };
 
-document.getElementById("refreshButton").onclick = loadOrders;
-window.updateOrderStatus = async function(orderId, newStatus) {
-  alert("Selected status: " + newStatus);
-
-  const { data, error } = await db
-    .from("orders")
-    .update({ status: newStatus })
-    .eq("id", orderId)
-    .select("id,status");
-
-  if (error) {
-    alert("Update failed: " + error.message);
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    alert("No order was updated.");
-    return;
-  }
-
-  alert("Order status successfully changed to " + data[0].status);
-  await loadOrders();
-};
-
-  if (error) {
-    alert("Update failed: " + error.message);
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    alert("No order was updated. Check administrator permissions.");
-    return;
-  }
-
-  alert("Order status successfully changed to " + data[0].status);
-  await loadOrders();
-}
-  if (error) {
-    alert("Update failed: " + error.message);
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    alert("No order was updated. Check administrator permissions.");
-    return;
-  }
-
-  alert("Order status successfully changed to " + data[0].status);
-  await loadOrders();
-    }
-    .eq("id", orderId);
-
-  if (error) {
-    alert("Status update failed: " + error.message);
-    return;
-  }
-
-  alert("Order status updated successfully.");
-  await loadOrders();
+document.getElementById("refreshButton").onclick = 
 }
 document.getElementById("logoutButton").onclick = async () => {
   await db.auth.signOut();
