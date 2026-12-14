@@ -289,7 +289,26 @@ document.getElementById("loginButton").onclick = async () => {
 };
 
 document.getElementById("refreshButton").onclick = loadOrders;
+window.updateOrderStatus = async function(orderId, newStatus) {
+  const { data, error } = await db
+    .from("orders")
+    .update({ status: newStatus })
+    .eq("id", orderId)
+    .select("id,status");
 
+  if (error) {
+    alert("Update failed: " + error.message);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    alert("No order was updated. Check administrator permissions.");
+    return;
+  }
+
+  alert("Order status successfully changed to " + data[0].status);
+  await loadOrders();
+};
 document.getElementById("logoutButton").onclick = async () => {
   await db.auth.signOut();
   location.reload();
