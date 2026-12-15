@@ -306,7 +306,7 @@ if (!orderResponse.ok) {
   return;
 }
   const message = `NEW FOUNDERS MARKET ORDER\n\nCustomer: ${name}\nPhone: ${phone}\nDelivery location: ${location}\n\n${orderItems}\n\nTOTAL: UGX ${total.toLocaleString()}`;
-
+customer_id: customerSession ? customerSession.user.id : null,
   window.open(
     "https://wa.me/256774189070?text=" + encodeURIComponent(message),
     "_blank"
