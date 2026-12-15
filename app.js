@@ -293,8 +293,9 @@ const orderResponse = await fetch(
     method: "POST",
     headers: {
       apikey: SUPABASE_KEY,
-      Authorization: customerSession
-  ? `Bearer ${customerSession.access_token}`
+    ...(customerSession
+  ? { Authorization: `Bearer ${customerSession.access_token}` }
+  : {}),
   : `Bearer ${SUPABASE_KEY}`,
       "Content-Type": "application/json",
       Prefer: "return=minimal"
