@@ -320,37 +320,7 @@ checkoutButton.addEventListener("click", async () => {
     "https://wa.me/256774189070?text=" + encodeURIComponent(message),
     "_blank"
   );
-});
 
-
-const orderResponse = await fetch(
-  `${SUPABASE_URL}/rest/v1/orders`,
-  {
-    method: "POST",
-    headers: {
-      apikey: SUPABASE_KEY,
-    ...(customerSession
-  ? { Authorization: `Bearer ${customerSession.access_token}` }
-  : {}),
-  : `Bearer ${SUPABASE_KEY}`,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal"
-    },
-    body: JSON.stringify(orderData)
-  }
-);
-
-if (!orderResponse.ok) {
-  const errorText = await orderResponse.text();
-  alert("Order could not be saved: " + errorText);
-  return;
-}
-  const message = `NEW FOUNDERS MARKET ORDER\n\nCustomer: ${name}\nPhone: ${phone}\nDelivery location: ${location}\n\n${orderItems}\n\nTOTAL: UGX ${total.toLocaleString()}`;
-customer_id: customerSession ? customerSession.user.id : null,
-  window.open(
-    "https://wa.me/256774189070?text=" + encodeURIComponent(message),
-    "_blank"
-  );
 });
 loadProducts();
 
