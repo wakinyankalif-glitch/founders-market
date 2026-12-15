@@ -1,1 +1,153 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Orders | THE FOUNDERS MARKET</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f5f7;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+    }
+    h2 { text-align: center; }
+    .order {
+      background: white;
+      padding: 18px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #0001;
+      overflow-wrap: anywhere;
+    }
+    .status {
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    button {
+      background: #111;
+      color: white;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 6px;
+      margin: 8px 0;
+    }
+    a { color: #0759c7; }
+    #message { text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>THE FOUNDERS MARKET</h2>
+    <h3>My Orders</h3>
+
+    <p id="message">Loading your orders...</p>
+    <div id="orders"></div>
+
+    <button onclick="loadOrders()">Refresh Orders</button>
+    <p><a href="index.html">Back to Marketplace</a></p>
+    <p><a href="track-order.html">Track an Order</a></p>
+    <button onclick="logout()">Log Out</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const db = window.supabase.createClient(
+      "https://tvcudegehieddykfiuti.supabase.co",
+      "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA"
+    );
+
+    const message = document.getElementById("message");
+    const ordersBox = document.getElementById("orders");
+
+    function safe(value) {
+      const div = document.createElement("div");
+      div.textContent = value ?? "";
+      return div.innerHTML;
+    }
+
+    async function loadOrders() {
+      message.textContent = "Loading your orders...";
+      ordersBox.innerHTML = "";
+
+      const { data: sessionData, error: sessionError } =
+        await db.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        message.innerHTML =
+          'Please <a href="account.html">log in to your account</a> first.';
+        return;
+      }
+
+      const user = sessionData.session.user;
+
+      const { data, error } = await db
+        .from("orders")
+        .select("*")
+        .eq("customer_id", user.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        message.textContent = "Could not load orders: " + error.message;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        message.textContent =
+          "No orders are linked to your account yet.";
+        return;
+      }
+
+      message.textContent = "Your orders: " + data.length;
+
+      data.forEach(order => {
+        const card = document.createElement("div");
+        card.className = "order";
+
+        let items = order.items;
+        if (typeof items === "string") {
+          try { items = JSON.parse(items); }
+          catch { items = []; }
+        }
+
+        const productList = Array.isArray(items)
+          ? items.map(item =>
+              `${item.name || "Product"} × ${item.quantity || 1}`
+            ).join(", ")
+          : "Order details unavailable";
+
+        card.innerHTML = `
+          <h3>Order</h3>
+          <p><strong>Order ID:</strong> ${safe(order.id)}</p>
+          <p><strong>Status:</strong>
+            <span class="status">${safe(order.status)}</span>
+          </p>
+          <p><strong>Total:</strong> UGX ${safe(order.total_ugx)}</p>
+          <p><strong>Products:</strong> ${safe(productList)}</p>
+          <p><strong>Date:</strong>
+            ${safe(new Date(order.created_at).toLocaleString())}
+          </p>
+        `;
+
+        ordersBox.appendChild(card);
+      });
+    }
+
+    async function logout() {
+      const { error } = await db.auth.signOut();
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+      window.location.href = "account.html";
+    }
+
+    loadOrders();
+  </script>
+</body>
+</html>
