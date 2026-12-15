@@ -109,15 +109,16 @@ function renderProducts() {
     </div>
   `).join("");
 }
+
 function addToCart(productId) {
   const product = allProducts.find(
-    item => String(item.id) === String(productId)
+    item => String(item["Founders Sample Products"]) === String(productId)
   );
 
   if (!product) return;
 
   const existing = cart.find(
-    item => String(item.id) === String(productId)
+    item => String(item["Founders Sample Products"]) === String(productId)
   );
 
   if (existing) {
@@ -152,9 +153,9 @@ function renderCart() {
       <strong>${item["Fashion"] || "Product"}</strong>
       <p>UGX ${Number(item.price_ugx).toLocaleString()}</p>
       <p>Quantity: ${item.quantity}</p>
-      <button onclick="changeCartQuantity('${item.id}', -1)">−</button>
-      <button onclick="changeCartQuantity('${item.id}', 1)">+</button>
-      <button onclick="removeFromCart('${item.id}')">Remove</button>
+      <button onclick="changeCartQuantity('${item["Founders Sample Products"]}', -1)">−</button>
+      <button onclick="changeCartQuantity('${item["Founders Sample Products"]}', 1)">+</button>
+      <button onclick="removeFromCart('${item["Founders Sample Products"]}')">Remove</button>
     </div>
   `).join("");
 
@@ -167,7 +168,7 @@ function renderCart() {
 
 function changeCartQuantity(productId, amount) {
   const item = cart.find(
-    product => String(product.id) === String(productId)
+    product => String(product["Founders Sample Products"]) === String(productId)
   );
 
   if (!item) return;
@@ -191,7 +192,7 @@ function changeCartQuantity(productId, amount) {
 
 function removeFromCart(productId) {
   cart = cart.filter(
-    item => String(item.id) !== String(productId)
+    item => String(item["Founders Sample Products"]) !== String(productId)
   );
 
   localStorage.setItem("fm-cart", JSON.stringify(cart));
