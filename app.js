@@ -274,6 +274,7 @@ checkoutButton.addEventListener("click", async () => {
   const customerSession = sessionData?.session || null;
 alert(customerSession ? "Customer session found" : "No customer session found");
   const orderData = {
+    return;
     currency: "UGX",
     subtotal_ugx: total,
     delivery_fee_ugx: 0,
