@@ -1,1 +1,94 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Account | THE FOUNDERS MARKET</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f5f7;
+      margin: 0;
+      padding: 25px 15px;
+    }
+    .container {
+      max-width: 420px;
+      margin: 35px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #0001;
+    }
+    h2 { text-align: center; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      margin: 9px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      background: #111;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    .secondary { background: #555; }
+    #message { text-align: center; margin-top: 15px; }
+    a { display: block; text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>THE FOUNDERS MARKET</h2>
+    <p style="text-align:center">Create an account or log in</p>
+
+    <input id="email" type="email" placeholder="Email address">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="register()">Create Account</button>
+    <button class="secondary" onclick="login()">Log In</button>
+    <p id="message"></p>
+    <a href="index.html">Back to Marketplace</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const db = window.supabase.createClient(
+      "https://tvcudegehieddykfiuti.supabase.co",
+      "YOUR_EXISTING_PUBLISHABLE_KEY"
+    );
+
+    async function register() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      const { error } = await db.auth.signUp({ email, password });
+
+      message.textContent = error
+        ? error.message
+        : "Registration submitted. Check your email to confirm your account.";
+    }
+
+    async function login() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      const { error } = await db.auth.signInWithPassword({ email, password });
+
+      message.textContent = error
+        ? error.message
+        : "Login successful! Customer account created.";
+    }
+  </script>
+</body>
+</html>
+
