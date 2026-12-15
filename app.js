@@ -272,7 +272,7 @@ checkoutButton.addEventListener("click", async () => {
 
   const { data: sessionData } = await authClient.auth.getSession();
   const customerSession = sessionData?.session || null;
-
+alert(customerSession ? "Customer session found" : "No customer session found");
   const orderData = {
     currency: "UGX",
     subtotal_ugx: total,
