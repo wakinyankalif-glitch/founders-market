@@ -26,10 +26,17 @@ const closeCart = document.getElementById("closeCart");
 const toast = document.getElementById("toast");
 const categoryOptions = [
   { name: "All", id: "All" },
+  { name: "Food", id: "feb7d243-6646-4acf-bb4d-b587f24e1799" },
   { name: "Electronics", id: "2b948692-2365-416c-92a6-8546983e0942" },
-  { name: "Home & Furniture", id: "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a" },
+  { name: "Fashion", id: "af0fd1b2-4071-43f2-bf71-5765167c3093" },
   { name: "Beauty", id: "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2" },
-  { name: "Food", id: "feb7d243-6646-4acf-bb4d-b587f24e1799" }
+  { name: "Home & Furniture", id: "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a" },
+  { name: "Agriculture", id: "b43c418d-16f1-4171-bad1-d29f236f1d0e" },
+  { name: "Automotive", id: "21b2574e-41d9-48f8-aa69-cc0b28e5e194" },
+  { name: "Books & Stationery", id: "5ba68b9a-7968-4b26-ae42-a60de7242d79" },
+  { name: "Sports", id: "933a0644-7b45-43d2-b24e-ffd8dc6d18cf" },
+  { name: "Toys & Games", id: "09aaf06e-8513-4a65-8fa1-91e32ba1c85c" },
+  { name: "Baby & Kids", id: "609a1abe-e211-4503-bcab-4a1f0b1038d9" }
 ];
 
 function renderCategories() {
