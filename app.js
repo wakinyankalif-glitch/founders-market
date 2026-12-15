@@ -243,6 +243,7 @@ sortSelect.addEventListener("change", renderProducts);
 // WHATSAPP CHECKOUT
 const checkoutButton = document.getElementById("checkoutButton");
 
+
 checkoutButton.addEventListener("click", async () => {
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
@@ -265,27 +266,62 @@ checkoutButton.addEventListener("click", async () => {
   const total = cart.reduce(
     (sum, item) => sum + Number(item.price_ugx) * item.quantity, 0
   );
+
   const authClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-const { data: sessionData } = await authClient.auth.getSession();
-const customerSession = sessionData.session;
-const orderData = {
-  currency: "UGX",
-  subtotal_ugx: total,
-  delivery_fee_ugx: 0,
-  total_ugx: total,
-  delivery_name: name,
-  delivery_phone: phone,
-  delivery_address: location,
-  items: cart.map(item => ({
-    product_id: item.id,
-    name: item["Fashion"],
-    quantity: item.quantity,
-    unit_price_ugx: Number(item.price_ugx)
-  }))
-};
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const { data: sessionData } = await authClient.auth.getSession();
+  const customerSession = sessionData?.session || null;
+
+  const orderData = {
+    currency: "UGX",
+    subtotal_ugx: total,
+    delivery_fee_ugx: 0,
+    total_ugx: total,
+    delivery_name: name,
+    delivery_phone: phone,
+    delivery_address: location,
+    customer_id: customerSession ? customerSession.user.id : null,
+    items: cart.map(item => ({
+      product_id: item.id,
+      name: item["Fashion"],
+      quantity: item.quantity,
+      unit_price_ugx: Number(item.price_ugx)
+    }))
+  };
+
+  const orderResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/orders`,
+    {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        ...(customerSession
+          ? { Authorization: `Bearer ${customerSession.access_token}` }
+          : {}),
+        "Content-Type": "application/json",
+        Prefer: "return=minimal"
+      },
+      body: JSON.stringify(orderData)
+    }
+  );
+
+  if (!orderResponse.ok) {
+    const errorText = await orderResponse.text();
+    alert("Order could not be saved: " + errorText);
+    return;
+  }
+
+  const message = `NEW FOUNDERS MARKET ORDER\n\nCustomer: ${name}\nPhone: ${phone}\nDelivery location: ${location}\n\n${orderItems}\n\nTOTAL: UGX ${total.toLocaleString()}`;
+
+  window.open(
+    "https://wa.me/256774189070?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+});
+
 
 const orderResponse = await fetch(
   `${SUPABASE_URL}/rest/v1/orders`,
