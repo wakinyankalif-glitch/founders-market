@@ -265,6 +265,12 @@ checkoutButton.addEventListener("click", async () => {
   const total = cart.reduce(
     (sum, item) => sum + Number(item.price_ugx) * item.quantity, 0
   );
+  const authClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+const { data: sessionData } = await authClient.auth.getSession();
+const customerSession = sessionData.session;
 const orderData = {
   currency: "UGX",
   subtotal_ugx: total,
