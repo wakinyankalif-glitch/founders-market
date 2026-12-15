@@ -292,7 +292,7 @@ alert(customerSession ? "Customer session found" : "No customer session found");
     delivery_address: location,
     customer_id: customerSession ? customerSession.user.id : null,
     items: cart.map(item => ({
-      product_id: item.id,
+      product_id: item["Founders Sample Products"],
       name: item["Fashion"],
       quantity: item.quantity,
       unit_price_ugx: Number(item.price_ugx)
