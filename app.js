@@ -54,7 +54,7 @@ function renderCategories() {
     });
   });
 
-
+  
 function renderProducts() {
   let filtered = [...allProducts];
 
@@ -66,8 +66,7 @@ function renderProducts() {
 
   if (search) {
     filtered = filtered.filter(p =>
-      String(p["Fashion"] || "").toLowerCase().includes(search) ||
-      String(p["The Founders sample products"] || "").toLowerCase().includes(search)
+      String(p["Fashion"] || "").toLowerCase().includes(search)
     );
   }
 
@@ -137,26 +136,6 @@ function requestSupplierQuote(productId) {
   );
 }
 
-
-function requestSupplierQuote(productId) {
-  const product = allProducts.find(
-    p => String(p["Founders Sample Products"]) === String(productId)
-  );
-
-  if (!product) {
-    alert("Product not found.");
-    return;
-  }
-
-  const message = "Hello FOUNDERS MARKET, I need a supplier quote for " +
-    product["Fashion"] +
-    ". Please share the price, availability and delivery details.";
-
-  window.open(
-    "https://wa.me/256774189070?text=" + encodeURIComponent(message),
-    "_blank"
-  );
-}
 
 function addToCart(productId) {
   const product = allProducts.find(
