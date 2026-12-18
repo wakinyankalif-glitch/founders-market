@@ -138,6 +138,26 @@ function requestSupplierQuote(productId) {
 }
 
 
+function requestSupplierQuote(productId) {
+  const product = allProducts.find(
+    p => String(p["Founders Sample Products"]) === String(productId)
+  );
+
+  if (!product) {
+    alert("Product not found.");
+    return;
+  }
+
+  const message = "Hello FOUNDERS MARKET, I need a supplier quote for " +
+    product["Fashion"] +
+    ". Please share the price, availability and delivery details.";
+
+  window.open(
+    "https://wa.me/256774189070?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+
 function addToCart(productId) {
   const product = allProducts.find(
     item => String(item["Founders Sample Products"]) === String(productId)
