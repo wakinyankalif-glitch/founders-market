@@ -92,6 +92,22 @@ function renderCategories() {
   });
 }
 
+  function renderCategories() {
+  categoriesEl.innerHTML = categoryOptions.map(category => `
+    <button class="category-button"
+      data-category="${category.id}">
+      ${category.name}
+    </button>
+  `).join("");
+
+  categoriesEl.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+      renderProducts();
+    });
+  });
+}
+
 function renderProducts() {
   let filtered = [...allProducts];
 
@@ -144,22 +160,17 @@ function renderProducts() {
         </div>
         <div class="product-info">
           <h3>${product["Fashion"] || "Product"}</h3>
-
           <strong>
             ${supplierOrder
               ? "Price on request"
               : "UGX " + Number(product.price_ugx || 0).toLocaleString()}
           </strong>
-
           <button class="add-to-cart"
             onclick="${supplierOrder
               ? `requestSupplierQuote('${id}')`
               : `addToCart('${id}')`}">
-            ${supplierOrder
-              ? "Request Supplier Quote"
-              : "Add to Cart"}
+            ${supplierOrder ? "Request Supplier Quote" : "Add to Cart"}
           </button>
-
           <p>${supplierOrder
             ? "Available on supplier order"
             : "Stock: " + Number(product.stock_quantity || 0)}</p>
