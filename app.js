@@ -76,21 +76,50 @@ function renderProducts() {
   });
 }
 
+function renderCategories() {
+  categoriesEl.innerHTML = categoryOptions.map(category => `
+    <button class="category-button"
+      data-category="${category.id}">
+      ${category.name}
+    </button>
+  `).join("");
+
+  categoriesEl.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+      renderProducts();
+    });
+  });
+}
+
 function renderProducts() {
+  let filtered = [...allProducts];
+
+  if (activeCategory !== "All") {
+    filtered = filtered.filter(
+      p => String(p.category_id) === String(activeCategory)
+    );
+  }
+
   const search = searchInput.value.toLowerCase().trim();
 
   if (search) {
     filtered = filtered.filter(p =>
-      String(p["Fashion"] || "").toLowerCase().includes(search)
+      String(p["Fashion"] || "").toLowerCase().includes(search) ||
+      String(p.description || "").toLowerCase().includes(search)
     );
   }
 
   if (sortSelect.value === "low") {
-    filtered.sort((a, b) => Number(a.price_ugx) - Number(b.price_ugx));
+    filtered.sort((a, b) =>
+      Number(a.price_ugx) - Number(b.price_ugx)
+    );
   }
 
   if (sortSelect.value === "high") {
-    filtered.sort((a, b) => Number(b.price_ugx) - Number(a.price_ugx));
+    filtered.sort((a, b) =>
+      Number(b.price_ugx) - Number(a.price_ugx)
+    );
   }
 
   resultCount.textContent = filtered.length + " products";
@@ -101,7 +130,9 @@ function renderProducts() {
   }
 
   grid.innerHTML = filtered.map(product => {
-    const supplierOrder = product.fulfillment_type === "supplier_order";
+    const supplierOrder =
+      product.fulfillment_type === "supplier_order";
+
     const id = product["Founders Sample Products"];
 
     return `
@@ -113,15 +144,22 @@ function renderProducts() {
         </div>
         <div class="product-info">
           <h3>${product["Fashion"] || "Product"}</h3>
-          <strong>${supplierOrder
-            ? "Price on request"
-            : "UGX " + Number(product.price_ugx || 0).toLocaleString()}</strong>
+
+          <strong>
+            ${supplierOrder
+              ? "Price on request"
+              : "UGX " + Number(product.price_ugx || 0).toLocaleString()}
+          </strong>
+
           <button class="add-to-cart"
             onclick="${supplierOrder
               ? `requestSupplierQuote('${id}')`
               : `addToCart('${id}')`}">
-            ${supplierOrder ? "Request Supplier Quote" : "Add to Cart"}
+            ${supplierOrder
+              ? "Request Supplier Quote"
+              : "Add to Cart"}
           </button>
+
           <p>${supplierOrder
             ? "Available on supplier order"
             : "Stock: " + Number(product.stock_quantity || 0)}</p>
