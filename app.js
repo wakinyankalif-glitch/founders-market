@@ -54,7 +54,6 @@ function renderCategories() {
     });
   });
 
-  
 function renderProducts() {
   let filtered = [...allProducts];
 
