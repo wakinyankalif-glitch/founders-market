@@ -83,13 +83,7 @@ function renderProducts() {
     filtered.sort((a, b) => Number(b.price_ugx) - Number(a.price_ugx));
   }
 
-  resultCount.textContent = filtered.length + " products";
-
-  if (filtered.length === 0) {
-    grid.innerHTML = "<p>No matching products found.</p>";
-    return;
-  }
-
+  
   grid.innerHTML = filtered.map(product => {
     const supplierOrder = product.fulfillment_type === "supplier_order";
     const productId = product["Founders Sample Products"];
@@ -116,6 +110,12 @@ function renderProducts() {
           <p>${supplierOrder
             ? "Available on supplier order"
             : "Stock: " + Number(product.stock_quantity || 0)}</p>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
         </div>
       </div>
     `;
