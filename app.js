@@ -133,7 +133,7 @@ function renderProducts() {
 
   if (sortSelect.value === "high") {
     filtered.sort((a, b) =>
-      Number(b.price_ugx) - Number(a.price_ugx)
+      Number(b.price_ugx) - Number(a.price_ug)
     );
   }
 
@@ -162,7 +162,7 @@ function renderProducts() {
           <strong>
             ${supplierOrder
               ? "Price on request"
-              : "UGX " + Number(product.price_ugx || 0).toLocaleString()}
+              : "UGX " + Number(product.price_ug || 0).toLocaleString()}
           </strong>
           <button class="add-to-cart"
             onclick="${supplierOrder
