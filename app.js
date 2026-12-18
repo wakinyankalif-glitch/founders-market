@@ -43,8 +43,6 @@ const categoryOptions = [
       activeCategory = button.dataset.category;
       renderProducts();
     });
-  });
-}
 
 function renderCategories() {
   categoriesEl.innerHTML = categoryOptions.map(category => `
