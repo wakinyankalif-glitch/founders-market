@@ -46,7 +46,6 @@ const categoryOptions = [
   });
 }
 
-function renderProducts() {
 function renderCategories() {
   categoriesEl.innerHTML = categoryOptions.map(category => `
     <button class="category-button"
