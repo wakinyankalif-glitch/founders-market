@@ -106,19 +106,23 @@ function renderProducts() {
     : `UGX ${Number(product.price_ugx || 0).toLocaleString()}`}
 </strong>
 
-{product.fulfillment_type === "supplier_order" ? `
-  <button class="add-to-cart"
-    onclick="requestSupplierQuote('${product["Founders Sample Products"]}')">
-    Request Supplier Quote
-  </button>
-  <p>Available on supplier order</p>
-` : `
-  <button class="add-to-cart"
-    onclick="addToCart('${product["Founders Sample Products"]}')">
-    Add to Cart
-  </button>
-  <p>Stock: ${Number(product.stock_quantity || 0)}</p>
-`}
+<strong>${product.fulfillment_type === "supplier_order"
+  ? "Price on request"
+  : "UGX " + Number(product.price_ugx || 0).toLocaleString()}</strong>
+
+<button class="add-to-cart"
+  onclick="${product.fulfillment_type === "supplier_order"
+    ? "requestSupplierQuote('" + product["Founders Sample Products"] + "')"
+    : "addToCart('" + product["Founders Sample Products"] + "')"}">
+  ${product.fulfillment_type === "supplier_order"
+    ? "Request Supplier Quote"
+    : "Add to Cart"}
+</button>
+
+<p>${product.fulfillment_type === "supplier_order"
+  ? "Available on supplier order"
+  : "Stock: " + Number(product.stock_quantity || 0)}</p>
+
 
 function addToCart(productId) {
   const product = allProducts.find(
