@@ -55,6 +55,7 @@ function renderCategories() {
   });
 }
 
+
 function renderProducts() {
   let filtered = [...allProducts];
 
@@ -89,61 +90,38 @@ function renderProducts() {
     return;
   }
 
-  grid.innerHTML = filtered.map(product => `
-    <div class="product-card">
-      <div class="product-image">
-        ${product.image_url
-          ? `<img src="${product.image_url}" alt="Product">`
-          : "🛍️"}
+  grid.innerHTML = filtered.map(product => {
+    const supplierOrder = product.fulfillment_type === "supplier_order";
+    const productId = product["Founders Sample Products"];
+
+    return `
+      <div class="product-card">
+        <div class="product-image">
+          ${product.image_url
+            ? `<img src="${product.image_url}" alt="Product">`
+            : "🛍️"}
+        </div>
+        <div class="product-info">
+          <h3>${product["Fashion"] || "Product"}</h3>
+          <p>${product["The Founders sample products"] || ""}</p>
+          <strong>${supplierOrder
+            ? "Price on request"
+            : "UGX " + Number(product.price_ugx || 0).toLocaleString()}</strong>
+          <button class="add-to-cart"
+            onclick="${supplierOrder
+              ? `requestSupplierQuote('${productId}')`
+              : `addToCart('${productId}')`}">
+            ${supplierOrder ? "Request Supplier Quote" : "Add to Cart"}
+          </button>
+          <p>${supplierOrder
+            ? "Available on supplier order"
+            : "Stock: " + Number(product.stock_quantity || 0)}</p>
+        </div>
       </div>
-      <div class="product-info">
-        <h3>${product["Fashion"] || "Product"}</h3>
-        <p>${product["The Founders sample products"] || ""}</p>
-        
-<strong>
-  {product.fulfillment_type === "supplier_order"
-    ? "Price on request"
-    : `UGX ${Number(product.price_ugx || 0).toLocaleString()}`}
-</strong>
-
-<strong>${product.fulfillment_type === "supplier_order"
-  ? "Price on request"
-  : "UGX " + Number(product.price_ugx || 0).toLocaleString()}</strong>
-
-<button class="add-to-cart"
-  onclick="${product.fulfillment_type === "supplier_order"
-    ? "requestSupplierQuote('" + product["Founders Sample Products"] + "')"
-    : "addToCart('" + product["Founders Sample Products"] + "')"}">
-  ${product.fulfillment_type === "supplier_order"
-    ? "Request Supplier Quote"
-    : "Add to Cart"}
-</button>
-
-<p>${product.fulfillment_type === "supplier_order"
-  ? "Available on supplier order"
-  : "Stock: " + Number(product.stock_quantity || 0)}</p>
-
-
-function requestSupplierQuote(productId) {
-  const product = allProducts.find(
-    item => String(item["Founders Sample Products"]) === String(productId)
-  );
-
-  if (!product) {
-    alert("Product not found. Please try again.");
-    return;
-  }
-
-  const productName = product["Fashion"] || "Product";
-
-  const message =
-    `Hello FOUNDERS MARKET, I would like a supplier quote for ${productName}. Please share the current price, availability and delivery details.`;
-
-  window.open(
-    "https://wa.me/256774189070?text=" + encodeURIComponent(message),
-    "_blank"
-  );
+    `;
+  }).join("");
 }
+
 
 function addToCart(productId) {
   const product = allProducts.find(
