@@ -1,4 +1,4 @@
-alert("FOUNDERS MARKET JAVASCRIPT LOADED");
+
 // THE FOUNDERS MARKET
 // Supabase product connection
 
