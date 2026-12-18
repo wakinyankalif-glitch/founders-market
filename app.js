@@ -54,6 +54,7 @@ function renderCategories() {
     });
   });
 
+
 function renderProducts() {
   let filtered = [...allProducts];
 
@@ -120,25 +121,6 @@ function renderProducts() {
   }).join("");
 }
 
-function requestSupplierQuote(productId) {
-  const product = allProducts.find(
-    item => String(item["Founders Sample Products"]) === String(productId)
-  );
-
-  if (!product) {
-    alert("Product not found. Please try again.");
-    return;
-  }
-
-  const message = "Hello FOUNDERS MARKET, I would like a supplier quote for " +
-    (product["Fashion"] || "this product") +
-    ". Please share the current price, availability and delivery details.";
-
-  window.open(
-    "https://wa.me/256774189070?text=" + encodeURIComponent(message),
-    "_blank"
-  );
-}
 
 function addToCart(productId) {
   const product = allProducts.find(
