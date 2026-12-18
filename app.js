@@ -58,7 +58,8 @@ function renderCategories() {
       renderProducts();
     });
   });
-
+)
+  
 function renderProducts() {
   let filtered = [...allProducts];
 
