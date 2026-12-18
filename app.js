@@ -99,16 +99,26 @@ function renderProducts() {
       <div class="product-info">
         <h3>${product["Fashion"] || "Product"}</h3>
         <p>${product["The Founders sample products"] || ""}</p>
-        <strong>UGX ${Number(product.price_ugx || 0).toLocaleString()}</strong>
-        <button class="add-to-cart"
-  onclick="addToCart('${product["Founders Sample Products"]}')"
-  Add to Cart
-</button>
-        <p>Stock: ${Number(product.stock_quantity || 0)}</p>
-      </div>
-    </div>
-  `).join("");
-}
+        
+<strong>
+  {product.fulfillment_type === "supplier_order"
+    ? "Price on request"
+    : `UGX ${Number(product.price_ugx || 0).toLocaleString()}`}
+</strong>
+
+{product.fulfillment_type === "supplier_order" ? `
+  <button class="add-to-cart"
+    onclick="requestSupplierQuote('${product["Founders Sample Products"]}')">
+    Request Supplier Quote
+  </button>
+  <p>Available on supplier order</p>
+` : `
+  <button class="add-to-cart"
+    onclick="addToCart('${product["Founders Sample Products"]}')">
+    Add to Cart
+  </button>
+  <p>Stock: ${Number(product.stock_quantity || 0)}</p>
+`}
 
 function addToCart(productId) {
   const product = allProducts.find(
