@@ -106,6 +106,21 @@ function renderCategories() {
   });
 }
 
+function renderCategories() {
+  categoriesEl.innerHTML = categoryOptions.map(category => `
+    <button class="category-button" data-category="${category.id}">
+      ${category.name}
+    </button>
+  `).join("");
+
+  categoriesEl.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+      renderProducts();
+    });
+  });
+}
+
 function renderProducts() {
   let filtered = [...allProducts];
 
@@ -125,15 +140,11 @@ function renderProducts() {
   }
 
   if (sortSelect.value === "low") {
-    filtered.sort((a, b) =>
-      Number(a.price_ugx) - Number(b.price_ugx)
-    );
+    filtered.sort((a, b) => Number(a.price_ugx) - Number(b.price_ugx));
   }
 
   if (sortSelect.value === "high") {
-    filtered.sort((a, b) =>
-      Number(b.price_ugx) - Number(a.price_ugx)
-    );
+    filtered.sort((a, b) => Number(b.price_ugx) - Number(a.price_ugx));
   }
 
   resultCount.textContent = filtered.length + " products";
@@ -144,9 +155,7 @@ function renderProducts() {
   }
 
   grid.innerHTML = filtered.map(product => {
-    const supplierOrder =
-      product.fulfillment_type === "supplier_order";
-
+    const supplierOrder = product.fulfillment_type === "supplier_order";
     const id = product["Founders Sample Products"];
 
     return `
