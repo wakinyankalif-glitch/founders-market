@@ -137,6 +137,7 @@ function requestSupplierQuote(productId) {
 }
 
 
+
 function addToCart(productId) {
   const product = allProducts.find(
     item => String(item["Founders Sample Products"]) === String(productId)
