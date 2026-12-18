@@ -60,7 +60,15 @@ function renderProducts() {
   if (activeCategory !== "All") {
     filtered = filtered.filter(p => p.category_id === activeCategory);
   }
+  categoriesEl.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+      renderProducts();
+    });
+  });
+}
 
+function renderProducts() {
   const search = searchInput.value.toLowerCase().trim();
 
   if (search) {
@@ -134,7 +142,6 @@ function requestSupplierQuote(productId) {
     "_blank"
   );
 }
-
 
 
 function addToCart(productId) {
