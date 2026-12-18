@@ -91,7 +91,8 @@ function renderCategories() {
   });
 }
 
-  function renderCategories() {
+
+function renderCategories() {
   categoriesEl.innerHTML = categoryOptions.map(category => `
     <button class="category-button"
       data-category="${category.id}">
@@ -133,7 +134,7 @@ function renderProducts() {
 
   if (sortSelect.value === "high") {
     filtered.sort((a, b) =>
-      Number(b.price_ugx) - Number(a.price_ug)
+      Number(b.price_ugx) - Number(a.price_ugx)
     );
   }
 
@@ -162,7 +163,7 @@ function renderProducts() {
           <strong>
             ${supplierOrder
               ? "Price on request"
-              : "UGX " + Number(product.price_ug || 0).toLocaleString()}
+              : "UGX " + Number(product.price_ugx || 0).toLocaleString()}
           </strong>
           <button class="add-to-cart"
             onclick="${supplierOrder
@@ -178,6 +179,7 @@ function renderProducts() {
     `;
   }).join("");
 }
+
 
 function requestSupplierQuote(productId) {
   const product = allProducts.find(
