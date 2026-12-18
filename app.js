@@ -178,7 +178,6 @@ function renderProducts() {
   }).join("");
 }
 
-
 function requestSupplierQuote(productId) {
   const product = allProducts.find(
     p => String(p["Founders Sample Products"]) === String(productId)
