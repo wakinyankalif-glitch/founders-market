@@ -59,18 +59,15 @@ function renderProducts() {
   let filtered = [...allProducts];
 
   if (activeCategory !== "All") {
-    filtered = filtered.filter(
-      product => product.category_id === activeCategory
-    );
+    filtered = filtered.filter(p => p.category_id === activeCategory);
   }
 
   const search = searchInput.value.toLowerCase().trim();
 
   if (search) {
-    filtered = filtered.filter(product =>
-      String(product["Fashion"] || "").toLowerCase().includes(search) ||
-      String(product["The Founders sample products"] || "")
-        .toLowerCase().includes(search)
+    filtered = filtered.filter(p =>
+      String(p["Fashion"] || "").toLowerCase().includes(search) ||
+      String(p["The Founders sample products"] || "").toLowerCase().includes(search)
     );
   }
 
@@ -91,7 +88,7 @@ function renderProducts() {
 
   grid.innerHTML = filtered.map(product => {
     const supplierOrder = product.fulfillment_type === "supplier_order";
-    const productId = product["Founders Sample Products"];
+    const id = product["Founders Sample Products"];
 
     return `
       <div class="product-card">
@@ -102,14 +99,13 @@ function renderProducts() {
         </div>
         <div class="product-info">
           <h3>${product["Fashion"] || "Product"}</h3>
-          <p>${product["The Founders sample products"] || ""}</p>
           <strong>${supplierOrder
             ? "Price on request"
             : "UGX " + Number(product.price_ugx || 0).toLocaleString()}</strong>
           <button class="add-to-cart"
             onclick="${supplierOrder
-              ? `requestSupplierQuote('${productId}')`
-              : `addToCart('${productId}')`}">
+              ? `requestSupplierQuote('${id}')`
+              : `addToCart('${id}')`}">
             ${supplierOrder ? "Request Supplier Quote" : "Add to Cart"}
           </button>
           <p>${supplierOrder
@@ -120,7 +116,6 @@ function renderProducts() {
     `;
   }).join("");
 }
-
 
 function requestSupplierQuote(productId) {
   const product = allProducts.find(
@@ -141,6 +136,7 @@ function requestSupplierQuote(productId) {
     "_blank"
   );
 }
+
 
 function addToCart(productId) {
   const product = allProducts.find(
