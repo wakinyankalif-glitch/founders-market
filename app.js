@@ -268,9 +268,7 @@ async function loadProducts() {
       const page = await response.json();
       allActiveProducts = allActiveProducts.concat(page);
 
-      if (page.length < pageSize) {
-        break;
-      }
+      if (page.length < pageSize) break;
 
       from += pageSize;
     }
