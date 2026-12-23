@@ -236,6 +236,7 @@ cartButton.addEventListener("click", () => {
 closeCart.addEventListener("click", () => {
   cartPanel.classList.add("hidden");
 });
+
 async function loadProducts() {
   if (!grid) {
     console.error("Product grid not found");
@@ -245,23 +246,38 @@ async function loadProducts() {
   grid.innerHTML = "<p>Loading products...</p>";
 
   try {
-    const response = await fetch(
-    `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active`,
-      {
-      headers: {
-  apikey: SUPABASE_KEY
-      }
-        
-      }
-    );
+    const pageSize = 1000;
+    let from = 0;
+    let allActiveProducts = [];
 
-    if (!response.ok) {
-      throw new Error(await response.text());
+    while (true) {
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active&order=%22Founders%20Sample%20Products%22.asc`,
+        {
+          headers: {
+            apikey: SUPABASE_KEY,
+            Range: `${from}-${from + pageSize - 1}`
+          }
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+
+      const page = await response.json();
+      allActiveProducts = allActiveProducts.concat(page);
+
+      if (page.length < pageSize) {
+        break;
+      }
+
+      from += pageSize;
     }
 
-    const data = await response.json();
-alert("Supabase returned " + data.length + " products");
-    allProducts = data;
+    allProducts = allActiveProducts;
+
+    console.log("Loaded active products:", allProducts.length);
 
     renderCategories();
     renderProducts();
@@ -273,6 +289,7 @@ alert("Supabase returned " + data.length + " products");
       "<p>Could not load products. Please try again.</p>";
   }
 }
+
 
 searchInput.addEventListener("input", renderProducts);
 sortSelect.addEventListener("change", renderProducts);
