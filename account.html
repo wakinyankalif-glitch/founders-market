@@ -79,16 +79,19 @@ Don't
         : "Registration submitted. Check your email to confirm your account.";
     }
 
-    async function login() {
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const message = document.getElementById("message");
+  async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
 
-      const { error } = await db.auth.signInWithPassword({ email, password });
+  const { error } = await db.auth.signInWithPassword({ email, password });
 
-      message.textContent = error
-        ? error.message
-   async function paySubscription() {
+  message.textContent = error
+    ? error.message
+    : "Login successful!";
+}
+
+async function paySubscription() {
   const message = document.getElementById("message");
 
   const { data: { session }, error } = await db.auth.getSession();
@@ -123,8 +126,8 @@ Don't
 
   } catch (err) {
     message.textContent = err.message;
-  }
-      }     : "Login successful! Customer account created.";
+  
+}
     }
   </script>
 </body>
