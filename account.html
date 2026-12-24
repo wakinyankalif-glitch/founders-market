@@ -92,26 +92,28 @@
 }
 
 
+
 async function paySubscription() {
   const message = document.getElementById("message");
 
-  const { data: { session }, error } = await db.auth.getSession();
-
-  if (error || !session) {
-    message.textContent = "Please log in first.";
-    return;
-  }
-
-  message.textContent = "Connecting to Pesapal...";
-
   try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error || !data.session) {
+      message.textContent = "Please log in first.";
+      return;
+    }
+
+    message.textContent = "Connecting to Pesapal...";
+
     const response = await fetch(
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      "https://tvcudegehieddykfiuti.supabase.co/functions/v1/PESAPAL-pAYMENTS",
       {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${session.access_token}`,
-          "Content-Type": "application/json"
+          "Authorization": "Bearer " + data.session.access_token,
+          "Content-Type": "application/json",
+          "apikey": "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA"
         },
         body: JSON.stringify({})
       }
@@ -130,10 +132,6 @@ async function paySubscription() {
   }
 }
 
-
-  } catch (err) {
-    message.textContent = err.message;
-  
 }
     }
   </script>
