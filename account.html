@@ -88,7 +88,43 @@ Don't
 
       message.textContent = error
         ? error.message
-        : "Login successful! Customer account created.";
+   async function paySubscription() {
+  const message = document.getElementById("message");
+
+  const { data: { session }, error } = await db.auth.getSession();
+
+  if (error || !session) {
+    message.textContent = "Please log in first.";
+    return;
+  }
+
+  message.textContent = "Connecting to Pesapal...";
+
+  try {
+    const response = await fetch(
+      "https://tvcudegehieddykfiuti.supabase.co/functions/v1/PESAPAL-pAYMENTS",
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${session.access_token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({})
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.redirect_url) {
+      throw new Error(result.error || "Payment request failed.");
+    }
+
+    window.location.href = result.redirect_url;
+
+  } catch (err) {
+    message.textContent = err.message;
+  }
+      }     : "Login successful! Customer account created.";
     }
   </script>
 </body>
