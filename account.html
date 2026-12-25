@@ -106,9 +106,10 @@ async function paySubscription() {
 
     message.textContent = "Connecting to Pesapal...";
 
-    const response = await fetch(
-          https://tvcudegehieddykfiuti.supabase.co/functions/v1/PESAPAL-pAYMENTS
-      {
+  const response = await fetch(
+  "https://tvcudegehieddykfiuti.supabase.co/functions/v1/PESAPAL-pAYMENTS",
+    {
+      
         method: "POST",
         headers: {
           "Authorization": "Bearer " + data.session.access_token,
