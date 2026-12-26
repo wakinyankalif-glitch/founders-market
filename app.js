@@ -31,6 +31,7 @@ const categoryOptions = [
   { name: "Fashion", id: "af0fd1b2-4071-43f2-bf71-5765167c3093" },
   { name: "Beauty", id: "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2" },
   { name: "Home & Furniture", id: "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a" },
+  { name: "Real Estate", id: "a9860cac-ea1f-43e3-ba07-430e148548a3" },
   { name: "Agriculture", id: "b43c418d-16f1-4171-bad1-d29f236f1d0e" },
   { name: "Automotive", id: "21b2574e-41d9-48f8-aa69-cc0b28e5e194" },
   { name: "Books & Stationery", id: "5ba68b9a-7968-4b26-ae42-a60de7242d79" },
