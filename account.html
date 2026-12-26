@@ -296,7 +296,7 @@ async function showDashboard(session) {
       "You are logged in, but no seller profile is linked to this account.";
     return;
   }
-
+currentSeller = seller;
   document.getElementById("shopName").textContent =
     seller.shop_name || "—";
   document.getElementById("verification").textContent =
