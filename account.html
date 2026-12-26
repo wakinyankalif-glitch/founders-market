@@ -80,6 +80,107 @@ button:disabled { opacity: 0.5; }
 <input id="email" type="email" placeholder="Email address">
 <input id="password" type="password" placeholder="Password">
 <button onclick="register()">Create Account</button>
+  <div class="panel">
+  <h3>Post a Property</h3>
+  <p class="muted">List land, houses, apartments, rentals and commercial property.</p>
+
+  <form id="propertyForm">
+
+    <label>Property title</label>
+    <input id="propertyTitle" required placeholder="e.g. House for sale in Jinja">
+
+    <label>Property type</label>
+    <select id="propertyType" required>
+      <option value="">Choose property type</option>
+      <option>Land</option>
+      <option>House</option>
+      <option>Apartment</option>
+      <option>Room</option>
+      <option>Commercial building</option>
+      <option>Office space</option>
+      <option>Warehouse</option>
+      <option>Farm</option>
+      <option>Other</option>
+    </select>
+
+    <label>Listing type</label>
+    <select id="listingType" required>
+      <option value="">Choose listing type</option>
+      <option value="sale">For sale</option>
+      <option value="rent">For rent</option>
+    </select>
+
+    <label>Property location</label>
+    <input id="propertyLocation" required placeholder="District, town and area">
+
+    <label>Price (UGX)</label>
+    <input id="propertyPrice" type="number" min="1" required>
+
+    <label>Land size</label>
+    <input id="landSize" type="number" min="0" step="any" placeholder="Optional">
+
+    <label>Land size unit</label>
+    <select id="landSizeUnit">
+      <option value="">Choose unit</option>
+      <option value="decimals">Decimals</option>
+      <option value="acres">Acres</option>
+      <option value="hectares">Hectares</option>
+      <option value="square metres">Square metres</option>
+    </select>
+
+    <label>Bedrooms</label>
+    <input id="bedrooms" type="number" min="0">
+
+    <label>Bathrooms</label>
+    <input id="bathrooms" type="number" min="0">
+
+    <label>Property tenure</label>
+    <select id="propertyTenure">
+      <option value="">Choose tenure</option>
+      <option>Mailo</option>
+      <option>Freehold</option>
+      <option>Leasehold</option>
+      <option>Customary</option>
+      <option>Not applicable</option>
+      <option>Not specified</option>
+    </select>
+
+    <label>Rent period</label>
+    <select id="rentPeriod">
+      <option value="">Not applicable</option>
+      <option value="daily">Daily</option>
+      <option value="weekly">Weekly</option>
+      <option value="monthly">Monthly</option>
+      <option value="yearly">Yearly</option>
+    </select>
+
+    <label>Parking spaces</label>
+    <input id="parkingSpaces" type="number" min="0">
+
+    <label>Year built</label>
+    <input id="yearBuilt" type="number" min="1800" max="2100">
+
+    <label>
+      <input id="furnished" type="checkbox" style="width:auto">
+      Furnished
+    </label>
+
+    <label>Contact phone</label>
+    <input id="propertyContact" type="tel" placeholder="Contact number">
+
+    <label>Property description</label>
+    <textarea id="propertyDescription" rows="5"
+      placeholder="Describe the property and its features"></textarea>
+
+    <label>Property photos (up to 8)</label>
+    <input id="propertyPhotos" type="file" accept="image/*" multiple required>
+
+    <button id="submitProperty" type="submit">
+      Submit Property Listing
+    </button>
+
+  </form>
+  </div>
 <button class="secondary" onclick="login()">Log In</button>
 </section>
 
