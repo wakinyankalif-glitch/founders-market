@@ -188,7 +188,41 @@ button:disabled { opacity: 0.5; }
 
   <form id="propertyForm">
 <p id="signedInAs" class="muted" style="text-align:center"></p>
+<label>Property title</label>
+<input id="propertyTitle" required placeholder="e.g. House for sale in Jinja">
 
+<label>Property type</label>
+<select id="propertyType" required>
+<option value="">Choose property type</option>
+<option>Land</option>
+<option>House</option>
+<option>Apartment</option>
+<option>Room</option>
+<option>Commercial building</option>
+<option>Office space</option>
+<option>Warehouse</option>
+<option>Farm</option>
+<option>Other</option>
+</select>
+
+<label>Listing type</label>
+<select id="listingType" required>
+<option value="">Choose listing type</option>
+<option value="sale">For sale</option>
+<option value="rent">For rent</option>
+</select>
+
+<label>Property location</label>
+<input id="propertyLocation" required placeholder="District, town and area">
+
+<label>Price (UGX)</label>
+<input id="propertyPrice" type="number" min="1" required>
+
+<label>Property description</label>
+<textarea id="propertyDescription" rows="5" placeholder="Describe the property"></textarea>
+
+<label>Property photos (up to 8)</label>
+<input id="propertyPhotos" type="file" accept="image/*" multiple required>
 <div class="panel">
 <h3>Shop Details</h3>
 <div class="rowline"><strong>Shop</strong><span id="shopName">Loading...</span></div>
