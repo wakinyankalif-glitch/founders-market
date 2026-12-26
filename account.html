@@ -168,6 +168,54 @@ button:disabled { opacity: 0.5; }
       placeholder="Describe the property and its features"></textarea>
 
     <label>Property photos (up to 8)</label>
+  <label>Contact phone</label>
+<input id="propertyContact" type="tel" placeholder="Contact number">
+
+<label>Land size</label>
+<input id="landSize" type="number" min="0" step="any">
+
+<label>Land size unit</label>
+<select id="landSizeUnit">
+<option value="">Choose unit</option>
+<option value="decimals">Decimals</option>
+<option value="acres">Acres</option>
+<option value="hectares">Hectares</option>
+<option value="square metres">Square metres</option>
+</select>
+
+<label>Bedrooms</label>
+<input id="bedrooms" type="number" min="0">
+
+<label>Bathrooms</label>
+<input id="bathrooms" type="number" min="0">
+
+<label>Property tenure</label>
+<select id="propertyTenure">
+<option value="">Choose tenure</option>
+<option>Mailo</option>
+<option>Freehold</option>
+<option>Leasehold</option>
+<option>Customary</option>
+<option>Not specified</option>
+</select>
+
+<label>Furnished</label>
+<input id="furnished" type="checkbox">
+
+<label>Parking spaces</label>
+<input id="parkingSpaces" type="number" min="0">
+
+<label>Rent period</label>
+<select id="rentPeriod">
+<option value="">Not applicable</option>
+<option value="daily">Daily</option>
+<option value="weekly">Weekly</option>
+<option value="monthly">Monthly</option>
+<option value="yearly">Yearly</option>
+</select>
+
+<label>Year built</label>
+<input id="yearBuilt" type="number" min="1800" max="2100">
     <input id="propertyPhotos" type="file" accept="image/*" multiple required>
 
     <button id="submitProperty" type="submit">
