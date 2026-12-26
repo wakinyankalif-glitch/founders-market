@@ -222,7 +222,7 @@ const db = window.supabase.createClient(
 );
 
 const message = document.getElementById("message");
-
+let currentSeller = null;
 async function register() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
