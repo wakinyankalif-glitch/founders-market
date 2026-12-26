@@ -1,114 +1,255 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Account | THE FOUNDERS MARKET</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f5f7;
-      margin: 0;
-      padding: 25px 15px;
-    }
-    .container {
-      max-width: 420px;
-      margin: 35px auto;
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 3px 15px #0001;
-    }
-    h2 { text-align: center; }
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 13px;
-      margin: 9px 0;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      background: #111;
-      color: white;
-      border: 0;
-      border-radius: 6px;
-      font-weight: bold;
-    }
-    .secondary { background: #555; }
-    #message { text-align: center; margin-top: 15px; }
-    a { display: block; text-align: center; margin-top: 20px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founders Market - Seller Account</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f5f7;
+  margin: 0;
+  padding: 20px 14px;
+  color: #222;
+}
+.container {
+  max-width: 520px;
+  margin: 25px auto;
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #0001;
+}
+h2, h3 { text-align: center; }
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: #111;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.secondary { background: #555; }
+.panel {
+  background: #f7f7f7;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.rowline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+.rowline:last-child { border-bottom: 0; }
+.muted { color: #666; font-size: 14px; }
+#message {
+  text-align: center;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+a {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+}
+[hidden] { display: none !important; }
+button:disabled { opacity: 0.5; }
+</style>
 </head>
 <body>
-  <div class="container">
-    <h2>THE FOUNDERS MARKET</h2>
-    <p style="text-align:center">Create an account or log in</p>
 
-    <input id="email" type="email" placeholder="Email address">
-    <input id="password" type="password" placeholder="Password">
+<div class="container">
+<h2>THE FOUNDERS MARKET</h2>
 
-    <button onclick="register()">Create Account</button>
-    <button class="secondary" onclick="login()">Log In</button>
-    <button onclick="paySubscription()">Pay UGX 30,000 Monthly Subscription</button>
+<section id="authSection">
+<p style="text-align:center">Seller Login</p>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="register()">Create Account</button>
+<button class="secondary" onclick="login()">Log In</button>
+</section>
 
-    <p id="message"></p>
-    <a href="index.html">Back to Marketplace</a>
-  </div>
+<section id="dashboard" hidden>
+<h3>Seller Dashboard</h3>
+<p id="signedInAs" class="muted" style="text-align:center"></p>
 
-  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-  <script>
-    const db = window.supabase.createClient(
-    "https://tvcudegehieddykfiuti.supabase.co",
-      "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA"
-    );
+<div class="panel">
+<h3>Shop Details</h3>
+<div class="rowline"><strong>Shop</strong><span id="shopName">Loading...</span></div>
+<div class="rowline"><strong>Verification</strong><span id="verification">Loading...</span></div>
+<div class="rowline"><strong>District</strong><span id="district">—</span></div>
+<div class="rowline"><strong>Phone</strong><span id="phone">—</span></div>
+</div>
 
-    async function register() {
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const message = document.getElementById("message");
+<div class="panel">
+<h3>Monthly Subscription</h3>
+<div class="rowline"><strong>Fee</strong><span>UGX 30,000</span></div>
+<div class="rowline"><strong>Status</strong><span id="subscriptionStatus">Checking...</span></div>
+<div class="rowline"><strong>Next payment</strong><span id="nextPayment">—</span></div>
+<p class="muted">Payment status is updated after Pesapal confirms payment.</p>
+<button id="payButton" onclick="paySubscription()">
+Pay UGX 30,000 Monthly Subscription
+</button>
+</div>
 
-      const { error } = await db.auth.signUp({ email, password });
+<button class="secondary" onclick="logout()">Log Out</button>
+</section>
 
-      message.textContent = error
-        ? error.message
-        : "Registration submitted. Check your email to confirm your account.";
-    }
+<p id="message" role="status"></p>
+<a href="index.html">Back to Marketplace</a>
+</div>
 
-  async function login() {
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script>
+const db = window.supabase.createClient(
+  "https://tvcudegehieddykfiuti.supabase.co",
+  "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA"
+);
+
+const message = document.getElementById("message");
+
+async function register() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
-  const message = document.getElementById("message");
 
-  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  const { error } = await db.auth.signUp({ email, password });
 
   message.textContent = error
     ? error.message
-    : "Login successful!";
+    : "Registration submitted. Check your email to confirm your account.";
 }
 
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  message.textContent = "Signing in...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  await showDashboard(data.session);
+}
+
+async function showDashboard(session) {
+  if (!session) return;
+
+  document.getElementById("authSection").hidden = true;
+  document.getElementById("dashboard").hidden = false;
+  document.getElementById("signedInAs").textContent =
+    "Signed in as " + session.user.email;
+
+  message.textContent = "Loading your seller account...";
+
+  const { data: seller, error: sellerError } = await db
+    .from("sellers")
+    .select('"Owners id",shop_name,phone,district,verification_status')
+    .eq("owner_id", session.user.id)
+    .maybeSingle();
+
+  if (sellerError) {
+    message.textContent =
+      "Could not load seller details: " + sellerError.message;
+    return;
+  }
+
+  if (!seller) {
+    document.getElementById("shopName").textContent =
+      "No seller profile found";
+    document.getElementById("verification").textContent = "Unavailable";
+    document.getElementById("subscriptionStatus").textContent =
+      "No seller profile";
+    document.getElementById("payButton").disabled = true;
+    message.textContent =
+      "You are logged in, but no seller profile is linked to this account.";
+    return;
+  }
+
+  document.getElementById("shopName").textContent =
+    seller.shop_name || "—";
+  document.getElementById("verification").textContent =
+    seller.verification_status || "Pending";
+  document.getElementById("district").textContent =
+    seller.district || "—";
+  document.getElementById("phone").textContent =
+    seller.phone || "—";
+
+  const { data: subscriptions, error: subError } = await db
+    .from("seller_subscriptions")
+    .select("status,next_payment_date,created_at")
+    .eq("seller_id", seller["Owners id"])
+    .order("created_at", { ascending: false })
+    .limit(1);
+
+  if (subError) {
+    document.getElementById("subscriptionStatus").textContent =
+      "Could not load";
+    message.textContent =
+      "Seller loaded, but subscription status could not be read: " +
+      subError.message;
+    return;
+  }
+
+  if (subscriptions && subscriptions.length > 0) {
+    document.getElementById("subscriptionStatus").textContent =
+      subscriptions[0].status || "Pending";
+    document.getElementById("nextPayment").textContent =
+      subscriptions[0].next_payment_date || "Not set";
+  } else {
+    document.getElementById("subscriptionStatus").textContent =
+      "No subscription record";
+  }
+
+  message.textContent = "Welcome to your seller dashboard.";
+}
 
 async function paySubscription() {
-  const message = document.getElementById("message");
+  const { data, error } = await db.auth.getSession();
+
+  if (error || !data.session) {
+    message.textContent = "Please log in first.";
+    return;
+  }
+
+  const button = document.getElementById("payButton");
+  button.disabled = true;
+  message.textContent = "Connecting to Pesapal...";
 
   try {
-    const { data, error } = await db.auth.getSession();
-
-    if (error || !data.session) {
-      message.textContent = "Please log in first.";
-      return;
-    }
-
-    message.textContent = "Connecting to Pesapal...";
-
-  const response = await fetch(
-  "https://tvcudegehieddykfiuti.supabase.co/functions/v1/PESAPAL-pAYMENTS",
-    {
-      
+    const response = await fetch(
+      "https://tvcudegehieddykfiuti.supabase.co/functions/v1/PESAPAL-pAYMENTS",
+      {
         method: "POST",
         headers: {
           "Authorization": "Bearer " + data.session.access_token,
@@ -129,10 +270,29 @@ async function paySubscription() {
 
   } catch (err) {
     message.textContent = err.message || "Payment request failed.";
+    button.disabled = false;
+  }
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    message.textContent = error.message;
+    return;
   }
 
-    }
-  </script>
+  document.getElementById("dashboard").hidden = true;
+  document.getElementById("authSection").hidden = false;
+  document.getElementById("email").value = "";
+  document.getElementById("password").value = "";
+  message.textContent = "You have logged out.";
+}
+
+db.auth.getSession().then(({ data }) => {
+  if (data.session) showDashboard(data.session);
+});
+</script>
+
 </body>
 </html>
-
