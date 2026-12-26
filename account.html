@@ -334,7 +334,112 @@ currentSeller = seller;
 
   message.textContent = "Welcome to your seller dashboard.";
 }
+document.getElementById("propertyForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
 
+  if (!currentSeller || !currentSeller["Owners id"]) {
+    message.textContent = "Seller profile not found. Please log in again.";
+    return;
+  }
+
+  const form = event.currentTarget;
+  const button = document.getElementById("submitProperty");
+  const photos = Array.from(document.getElementById("propertyPhotos").files || []);
+
+  if (photos.length < 1 || photos.length > 8) {
+    message.textContent = "Please select between 1 and 8 photos.";
+    return;
+  }
+
+  if (photos.some(file => !file.type.startsWith("image/"))) {
+    message.textContent = "Please select image files only.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Uploading photos. Please wait...";
+
+  try {
+    const imageUrls = [];
+
+    for (const file of photos) {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = currentSeller["Owners id"] + "/" +
+        Date.now() + "_" + Math.random().toString(36).slice(2) +
+        "_" + safeName;
+
+      const { error: uploadError } = await db.storage
+        .from("product-images")
+        .upload(path, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data } = db.storage
+        .from("product-images")
+        .getPublicUrl(path);
+
+      imageUrls.push(data.publicUrl);
+    }
+
+    const numberValue = id => {
+      const value = document.getElementById(id).value;
+      return value === "" ? null : Number(value);
+    };
+
+    const title = document.getElementById("propertyTitle").value.trim();
+    const price = Number(document.getElementById("propertyPrice").value);
+    const description = document.getElementById("propertyDescription").value.trim();
+
+    const listing = {
+      "Founders store": currentSeller["Owners id"],
+      "Founders sample products": false,
+      "The Founders sample products": "Real Estate",
+      "Fashion": title,
+      category_id: "a9860cac-ea1f-43e3-ba07-430e148548a3",
+      price_ugx: price,
+      stock_quantity: 1,
+      image_url: imageUrls[0],
+      property_images: imageUrls,
+      description: description,
+      property_description: description,
+      property_type: document.getElementById("propertyType").value,
+      listing_type: document.getElementById("listingType").value,
+      property_location: document.getElementById("propertyLocation").value.trim(),
+      property_price_ugx: price,
+      property_contact: document.getElementById("propertyContact").value.trim() || currentSeller.phone || null,
+      land_size: numberValue("landSize"),
+      land_size_unit: document.getElementById("landSizeUnit").value || null,
+      bedrooms: numberValue("bedrooms"),
+      bathrooms: numberValue("bathrooms"),
+      property_tenure: document.getElementById("propertyTenure").value || null,
+      furnished: document.getElementById("furnished").checked,
+      parking_spaces: numberValue("parkingSpaces"),
+      property_rent_period: document.getElementById("rentPeriod").value || null,
+      property_year_built: numberValue("yearBuilt"),
+      property_status: "available",
+      "Active": "draft"
+    };
+
+    const { error: insertError } = await db
+      .from("products")
+      .insert(listing);
+
+    if (insertError) throw insertError;
+
+    message.textContent =
+      "Property submitted successfully. Your listing is saved as a draft for review.";
+
+    form.reset();
+
+  } catch (error) {
+    message.textContent = "Property submission failed: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
 async function paySubscription() {
   const { data, error } = await db.auth.getSession();
 
