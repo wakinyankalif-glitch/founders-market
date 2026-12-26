@@ -95,7 +95,7 @@ function renderProducts() {
       <div class="product-card">
         <div class="product-image">
           ${product.image_url
-            ? `<img src="${product.image_url}" alt="Product">`
+            ? `<a href="${product.image_url}" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;"><img src="${product.image_url}" alt="Product image" style="width:100%;height:100%;object-fit:cover;"></a>`
             : "🛍️"}
         </div>
         <div class="product-info">
