@@ -306,6 +306,18 @@ closeCart.addEventListener("click", () => {
 });
 
 async function loadProducts() {
+  document.getElementById("refreshProducts")
+  .addEventListener("click", async function () {
+    this.disabled = true;
+    this.textContent = "Refreshing...";
+
+    try {
+      await loadProducts();
+    } finally {
+      this.disabled = false;
+      this.textContent = "↻ Refresh Products";
+    }
+  });
   if (!grid) {
     console.error("Product grid not found");
     return;
