@@ -95,9 +95,12 @@ function renderProducts() {
     return `
       <div class="product-card">
         <div class="product-image">
-          ${product.image_url
-            ? `<a href="${product.image_url}" target="_selfrel="noopener" style="display:block;width:100%;height:100%;"><img src="${product.image_url}" alt="Product image" style="width:100%;height:100%;object-fit:cover;"></a>`
-            : "🛍️"}
+      ${product.image_url
+  ? `<img src="${product.image_url}"
+      alt="${product["Fashion"] || "Product"}"
+      loading="lazy"
+      style="display:block;width:100%;height:100%;object-fit:cover;">`
+  : "🛍️"}
         </div>
         <div class="product-info">
           <h3>${product["Fashion"] || "Product"}</h3>
