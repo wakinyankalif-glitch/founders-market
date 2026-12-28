@@ -14,6 +14,61 @@ const resultCount = document.getElementById("resultCount");
 
 let activeCategory = "All";
 let allProducts = [];
+
+// PRODUCT IMAGE VIEWER
+const imageViewer = document.createElement("div");
+imageViewer.id = "imageViewer";
+
+imageViewer.style.cssText = `
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(0,0,0,0.94);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+`;
+
+imageViewer.innerHTML = `
+  <button id="closeImageViewer"
+    style="position:absolute;top:15px;right:20px;
+    font-size:32px;background:white;border:0;
+    border-radius:50%;width:45px;height:45px;">
+    &times;
+  </button>
+  <img id="largeProductImage"
+    style="max-width:100%;max-height:85vh;object-fit:contain;">
+`;
+
+document.body.appendChild(imageViewer);
+
+const largeProductImage =
+  document.getElementById("largeProductImage");
+
+function openProductImage(url, alt) {
+  if (!url) return;
+  largeProductImage.src = url;
+  largeProductImage.alt = alt || "Product image";
+  imageViewer.style.display = "flex";
+}
+
+function closeProductImage() {
+  imageViewer.style.display = "none";
+  largeProductImage.src = "";
+}
+
+document.getElementById("closeImageViewer")
+  .addEventListener("click", closeProductImage);
+
+imageViewer.addEventListener("click", event => {
+  if (event.target === imageViewer) closeProductImage();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeProductImage();
+});
+
 // SHOPPING CART
 let cart = [];
 
