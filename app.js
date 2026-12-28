@@ -95,12 +95,13 @@ function renderProducts() {
     return `
       <div class="product-card">
         <div class="product-image">
-      ${product.image_url
-  ? `<img src="${product.image_url}"
-      alt="${product["Fashion"] || "Product"}"
-      loading="lazy"
-      style="display:block;width:100%;height:100%;object-fit:cover;">`
-  : "🛍️"}
+      <img
+  src="${product.image_url}"
+  alt="${product["Fashion"] || "Product"}"
+  loading="eager"
+  onerror="this.style.display='none'; this.parentElement.innerHTML='Image failed to load';"
+  style="display:block;width:100%;height:100%;object-fit:cover;"
+>
         </div>
         <div class="product-info">
           <h3>${product["Fashion"] || "Product"}</h3>
