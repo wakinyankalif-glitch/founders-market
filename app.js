@@ -55,6 +55,7 @@ function renderCategories() {
   });
 }
 
+
 function renderProducts() {
   let filtered = [...allProducts];
 
@@ -95,150 +96,33 @@ function renderProducts() {
     return `
       <div class="product-card">
         <div class="product-image">
-      <img
-  
-<img
-  class="product-preview"
-  src="${product.image_url}"
-  alt="${product["Fashion"] || "Product"}"
-  loading="eager"
-  tabindex="0"
-  role="button"
-  aria-label="View ${product["Fashion"] || "product"} image"
-  onerror="this.style.display='none'; this.parentElement.textContent='Image unavailable';"
-  style="display:block;width:100%;height:100%;object-fit:cover;"
->
- 
-// PRODUCT IMAGE VIEWER
-const imageViewer = document.createElement("div");
-imageViewer.id = "imageViewer";
-
-imageViewer.innerHTML = `
-  <button type="button" id="closeImageViewer"
-    aria-label="Close image">&times;</button>
-  <img id="largeProductImage" src="" alt="Product image">
-`;
-
-document.body.appendChild(imageViewer);
-
-const imageViewerStyles = document.createElement("style");
-imageViewerStyles.textContent = `
-  #imageViewer {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: rgba(0,0,0,0.92);
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-
-  #imageViewer.open {
-    display: flex;
-  }
-
-  #largeProductImage {
-    max-width: 100%;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 8px;
-  }
-
-  #closeImageViewer {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    border: none;
-    background: #fff;
-    color: #111;
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    font-size: 30px;
-    cursor: pointer;
-  }
-
-  .product-image img.product-preview {
-    cursor: zoom-in;
-  }
-`;
-
-document.head.appendChild(imageViewerStyles);
-
-const largeProductImage =
-  document.getElementById("largeProductImage");
-
-function closeProductImage() {
-  imageViewer.classList.remove("open");
-  largeProductImage.src = "";
-}
-
-function openProductImage(url, alt) {
-  if (!url) return;
-
-  largeProductImage.src = url;
-  largeProductImage.alt = alt || "Product image";
-  imageViewer.classList.add("open");
-}
-
-document.getElementById("closeImageViewer")
-  .addEventListener("click", closeProductImage);
-
-imageViewer.addEventListener("click", event => {
-  if (event.target === imageViewer) {
-    closeProductImage();
-  }
-});
-
-largeProductImage.addEventListener("click", event => {
-  event.stopPropagation();
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeProductImage();
-  }
-});
-
-// Handle product image taps
-grid.addEventListener("click", event => {
-  const image = event.target.closest("img.product-preview");
-
-  if (!image || !grid.contains(image)) return;
-
-  openProductImage(image.src, image.alt);
-});
-
-// Also support keyboard access
-grid.addEventListener("keydown", event => {
-  const image = event.target.closest("img.product-preview");
-
-  if (image && (event.key === "Enter" || event.key === " ")) {
-    event.preventDefault();
-    openProductImage(image.src, image.alt);
-  }
-});
-
-  alt="${product["Fashion"] || "Product"}"
-  loading="eager"
-  onerror="this.style.display='none'; this.parentElement.innerHTML='Image failed to load';"
-  style="display:block;width:100%;height:100%;object-fit:cover;"
->
+          <img
+            class="product-preview"
+            src="${product.image_url || ""}"
+            alt="${product["Fashion"] || "Product"}"
+            loading="eager"
+            onclick="openProductImage(this.src, this.alt)"
+            style="display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in;"
+            onerror="this.style.display='none'; this.parentElement.textContent='Image unavailable';"
+          >
         </div>
+
         <div class="product-info">
           <h3>${product["Fashion"] || "Product"}</h3>
+
           <strong>
             ${supplierOrder
               ? "Price on request"
               : "UGX " + Number(product.price_ugx || 0).toLocaleString()}
           </strong>
+
           <button class="add-to-cart"
             onclick="${supplierOrder
               ? `requestSupplierQuote('${id}')`
               : `addToCart('${id}')`}">
             ${supplierOrder ? "Request Supplier Quote" : "Add to Cart"}
           </button>
+
           <p>${supplierOrder
             ? "Available on supplier order"
             : "Stock: " + Number(product.stock_quantity || 0)}</p>
@@ -247,6 +131,7 @@ grid.addEventListener("keydown", event => {
     `;
   }).join("");
 }
+
 
 function requestSupplierQuote(productId) {
   const product = allProducts.find(
