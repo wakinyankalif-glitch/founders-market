@@ -1248,29 +1248,27 @@ select:focus-visible {
   background: #f7f6f2;
 }
 
-/* PRODUCT IMAGE DISPLAY */
-.product-image {
-  width: 100% !important;
+/* HOMEPAGE PRODUCT CARD IMAGES ONLY */
+
+.product-card .product-image {
+  width: 100%;
   height: 200px !important;
-  padding: 10px !important;
+  padding: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #ffffff !important;
+  background: #ffffff;
 }
 
-.product-image img,
-.product-card img,
-.product-preview {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
+.product-card .product-image img {
+  width: 75% !important;
+  height: 75% !important;
+  max-width: 75% !important;
+  max-height: 75% !important;
   object-fit: contain !important;
-  object-position: center !important;
-  padding: 8px !important;
-  box-sizing: border-box;
+  object-position: center;
+  padding: 0 !important;
   transform: none !important;
 }
 
