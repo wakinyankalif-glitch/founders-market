@@ -78,6 +78,10 @@
   }
 
   function showShelves() {
+    const featured = allProducts
+      .filter(p => p.status === "active" && p.image_url)
+      .slice(0, 8);
+
     const visible = shelves.map(shelf => ({
       ...shelf,
       products: allProducts.filter(p =>
@@ -86,20 +90,36 @@
       )
     })).filter(shelf => shelf.products.length);
 
-    shelvesEl.innerHTML = visible.map((shelf, i) => `
-      <section class="product-shelf">
-        <div class="shelf-heading">
-          <div>
-            <span class="shelf-kicker">FOUNDERS COLLECTION</span>
-            <h3>${esc(shelf.title)}</h3>
-            <p>${esc(shelf.subtitle)}</p>
+    shelvesEl.innerHTML = `
+      ${featured.length ? `
+        <section class="product-shelf featured-shelf">
+          <div class="shelf-heading">
+            <div>
+              <span class="shelf-kicker">HANDPICKED FOR YOU</span>
+              <h3>Featured Products</h3>
+              <p>Discover something special today.</p>
+            </div>
           </div>
-          <button class="shelf-explore" data-shelf-category="${esc(shelf.id)}">Explore all <span>→</span></button>
-        </div>
-        <div class="shelf-track" id="fm-shelf-${i}">
-          ${shelf.products.map(card).join("")}
-        </div>
-      </section>`).join("");
+          <div class="shelf-track">
+            ${featured.map(card).join("")}
+          </div>
+        </section>
+      ` : ""}
+      ${visible.map((shelf, i) => `
+        <section class="product-shelf">
+          <div class="shelf-heading">
+            <div>
+              <span class="shelf-kicker">FOUNDERS COLLECTION</span>
+              <h3>${esc(shelf.title)}</h3>
+              <p>${esc(shelf.subtitle)}</p>
+            </div>
+            <button class="shelf-explore" data-shelf-category="${esc(shelf.id)}">Explore all <span>→</span></button>
+          </div>
+          <div class="shelf-track" id="fm-shelf-${i}">
+            ${shelf.products.map(card).join("")}
+          </div>
+        </section>`).join("")}
+    `;
 
     shelvesEl.hidden = false;
     gridEl.hidden = true;
