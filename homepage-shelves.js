@@ -104,11 +104,12 @@ function showShelves() {
     "Toys & Games": "toys-games"
   };
 
-  function categoryBanner(shelf) {
-    const products = shelf.products.filter(p => p.image_url);
-    if (!products.length) return "";
+function categoryBanner(shelf) {
+  const products = shelf.products.filter(p => p.image_url);
+  if (!products.length) return "";
 
-    return `
+  return `
+    <div class="promo-section category-promo">
       <section class="promo-banner category-banner ${bannerStyles[shelf.title]}">
         <div class="promo-heading">
           <div>
@@ -118,11 +119,12 @@ function showShelves() {
           </div>
           <span class="promo-decoration">✦</span>
         </div>
-        <div class="promo-products">
-          ${products.slice(0, 8).map(card).join("")}
-        </div>
-      </section>`;
-  }
+      </section>
+      <div class="promo-products">
+        ${products.slice(0, 8).map(card).join("")}
+      </div>
+    </div>`;
+}
 
   shelvesEl.innerHTML = `
     ${featured.length ? `
