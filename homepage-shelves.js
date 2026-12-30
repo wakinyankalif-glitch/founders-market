@@ -160,13 +160,25 @@ function categoryBanner(shelf) {
             </div>
             <span class="promo-decoration">✦</span>
           </div>
+
+          <div class="banner-product-previews">
+            ${featured.slice(0, 6).map(p => `
+              <div class="banner-mini-product">
+                <img src="${esc(p.image_url)}"
+                     alt="${esc(p["Fashion"] || "Product")}"
+                     loading="lazy">
+                <span>${esc(p["Fashion"] || "Product")}</span>
+                <strong>UGX ${Number(p.price_ugx || 0).toLocaleString("en-US")}</strong>
+              </div>
+            `).join("")}
+          </div>
         </section>
+
         <div class="promo-products">
           ${featured.map(card).join("")}
         </div>
       </div>
     ` : ""}
-    
     ${visible.map((shelf, i) => bannerStyles[shelf.title]
       ? categoryBanner(shelf)
       : `
