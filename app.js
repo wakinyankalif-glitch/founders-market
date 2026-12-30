@@ -584,13 +584,6 @@ function renderProducts() {
   }
 </button>
 
-          <p>
-            ${supplierOrder
-              ? "Available on supplier order"
-              : "Stock: " + stock
-            }
-          </p>
-
         </div>
       </div>
     `;
