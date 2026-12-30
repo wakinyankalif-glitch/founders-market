@@ -1033,7 +1033,17 @@ checkoutButton?.addEventListener("click", async () => {
       alert("Order could not be saved: " + errorText);
       return;
     }
+const confirmation = document.getElementById("orderConfirmation");
 
+if (confirmation) {
+  confirmation.classList.remove("hidden");
+  confirmation.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+checkoutButton.textContent = "Order Placed Successfully!";
     const message =
       `NEW FOUNDERS MARKET ORDER\n\n` +
       `Customer: ${name}\n` +
