@@ -230,26 +230,5 @@ if (Array.isArray(allProducts) && allProducts.length) renderHomepage();
 })();
 
 
-/* FOUNDERS MARKET — DISTINCT CATEGORY BANNERS */
 
-.category-banner {
-  margin: 28px 0;
-  padding: 22px;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 10px 28px rgba(0,0,0,.10);
-}
-
-.category-banner .promo-heading h3 {
-  font-size: 25px;
-  font-weight: 900;
-}
-
-.category-banner .promo-products {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-/* FEATURED PRODUCTS — VERTICAL 
 
