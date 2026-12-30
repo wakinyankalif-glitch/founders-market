@@ -574,18 +574,15 @@ function renderProducts() {
           </button>
 
           <button
-            class="add-to-cart"
-            data-product-id="${id}"
-            data-supplier="${supplierOrder}"
-            ${!supplierOrder && stock < 1 ? "disabled" : ""}
-          >
-            ${supplierOrder
-              ? "Request Supplier Quote"
-              : stock > 0
-                ? "Add to Cart"
-                : "Out of Stock"
-            }
-          </button>
+  class="add-to-cart"
+  data-product-id="${id}"
+  data-supplier="${supplierOrder}"
+>
+  ${supplierOrder
+    ? "Request Supplier Quote"
+    : "Add to Cart"
+  }
+</button>
 
           <p>
             ${supplierOrder
