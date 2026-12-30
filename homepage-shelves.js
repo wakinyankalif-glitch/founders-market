@@ -93,16 +93,21 @@ function showShelves() {
     )
   })).filter(shelf => shelf.products.length);
 
-  const bannerStyles = {
-    "Mobile Phones": "mobile-phones",
-    "Home & Living": "home-living",
-    "Agriculture": "agriculture",
-    "Beauty": "beauty",
-    "Books & Stationery": "books-stationery",
-    "Sports": "sports",
-    "Baby & Kids": "baby-kids",
-    "Toys & Games": "toys-games"
-  };
+const bannerStyles = {
+  "Mobile Phones": "mobile-phones",
+  "Food & Groceries": "food-groceries",
+  "Fashion": "fashion",
+  "More Electronics": "more-electronics",
+  "Laptops": "laptops",
+  "Televisions": "televisions",
+  "Home & Living": "home-living",
+  "Agriculture": "agriculture",
+  "Beauty": "beauty",
+  "Books & Stationery": "books-stationery",
+  "Sports": "sports",
+  "Baby & Kids": "baby-kids",
+  "Toys & Games": "toys-games"
+};
 
 function categoryBanner(shelf) {
   const products = shelf.products.filter(p => p.image_url);
