@@ -416,7 +416,97 @@
     gap: 9px;
     padding: 8px;
   }
+/* FOUNDERS MARKET — HORIZONTAL BANNER PRODUCT ROWS */
 
+.category-banner,
+.featured-vertical {
+  display: block;
+  margin: 28px 0;
+  padding: 22px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.category-banner .promo-products,
+.featured-vertical .promo-products {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 2px 16px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-banner .product-card,
+.featured-vertical .product-card {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 190px !important;
+  width: 190px !important;
+  min-width: 190px !important;
+  padding: 0 !important;
+  border-radius: 13px;
+  background: #fff;
+  color: #202b3d;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.category-banner .product-image,
+.featured-vertical .product-image {
+  width: 100%;
+  height: 145px !important;
+  padding: 10px;
+  background: #fff;
+}
+
+.category-banner .product-image img,
+.featured-vertical .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.category-banner .product-info,
+.featured-vertical .product-info {
+  width: 100%;
+  padding: 10px;
+}
+
+.category-banner .product-info h3,
+.featured-vertical .product-info h3 {
+  color: #202b3d;
+  font-size: 12px;
+}
+
+.category-banner .product-info strong,
+.featured-vertical .product-info strong {
+  color: #98702d;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .category-banner,
+  .featured-vertical {
+    padding: 14px;
+    margin: 20px 0;
+  }
+
+  .category-banner .product-card,
+  .featured-vertical .product-card {
+    flex-basis: 155px !important;
+    width: 155px !important;
+    min-width: 155px !important;
+  }
+
+  .category-banner .product-image,
+  .featured-vertical .product-image {
+    height: 125px !important;
+  }
+}
   .featured-vertical .product-image {
     height: 95px;
   }
