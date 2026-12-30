@@ -1248,11 +1248,11 @@ select:focus-visible {
   background: #f7f6f2;
 }
 
-/* FOUNDERS MARKET - SHOW FULL PRODUCT IMAGES */
-
+/* PRODUCT IMAGE DISPLAY */
 .product-image {
-  height: 180px !important;
-  padding: 8px !important;
+  width: 100% !important;
+  height: 200px !important;
+  padding: 10px !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1265,11 +1265,11 @@ select:focus-visible {
 .product-preview {
   width: 100% !important;
   height: 100% !important;
-  max-width: 100%;
-  max-height: 100%;
+  max-width: 100% !important;
+  max-height: 100% !important;
   object-fit: contain !important;
-  object-position: center center !important;
-  padding: 8px;
+  object-position: center !important;
+  padding: 8px !important;
   box-sizing: border-box;
   transform: none !important;
 }
@@ -1277,16 +1277,3 @@ select:focus-visible {
 .product-card:hover .product-image img {
   transform: none !important;
 }
-
-@media (max-width: 700px) {
-  .product-image {
-    height: 155px !important;
-  }
-}
-
-@media (max-width: 380px) {
-  .product-image {
-    height: 140px !important;
-  }
-}
-
