@@ -261,15 +261,14 @@ const previews = [...previewProducts, ...previewProducts];
       renderCategories();
       renderHomepage();
       document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
-    } else if (details) {
+        } else if (details) {
       openProductDetails(details.dataset.productId);
-    } else if (details) {
-  openProductDetails(details.dataset.productId);
-} else if (add) {
-  openProductDetails(add.dataset.productId);
-} else if (image) {
-  openProductImage(image.src, image.alt);
+    } else if (add) {
+      openProductDetails(add.dataset.productId);
+    } else if (image) {
+      openProductImage(image.src, image.alt);
     }
+  openProductDetails(add.dataset.productId);
   });
   // In case the product request completed before this file loaded.
 if (Array.isArray(allProducts) && allProducts.length) renderHomepage();
