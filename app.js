@@ -89,7 +89,7 @@ marketplaceStyle.textContent = `
   #productDetailsContent {
     display:contents;
   }
-
+  
   .fm-details-image-area {
     background:#f7f5ef;
     min-height:420px;
