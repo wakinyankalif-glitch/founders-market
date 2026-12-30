@@ -58,7 +58,7 @@
     const id = esc(product["Founders Sample Products"]);
     const name = esc(product["Fashion"] || "Product");
     const image = esc(product.image_url || "");
-    const stock = Number(product.stock_quantity || 0);
+   
     return `
       <article class="product-card">
         <div class="product-image">
