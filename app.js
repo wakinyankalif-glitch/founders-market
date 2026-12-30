@@ -374,6 +374,62 @@ const relatedProducts = allProducts
       <p class="fm-details-description">
         ${escapeHTML(description)}
       </p>
+      .fm-related-products {
+  width:100%;
+  margin:10px 0 24px;
+}
+
+.fm-related-products h3 {
+  font-size:18px;
+  color:#111827;
+  margin:0 0 14px;
+}
+
+.fm-related-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.fm-related-card {
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:10px;
+  background:#fff;
+  min-width:0;
+}
+
+.fm-related-card img {
+  width:100%;
+  height:115px;
+  object-fit:contain;
+  background:#f7f5ef;
+  border-radius:8px;
+}
+
+.fm-related-card h4 {
+  font-size:13px;
+  margin:9px 0 5px;
+  color:#111827;
+}
+
+.fm-related-card p {
+  font-size:13px;
+  font-weight:700;
+  color:#a47b2c;
+  margin:0 0 9px;
+}
+
+.fm-related-view {
+  width:100%;
+  padding:9px;
+  border:1px solid #a47b2c;
+  border-radius:8px;
+  background:#fff;
+  color:#111827;
+  font-weight:700;
+  cursor:pointer;
+}
 <div class="fm-related-products">
   <h3>You may also like</h3>
   <div class="fm-related-grid">
