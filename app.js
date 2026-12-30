@@ -557,7 +557,7 @@ function renderProducts() {
                  src="${image}"
                  alt="${name}"
                  loading="lazy"
-                 style="display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in;"
+                 style="display:block;width:100%;height:100%;object-fit:contain;;cursor:zoom-in;"
                >`
             : `<div style="padding:25px;text-align:center;">
                  Image unavailable
