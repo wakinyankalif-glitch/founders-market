@@ -786,6 +786,21 @@ function changeCartQuantity(productId, amount) {
     return;
   }
 
+  item.quantity = newQuantity;
+
+  saveCart();
+  renderCart();
+}
+
+  if (!item) return;
+
+  const newQuantity = Number(item.quantity) + amount;
+
+  if (newQuantity <= 0) {
+    removeFromCart(productId);
+    return;
+  }
+
   const product = allProducts.find(
     p => String(p["Founders Sample Products"]) === String(productId)
   );
