@@ -746,10 +746,11 @@ function renderCart() {
     0
   );
 
-  cartTotal.textContent = formatUGX(total);
-}
-if (cartGrandTotal) {
-  cartGrandTotal.textContent = formatUGX(total + 3000);
+    cartTotal.textContent = formatUGX(total);
+
+  if (cartGrandTotal) {
+    cartGrandTotal.textContent = formatUGX(total + 3000);
+  }
 }
 // ------------------------------------------------------
 // CART QUANTITY AND REMOVE ACTIONS
