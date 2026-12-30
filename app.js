@@ -535,7 +535,7 @@ function renderProducts() {
     const id = escapeHTML(product["Founders Sample Products"]);
     const name = escapeHTML(product["Fashion"] || "Product");
     const image = escapeHTML(product.image_url || "");
-    const stock = Number(product.stock_quantity || 0);
+    
 
     return `
       <div class="product-card">
