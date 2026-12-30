@@ -1006,7 +1006,9 @@ checkoutButton.textContent = "Order Placed Successfully!";
       `Phone: ${phone}\n` +
       `Delivery location: ${location}\n\n` +
       `${orderItems}\n\n` +
-      `TOTAL: ${formatUGX(total)}`;
+      `Subtotal: ${formatUGX(total)}\n` +
+`Delivery fee: ${formatUGX(deliveryFee)}\n` +
+`TOTAL: ${formatUGX(total + deliveryFee)}`;
 
     window.open(
       "https://wa.me/256774189070?text=" +
