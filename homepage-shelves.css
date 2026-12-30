@@ -708,3 +708,44 @@
     height: 82px;
   }
 }
+/* AUTOMATIC MOVING PRODUCT SHOWCASE */
+
+.banner-product-previews {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+  animation: foundersProductMove 24s linear infinite;
+}
+
+.promo-banner {
+  overflow: hidden;
+}
+
+.banner-product-previews:hover {
+  animation-play-state: paused;
+}
+
+.banner-mini-product {
+  flex: 0 0 125px;
+}
+
+@keyframes foundersProductMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Featured and category banners */
+.featured-vertical .banner-product-previews,
+.category-banner .banner-product-previews {
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-product-previews {
+    animation: none;
+  }
+}
