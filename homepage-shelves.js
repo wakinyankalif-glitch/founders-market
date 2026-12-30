@@ -110,8 +110,13 @@ const bannerStyles = {
 };
 
 function categoryBanner(shelf) {
-  const products = shelf.products.filter(p => p.image_url);
+  const products = shelf.products.filter(p =>
+    String(p.Active || "").toLowerCase() === "active" && p.image_url
+  );
+
   if (!products.length) return "";
+
+  const previews = products.slice(0, 4);
 
   return `
     <div class="promo-section category-promo">
@@ -124,13 +129,25 @@ function categoryBanner(shelf) {
           </div>
           <span class="promo-decoration">✦</span>
         </div>
+
+        <div class="banner-product-previews">
+          ${previews.map(p => `
+            <div class="banner-mini-product">
+              <img src="${esc(p.image_url)}"
+                   alt="${esc(p["Fashion"] || "Product")}"
+                   loading="lazy">
+              <span>${esc(p["Fashion"] || "Product")}</span>
+              <strong>UGX ${Number(p.price_ugx || 0).toLocaleString("en-US")}</strong>
+            </div>
+          `).join("")}
+        </div>
       </section>
+
       <div class="promo-products">
         ${products.slice(0, 8).map(card).join("")}
       </div>
     </div>`;
 }
-
   shelvesEl.innerHTML = `
     ${featured.length ? `
       <div class="promo-section featured-section">
