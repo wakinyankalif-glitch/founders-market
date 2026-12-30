@@ -128,21 +128,23 @@ function categoryBanner(shelf) {
 
   shelvesEl.innerHTML = `
     ${featured.length ? `
-      <section class="promo-banner featured-vertical">
-        <div class="promo-heading">
-          <div>
-            <span class="shelf-kicker">HANDPICKED ACROSS THE MARKET</span>
-            <h3>Featured Products</h3>
-            <p>Special finds from different collections.</p>
+      <div class="promo-section featured-section">
+        <section class="promo-banner featured-vertical">
+          <div class="promo-heading">
+            <div>
+              <span class="shelf-kicker">HANDPICKED ACROSS THE MARKET</span>
+              <h3>Featured Products</h3>
+              <p>Special finds from different collections.</p>
+            </div>
+            <span class="promo-decoration">✦</span>
           </div>
-          <span class="promo-decoration">✦</span>
-        </div>
+        </section>
         <div class="promo-products">
           ${featured.map(card).join("")}
         </div>
-      </section>
+      </div>
     ` : ""}
-
+    
     ${visible.map((shelf, i) => bannerStyles[shelf.title]
       ? categoryBanner(shelf)
       : `
