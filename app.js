@@ -334,7 +334,12 @@ function openProductDetails(productId) {
   const name = product["Fashion"] || "Product";
   const description = product.description ||
     "Contact us for more information about this product.";
-
+const relatedProducts = allProducts
+  .filter(p =>
+    String(p.category_id) === String(product.category_id) &&
+    String(p["Founders Sample Products"]) !== String(productId)
+  )
+  .slice(0, 4);
 
   const price = supplierOrder
     ? "Price on request"
