@@ -941,17 +941,13 @@ checkoutButton?.addEventListener("click", async () => {
       customerSession = sessionData?.session || null;
     }
 
-    const orderData = {
-      currency: "UGX",
-      subtotal_ugx: total,
-      delivery_fee_ugx: 0,
-      total_ugx: total,
-      delivery_name: name,
-      delivery_phone: phone,
-      delivery_address: location,
-      customer_id: customerSession
-        ? customerSession.user.id
-        : null,
+    const deliveryFee = 3000;
+
+const orderData = {
+  currency: "UGX",
+  subtotal_ugx: total,
+  delivery_fee_ugx: deliveryFee,
+  total_ugx: total + deliveryFee,
 
       items: cart.map(item => ({
         product_id: item["Founders Sample Products"],
