@@ -693,15 +693,8 @@ grid?.addEventListener("click", event => {
   }
 
   if (cartAction) {
-    const id = cartAction.dataset.productId;
-
-    if (cartAction.dataset.supplier === "true") {
-      requestSupplierQuote(id);
-    } else {
-      addToCart(id);
-    }
-
-    return;
+  openProductDetails(cartAction.dataset.productId);
+  return;
   }
 
   if (productImage) {
