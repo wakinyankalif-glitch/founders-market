@@ -432,7 +432,13 @@ const relatedProducts = allProducts
     });
   }
 }
+detailsContent.addEventListener("click", event => {
+  const relatedButton = event.target.closest(".fm-related-view");
 
+  if (relatedButton) {
+    openProductDetails(relatedButton.dataset.productId);
+  }
+});
 function closeProductDetails() {
   detailsViewer.style.display = "none";
 }
