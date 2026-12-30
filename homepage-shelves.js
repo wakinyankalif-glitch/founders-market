@@ -263,11 +263,12 @@ const previews = [...previewProducts, ...previewProducts];
       document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
     } else if (details) {
       openProductDetails(details.dataset.productId);
-    } else if (add) {
+    } else if (details) {
+  openProductDetails(details.dataset.productId);
+} else if (add) {
   openProductDetails(add.dataset.productId);
-    }
-    } else if (image) {
-      openProductImage(image.src, image.alt);
+} else if (image) {
+  openProductImage(image.src, image.alt);
     }
   });
   // In case the product request completed before this file loaded.
