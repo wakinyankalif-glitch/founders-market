@@ -23,6 +23,7 @@ const cartCount = document.getElementById("cartCount");
 const cartPanel = document.getElementById("cartPanel");
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
+const cartGrandTotal = document.getElementById("cartGrandTotal");
 const closeCart = document.getElementById("closeCart");
 const checkoutButton = document.getElementById("checkoutButton");
 
