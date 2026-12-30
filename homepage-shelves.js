@@ -116,7 +116,8 @@ function categoryBanner(shelf) {
 
   if (!products.length) return "";
 
-  const previews = products.slice(0, 4);
+  const previewProducts = products.slice(0, 4);
+const previews = [...previewProducts, ...previewProducts];
 
   return `
     <div class="promo-section category-promo">
