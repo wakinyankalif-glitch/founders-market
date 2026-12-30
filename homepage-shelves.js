@@ -181,7 +181,54 @@
       openProductImage(image.src, image.alt);
     }
   });
-
   // In case the product request completed before this file loaded.
   if (Array.isArray(allProducts) && allProducts.length) renderHomepage();
 })();
+/* FEATURED PRODUCTS — PREMIUM DISPLAY */
+.featured-shelf {
+  background: linear-gradient(135deg, #111827, #26364d);
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+  color: #ffffff;
+}
+
+.featured-shelf .shelf-heading h3 {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.featured-shelf .shelf-heading p {
+  color: #e5e7eb;
+}
+
+.featured-shelf .shelf-kicker {
+  color: #e5c47b;
+  letter-spacing: 2px;
+}
+
+.featured-shelf .product-card {
+  min-width: 190px;
+  max-width: 190px;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.featured-shelf .product-image {
+  height: 175px;
+}
+
+.featured-shelf .product-info {
+  padding: 12px;
+}
+
+.featured-shelf .product-info h3 {
+  color: #111827;
+  font-size: 14px;
+}
+
+.featured-shelf .product-info strong {
+  color: #9a6b18;
+}
