@@ -373,14 +373,14 @@ function openProductDetails(productId) {
   Available for order
 </div>
       <button
-        class="fm-details-action"
-        id="detailsActionButton"
-      
-    ${supplierOrder
-  ? "Request Supplier Quote"
-  : "Add to Shopping Bag"
-    }
-      </button>
+  class="fm-details-action"
+  id="detailsActionButton"
+>
+  ${supplierOrder
+    ? "Request Supplier Quote"
+    : "Add to Shopping Bag"
+  }
+</button>
     </div>
   `;
 
