@@ -79,116 +79,96 @@
 
   
 function showShelves() {
-    const productPool = allProducts.filter(p =>
-  String(p.Active || "").toLowerCase() === "active" && p.image_url
-);
+  const productPool = allProducts.filter(p =>
+    String(p.Active || "").toLowerCase() === "active" && p.image_url
+  );
 
-    const featured = productPool.slice(0, 8);
+  const featured = productPool.slice(0, 8);
 
-    const visible = shelves.map(shelf => ({
-      ...shelf,
-      products: allProducts.filter(p =>
-        String(p.category_id) === shelf.id &&
-        (!shelf.test || shelf.test(String(p["Fashion"] || "")))
-      )
-    })).filter(shelf => shelf.products.length);
+  const visible = shelves.map(shelf => ({
+    ...shelf,
+    products: allProducts.filter(p =>
+      String(p.category_id) === shelf.id &&
+      (!shelf.test || shelf.test(String(p["Fashion"] || "")))
+    )
+  })).filter(shelf => shelf.products.length);
 
-    const promotions = [
-      {
-        title: "TOP PICKS",
-        subtitle: "Discover products worth exploring.",
-        style: "top-picks"
-      },
-      {
-        title: "WEEKEND DISCOVERIES",
-        subtitle: "Find something special this weekend.",
-        style: "weekend"
-      },
-      {
-        title: "FLASH FINDS",
-        subtitle: "Explore exciting finds across the market.",
-        style: "flash"
-      },
-      {
-        title: "WISHLIST WEDNESDAYS",
-        subtitle: "Add your next favourite to your wishlist.",
-        style: "wishlist"
-      },
-      {
-        title: "BIGGER SAVINGS",
-        subtitle: "Discover great value across our collections.",
-        style: "savings"
-      }
-    ];
+  const bannerStyles = {
+    "Mobile Phones": "mobile-phones",
+    "Home & Living": "home-living",
+    "Agriculture": "agriculture",
+    "Beauty": "beauty",
+    "Books & Stationery": "books-stationery",
+    "Sports": "sports",
+    "Baby & Kids": "baby-kids",
+    "Toys & Games": "toys-games"
+  };
 
-    function promoBanner(promo, index) {
-      const start = index * 4;
-      const products = productPool.slice(start, start + 4);
+  function categoryBanner(shelf) {
+    const products = shelf.products.filter(p => p.image_url);
+    if (!products.length) return "";
 
-      if (!products.length) return "";
-
-      return `
-        <section class="promo-banner ${promo.style}">
-          <div class="promo-heading">
-            <div>
-              <span class="shelf-kicker">THE FOUNDERS MARKET</span>
-              <h3>${promo.title}</h3>
-              <p>${promo.subtitle}</p>
-            </div>
-            <span class="promo-decoration">✦</span>
+    return `
+      <section class="promo-banner category-banner ${bannerStyles[shelf.title]}">
+        <div class="promo-heading">
+          <div>
+            <span class="shelf-kicker">THE FOUNDERS MARKET COLLECTION</span>
+            <h3>${esc(shelf.title)}</h3>
+            <p>${esc(shelf.subtitle)}</p>
           </div>
-          <div class="promo-products">
-            ${products.map(card).join("")}
-          </div>
-        </section>`;
-    }
+          <span class="promo-decoration">✦</span>
+        </div>
+        <div class="promo-products">
+          ${products.slice(0, 8).map(card).join("")}
+        </div>
+      </section>`;
+  }
 
-    shelvesEl.innerHTML = `
-      ${featured.length ? `
-        <section class="product-shelf featured-shelf">
+  shelvesEl.innerHTML = `
+    ${featured.length ? `
+      <section class="promo-banner featured-vertical">
+        <div class="promo-heading">
+          <div>
+            <span class="shelf-kicker">HANDPICKED ACROSS THE MARKET</span>
+            <h3>Featured Products</h3>
+            <p>Special finds from different collections.</p>
+          </div>
+          <span class="promo-decoration">✦</span>
+        </div>
+        <div class="promo-products">
+          ${featured.map(card).join("")}
+        </div>
+      </section>
+    ` : ""}
+
+    ${visible.map((shelf, i) => bannerStyles[shelf.title]
+      ? categoryBanner(shelf)
+      : `
+        <section class="product-shelf">
           <div class="shelf-heading">
             <div>
-              <span class="shelf-kicker">HANDPICKED FOR YOU</span>
-              <h3>Featured Products</h3>
-              <p>Discover something special today.</p>
+              <span class="shelf-kicker">FOUNDERS COLLECTION</span>
+              <h3>${esc(shelf.title)}</h3>
+              <p>${esc(shelf.subtitle)}</p>
             </div>
+            <button class="shelf-explore"
+              data-shelf-category="${esc(shelf.id)}">
+              Explore all <span>→</span>
+            </button>
           </div>
-          <div class="shelf-track">
-            ${featured.map(card).join("")}
+          <div class="shelf-track" id="fm-shelf-${i}">
+            ${shelf.products.map(card).join("")}
           </div>
         </section>
-      ` : ""}
+      `
+    ).join("")}
+  `;
 
-      ${visible.map((shelf, i) => `
-        <div class="shelf-and-promo">
-          <section class="product-shelf">
-            <div class="shelf-heading">
-              <div>
-                <span class="shelf-kicker">FOUNDERS COLLECTION</span>
-                <h3>${esc(shelf.title)}</h3>
-                <p>${esc(shelf.subtitle)}</p>
-              </div>
-              <button class="shelf-explore"
-                data-shelf-category="${esc(shelf.id)}">
-                Explore all <span>→</span>
-              </button>
-            </div>
-            <div class="shelf-track" id="fm-shelf-${i}">
-              ${shelf.products.map(card).join("")}
-            </div>
-          </section>
-          ${i < promotions.length
-            ? promoBanner(promotions[i], i)
-            : ""}
-        </div>
-      `).join("")}
-    `;
-
-    shelvesEl.hidden = false;
-    gridEl.hidden = true;
-    gridEl.innerHTML = "";
-    if (resultLineEl) resultLineEl.hidden = true;
-  }
+  shelvesEl.hidden = false;
+  gridEl.hidden = true;
+  gridEl.innerHTML = "";
+  if (resultLineEl) resultLineEl.hidden = true;
+}
 
 
   function showGrid() {
