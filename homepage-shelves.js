@@ -264,8 +264,8 @@ const previews = [...previewProducts, ...previewProducts];
     } else if (details) {
       openProductDetails(details.dataset.productId);
     } else if (add) {
-      if (add.dataset.supplier === "true") requestSupplierQuote(add.dataset.productId);
-      else addToCart(add.dataset.productId);
+  openProductDetails(add.dataset.productId);
+    }
     } else if (image) {
       openProductImage(image.src, image.alt);
     }
