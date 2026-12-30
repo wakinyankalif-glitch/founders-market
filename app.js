@@ -1,9 +1,16 @@
 
+// ======================================================
 // THE FOUNDERS MARKET
-// Supabase product connection
+// Complete Marketplace Application
+// Supabase + Products + Cart + WhatsApp Checkout
+// ======================================================
 
 const SUPABASE_URL = "https://tvcudegehieddykfiuti.supabase.co";
 const SUPABASE_KEY = "sb_publishable_JYpOo0EFmU1dAm4Md3z9Qg_-89o8XlA";
+
+// ------------------------------------------------------
+// PAGE ELEMENTS
+// ------------------------------------------------------
 
 const grid = document.getElementById("productGrid");
 const categoriesEl = document.getElementById("categories");
@@ -11,10 +18,24 @@ const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 const resultCount = document.getElementById("resultCount");
 
+const cartButton = document.getElementById("cartButton");
+const cartCount = document.getElementById("cartCount");
+const cartPanel = document.getElementById("cartPanel");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const closeCart = document.getElementById("closeCart");
+const checkoutButton = document.getElementById("checkoutButton");
+
+const refreshButton = document.getElementById("refreshProducts");
+
 let activeCategory = "All";
 let allProducts = [];
+let cart = [];
 
+// ------------------------------------------------------
 // SAFE TEXT DISPLAY
+// ------------------------------------------------------
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -25,29 +46,233 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// PRODUCT IMAGE VIEWER
-const imageViewer = document.createElement("div");
-imageViewer.id = "imageViewer";
-imageViewer.style.cssText = `
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  background:rgba(0,0,0,0.94);
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+function formatUGX(value) {
+  return "UGX " + Number(value || 0).toLocaleString("en-US");
+}
+
+// ------------------------------------------------------
+// PREMIUM PRODUCT VIEWER STYLES
+// ------------------------------------------------------
+
+const marketplaceStyle = document.createElement("style");
+
+marketplaceStyle.textContent = `
+  #productDetailsViewer {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:99990;
+    background:rgba(8,13,25,.82);
+    backdrop-filter:blur(7px);
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    overflow-y:auto;
+  }
+
+  #productDetailsViewer .fm-details-card {
+    position:relative;
+    width:100%;
+    max-width:900px;
+    max-height:92vh;
+    overflow-y:auto;
+    background:#fff;
+    color:#111827;
+    border-radius:20px;
+    box-shadow:0 25px 80px rgba(0,0,0,.3);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+  }
+
+  #productDetailsContent {
+    display:contents;
+  }
+
+  .fm-details-image-area {
+    background:#f7f5ef;
+    min-height:420px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    border-radius:20px 0 0 20px;
+  }
+
+  .fm-details-image {
+    width:100%;
+    max-height:440px;
+    object-fit:contain;
+    cursor:zoom-in;
+  }
+
+  .fm-details-no-image {
+    color:#6b7280;
+    text-align:center;
+  }
+
+  .fm-details-info {
+    padding:45px 32px 30px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .fm-details-label {
+    color:#a47b2c;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+
+  .fm-details-title {
+    font-size:27px;
+    line-height:1.25;
+    margin:0 0 15px;
+    color:#111827;
+  }
+
+  .fm-details-price {
+    color:#a47b2c;
+    font-size:23px;
+    font-weight:800;
+    margin:0 0 20px;
+  }
+
+  .fm-details-description {
+    color:#5b6472;
+    font-size:15px;
+    line-height:1.8;
+    margin:0 0 22px;
+    white-space:pre-line;
+  }
+
+  .fm-details-stock {
+    background:#f7f5ef;
+    border-radius:9px;
+    padding:12px 15px;
+    width:100%;
+    box-sizing:border-box;
+    color:#374151;
+    font-size:14px;
+    margin-bottom:20px;
+  }
+
+  .fm-details-action {
+    width:100%;
+    padding:15px;
+    border:0;
+    border-radius:10px;
+    background:#111827;
+    color:white;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    transition:.2s;
+  }
+
+  .fm-details-action:hover {
+    background:#a47b2c;
+  }
+
+  #closeProductDetails {
+    position:absolute;
+    top:13px;
+    right:13px;
+    z-index:5;
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:50%;
+    background:#eee;
+    color:#111827;
+    font-size:25px;
+    cursor:pointer;
+  }
+
+  #imageViewer {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:rgba(0,0,0,.96);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+
+  #largeProductImage {
+    max-width:100%;
+    max-height:85vh;
+    object-fit:contain;
+  }
+
+  #closeImageViewer {
+    position:absolute;
+    top:15px;
+    right:20px;
+    width:45px;
+    height:45px;
+    border:0;
+    border-radius:50%;
+    background:white;
+    font-size:30px;
+    cursor:pointer;
+  }
+
+  @media(max-width:650px) {
+    #productDetailsViewer {
+      padding:10px;
+      align-items:flex-start;
+    }
+
+    #productDetailsViewer .fm-details-card {
+      grid-template-columns:1fr;
+      max-height:95vh;
+      margin:auto 0;
+    }
+
+    .fm-details-image-area {
+      min-height:240px;
+      max-height:300px;
+      border-radius:20px 20px 0 0;
+      padding:15px;
+    }
+
+    .fm-details-image {
+      max-height:270px;
+    }
+
+    .fm-details-info {
+      padding:25px 20px;
+    }
+
+    .fm-details-title {
+      font-size:23px;
+    }
+
+    .fm-details-price {
+      font-size:21px;
+    }
+  }
 `;
 
+document.head.appendChild(marketplaceStyle);
+
+// ------------------------------------------------------
+// PRODUCT IMAGE VIEWER
+// ------------------------------------------------------
+
+const imageViewer = document.createElement("div");
+imageViewer.id = "imageViewer";
+
 imageViewer.innerHTML = `
-  <button id="closeImageViewer"
-    style="position:absolute;top:15px;right:20px;
-    font-size:32px;background:white;border:0;
-    border-radius:50%;width:45px;height:45px;">
+  <button id="closeImageViewer" aria-label="Close image">
     &times;
   </button>
-  <img id="largeProductImage"
-    style="max-width:100%;max-height:85vh;object-fit:contain;">
+  <img id="largeProductImage" alt="Product image">
 `;
 
 document.body.appendChild(imageViewer);
@@ -56,6 +281,7 @@ const largeProductImage = document.getElementById("largeProductImage");
 
 function openProductImage(url, alt) {
   if (!url) return;
+
   largeProductImage.src = url;
   largeProductImage.alt = alt || "Product image";
   imageViewer.style.display = "flex";
@@ -70,50 +296,23 @@ document.getElementById("closeImageViewer")
   .addEventListener("click", closeProductImage);
 
 imageViewer.addEventListener("click", event => {
-  if (event.target === imageViewer) closeProductImage();
+  if (event.target === imageViewer) {
+    closeProductImage();
+  }
 });
 
+// ------------------------------------------------------
 // PRODUCT DETAILS VIEWER
+// ------------------------------------------------------
+
 const detailsViewer = document.createElement("div");
 detailsViewer.id = "productDetailsViewer";
-detailsViewer.style.cssText = `
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:99990;
-  background:rgba(0,0,0,0.75);
-  align-items:center;
-  justify-content:center;
-  padding:16px;
-  overflow-y:auto;
-`;
 
 detailsViewer.innerHTML = `
-  <div style="
-    background:white;
-    color:#111827;
-    width:100%;
-    max-width:520px;
-    max-height:90vh;
-    overflow-y:auto;
-    border-radius:16px;
-    padding:18px;
-    position:relative;
-  ">
-    <button id="closeProductDetails"
-      style="
-        position:absolute;
-        top:10px;
-        right:12px;
-        border:0;
-        background:#eeeeee;
-        border-radius:50%;
-        width:38px;
-        height:38px;
-        font-size:24px;
-        cursor:pointer;
-      ">&times;</button>
-
+  <div class="fm-details-card">
+    <button id="closeProductDetails" aria-label="Close details">
+      &times;
+    </button>
     <div id="productDetailsContent"></div>
   </div>
 `;
@@ -132,52 +331,67 @@ function openProductDetails(productId) {
   const supplierOrder = product.fulfillment_type === "supplier_order";
   const image = product.image_url || "";
   const name = product["Fashion"] || "Product";
-  const description = product.description || "No additional description available.";
+  const description = product.description ||
+    "Contact us for more information about this product.";
+
+  const stock = Number(product.stock_quantity || 0);
+
   const price = supplierOrder
     ? "Price on request"
-    : "UGX " + Number(product.price_ugx || 0).toLocaleString();
+    : formatUGX(product.price_ugx);
 
   detailsContent.innerHTML = `
-    ${image ? `
-      <img src="${escapeHTML(image)}"
-        alt="${escapeHTML(name)}"
-        style="width:100%;max-height:300px;object-fit:contain;
-        border-radius:12px;margin-bottom:15px;cursor:zoom-in;"
-        id="detailsProductImage">
-    ` : ""}
+    <div class="fm-details-image-area">
+      ${image
+        ? `<img
+             class="fm-details-image"
+             id="detailsProductImage"
+             src="${escapeHTML(image)}"
+             alt="${escapeHTML(name)}"
+           >`
+        : `<div class="fm-details-no-image">
+             <p>Product image unavailable</p>
+           </div>`
+      }
+    </div>
 
-    <h2 style="font-size:23px;margin:8px 0;">
-      ${escapeHTML(name)}
-    </h2>
+    <div class="fm-details-info">
+      <div class="fm-details-label">THE FOUNDERS MARKET</div>
 
-    <strong style="font-size:20px;color:#b38a32;">
-      ${price}
-    </strong>
+      <h2 class="fm-details-title">
+        ${escapeHTML(name)}
+      </h2>
 
-    <p style="margin-top:14px;line-height:1.6;">
-      ${escapeHTML(description)}
-    </p>
+      <div class="fm-details-price">
+        ${price}
+      </div>
 
-    <p style="margin-top:12px;">
-      ${supplierOrder
-        ? "Available on supplier order"
-        : "Available stock: " + Number(product.stock_quantity || 0)}
-    </p>
+      <p class="fm-details-description">
+        ${escapeHTML(description)}
+      </p>
 
-    <button id="detailsActionButton"
-      style="
-        width:100%;
-        padding:13px;
-        margin-top:14px;
-        background:#111827;
-        color:white;
-        border:0;
-        border-radius:9px;
-        font-weight:bold;
-        cursor:pointer;
-      ">
-      ${supplierOrder ? "Request Supplier Quote" : "Add to Cart"}
-    </button>
+      <div class="fm-details-stock">
+        ${supplierOrder
+          ? "Available on supplier order"
+          : stock > 0
+            ? "Available stock: " + stock
+            : "Currently out of stock"
+        }
+      </div>
+
+      <button
+        class="fm-details-action"
+        id="detailsActionButton"
+        ${!supplierOrder && stock < 1 ? "disabled" : ""}
+      >
+        ${supplierOrder
+          ? "Request Supplier Quote"
+          : stock > 0
+            ? "Add to Shopping Bag"
+            : "Out of Stock"
+        }
+      </button>
+    </div>
   `;
 
   detailsViewer.style.display = "flex";
@@ -211,7 +425,9 @@ document.getElementById("closeProductDetails")
   .addEventListener("click", closeProductDetails);
 
 detailsViewer.addEventListener("click", event => {
-  if (event.target === detailsViewer) closeProductDetails();
+  if (event.target === detailsViewer) {
+    closeProductDetails();
+  }
 });
 
 document.addEventListener("keydown", event => {
@@ -221,11 +437,13 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// SHOPPING CART
-let cart = [];
+// ------------------------------------------------------
+// SHOPPING CART - LOAD SAVED CART
+// ------------------------------------------------------
 
 try {
   const savedCart = JSON.parse(localStorage.getItem("fm-cart") || "[]");
+
   cart = Array.isArray(savedCart)
     ? savedCart.filter(item =>
         item &&
@@ -237,13 +455,9 @@ try {
   cart = [];
 }
 
-const cartButton = document.getElementById("cartButton");
-const cartCount = document.getElementById("cartCount");
-const cartPanel = document.getElementById("cartPanel");
-const cartItems = document.getElementById("cartItems");
-const cartTotal = document.getElementById("cartTotal");
-const closeCart = document.getElementById("closeCart");
-const toast = document.getElementById("toast");
+// ------------------------------------------------------
+// PRODUCT CATEGORIES
+// ------------------------------------------------------
 
 const categoryOptions = [
   { name: "All", id: "All" },
@@ -262,10 +476,12 @@ const categoryOptions = [
 ];
 
 function renderCategories() {
+  if (!categoriesEl) return;
+
   categoriesEl.innerHTML = categoryOptions.map(category => `
     <button
       class="category-chip ${activeCategory === category.id ? "active" : ""}"
-      data-category="${category.id}">
+      data-category="${escapeHTML(category.id)}">
       ${escapeHTML(category.name)}
     </button>
   `).join("");
@@ -279,7 +495,10 @@ function renderCategories() {
   });
 }
 
+// ------------------------------------------------------
 // DISPLAY PRODUCTS
+// ------------------------------------------------------
+
 function renderProducts() {
   if (!grid) return;
 
@@ -287,25 +506,29 @@ function renderProducts() {
 
   if (activeCategory !== "All") {
     filtered = filtered.filter(
-      p => String(p.category_id) === String(activeCategory)
+      product => String(product.category_id) === String(activeCategory)
     );
   }
 
   const search = (searchInput?.value || "").toLowerCase().trim();
 
   if (search) {
-    filtered = filtered.filter(p =>
-      String(p["Fashion"] || "").toLowerCase().includes(search) ||
-      String(p.description || "").toLowerCase().includes(search)
+    filtered = filtered.filter(product =>
+      String(product["Fashion"] || "").toLowerCase().includes(search) ||
+      String(product.description || "").toLowerCase().includes(search)
     );
   }
 
   if (sortSelect?.value === "low") {
-    filtered.sort((a, b) => Number(a.price_ugx) - Number(b.price_ugx));
+    filtered.sort((a, b) =>
+      Number(a.price_ugx || 0) - Number(b.price_ugx || 0)
+    );
   }
 
   if (sortSelect?.value === "high") {
-    filtered.sort((a, b) => Number(b.price_ugx) - Number(a.price_ugx));
+    filtered.sort((a, b) =>
+      Number(b.price_ugx || 0) - Number(a.price_ugx || 0)
+    );
   }
 
   if (resultCount) {
@@ -322,60 +545,76 @@ function renderProducts() {
     const id = escapeHTML(product["Founders Sample Products"]);
     const name = escapeHTML(product["Fashion"] || "Product");
     const image = escapeHTML(product.image_url || "");
+    const stock = Number(product.stock_quantity || 0);
 
     return `
       <div class="product-card">
+
         <div class="product-image">
-          ${image ? `
-            <img
-              class="product-preview"
-              src="${image}"
-              alt="${name}"
-              loading="lazy"
-              style="display:block;width:100%;height:100%;
-              object-fit:cover;cursor:zoom-in;"
-            >
-          ` : `
-            <div style="padding:25px;text-align:center;">
-              Image unavailable
-            </div>
-          `}
+          ${image
+            ? `<img
+                 class="product-preview"
+                 src="${image}"
+                 alt="${name}"
+                 loading="lazy"
+                 style="display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in;"
+               >`
+            : `<div style="padding:25px;text-align:center;">
+                 Image unavailable
+               </div>`
+          }
         </div>
 
         <div class="product-info">
+
           <h3>${name}</h3>
 
           <strong>
             ${supplierOrder
               ? "Price on request"
-              : "UGX " + Number(product.price_ugx || 0).toLocaleString()}
+              : formatUGX(product.price_ugx)
+            }
           </strong>
 
-          <button class="view-details"
+          <button
+            class="view-details"
             data-product-id="${id}"
-            style="display:block;width:100%;padding:10px;margin-top:9px;
-            border:1px solid #b38a32;border-radius:8px;
-            background:white;color:#111827;font-weight:bold;cursor:pointer;">
+            style="display:block;width:100%;padding:10px;margin-top:9px;border:1px solid #b38a32;border-radius:8px;background:white;color:#111827;font-weight:bold;cursor:pointer;">
             View Details
           </button>
 
-          <button class="add-to-cart"
+          <button
+            class="add-to-cart"
             data-product-id="${id}"
-            data-supplier="${supplierOrder}">
-            ${supplierOrder ? "Request Supplier Quote" : "Add to Cart"}
+            data-supplier="${supplierOrder}"
+            ${!supplierOrder && stock < 1 ? "disabled" : ""}
+          >
+            ${supplierOrder
+              ? "Request Supplier Quote"
+              : stock > 0
+                ? "Add to Cart"
+                : "Out of Stock"
+            }
           </button>
 
-          <p>${supplierOrder
-            ? "Available on supplier order"
-            : "Stock: " + Number(product.stock_quantity || 0)}</p>
+          <p>
+            ${supplierOrder
+              ? "Available on supplier order"
+              : "Stock: " + stock
+            }
+          </p>
+
         </div>
       </div>
     `;
   }).join("");
 }
 
+// ------------------------------------------------------
 // PRODUCT BUTTON ACTIONS
-grid.addEventListener("click", event => {
+// ------------------------------------------------------
+
+grid?.addEventListener("click", event => {
   const detailsButton = event.target.closest(".view-details");
   const cartAction = event.target.closest(".add-to-cart");
   const productImage = event.target.closest(".product-preview");
@@ -393,6 +632,7 @@ grid.addEventListener("click", event => {
     } else {
       addToCart(id);
     }
+
     return;
   }
 
@@ -401,7 +641,10 @@ grid.addEventListener("click", event => {
   }
 });
 
-// SUPPLIER QUOTES
+// ------------------------------------------------------
+// SUPPLIER QUOTES THROUGH WHATSAPP
+// ------------------------------------------------------
+
 function requestSupplierQuote(productId) {
   const product = allProducts.find(
     p => String(p["Founders Sample Products"]) === String(productId)
@@ -412,7 +655,8 @@ function requestSupplierQuote(productId) {
     return;
   }
 
-  const message = "Hello FOUNDERS MARKET, I need a supplier quote for " +
+  const message =
+    "Hello FOUNDERS MARKET, I need a supplier quote for " +
     product["Fashion"] +
     ". Please share the price, availability and delivery details.";
 
@@ -422,7 +666,23 @@ function requestSupplierQuote(productId) {
   );
 }
 
-// ADD TO CART
+// ------------------------------------------------------
+// SAVE CART
+// ------------------------------------------------------
+
+function saveCart() {
+  try {
+    localStorage.setItem("fm-cart", JSON.stringify(cart));
+  } catch (error) {
+    console.error("Could not save cart:", error);
+    alert("Your cart could not be saved on this device.");
+  }
+}
+
+// ------------------------------------------------------
+// ADD PRODUCTS TO CART
+// ------------------------------------------------------
+
 function addToCart(productId) {
   const product = allProducts.find(
     item => String(item["Founders Sample Products"]) === String(productId)
@@ -430,62 +690,99 @@ function addToCart(productId) {
 
   if (!product) return;
 
+  const stock = Number(product.stock_quantity || 0);
+
+  if (stock < 1) {
+    alert("This product is out of stock.");
+    return;
+  }
+
   const existing = cart.find(
     item => String(item["Founders Sample Products"]) === String(productId)
   );
 
   if (existing) {
-    if (existing.quantity >= Number(product.stock_quantity || 0)) {
+    if (Number(existing.quantity) >= stock) {
       alert("Sorry, maximum available stock reached.");
       return;
     }
+
     existing.quantity++;
   } else {
-    if (Number(product.stock_quantity || 0) < 1) {
-      alert("This product is out of stock.");
-      return;
-    }
-
     cart.push({ ...product, quantity: 1 });
   }
 
   saveCart();
   renderCart();
 
-  if (cartPanel) cartPanel.classList.remove("hidden");
+  cartPanel?.classList.remove("hidden");
 }
 
-function saveCart() {
-  localStorage.setItem("fm-cart", JSON.stringify(cart));
-}
+// ------------------------------------------------------
+// DISPLAY SHOPPING CART
+// ------------------------------------------------------
 
-// DISPLAY CART
 function renderCart() {
   if (!cartItems || !cartCount || !cartTotal) return;
 
   const totalItems = cart.reduce(
-    (sum, item) => sum + Number(item.quantity || 0), 0
+    (sum, item) => sum + Number(item.quantity || 0),
+    0
   );
 
   cartCount.textContent = totalItems;
 
-  cartItems.innerHTML = cart.map(item => `
-    <div class="cart-item">
-      <strong>${escapeHTML(item["Fashion"] || "Product")}</strong>
-      <p>UGX ${Number(item.price_ugx || 0).toLocaleString()}</p>
-      <p>Quantity: ${Number(item.quantity || 0)}</p>
-      <button onclick="changeCartQuantity('${escapeHTML(item["Founders Sample Products"])}', -1)">−</button>
-      <button onclick="changeCartQuantity('${escapeHTML(item["Founders Sample Products"])}', 1)">+</button>
-      <button onclick="removeFromCart('${escapeHTML(item["Founders Sample Products"])}')">Remove</button>
-    </div>
-  `).join("");
+  cartItems.innerHTML = cart.map(item => {
+    const id = escapeHTML(item["Founders Sample Products"]);
+    const name = escapeHTML(item["Fashion"] || "Product");
+    const price = Number(item.price_ugx || 0);
+    const quantity = Number(item.quantity || 0);
+
+    return `
+      <div class="cart-item">
+
+        <strong>${name}</strong>
+
+        <p>${formatUGX(price)}</p>
+
+        <p>Quantity: ${quantity}</p>
+
+        <button
+          class="cart-quantity-button"
+          data-product-id="${id}"
+          data-change="-1">
+          −
+        </button>
+
+        <button
+          class="cart-quantity-button"
+          data-product-id="${id}"
+          data-change="1">
+          +
+        </button>
+
+        <button
+          class="cart-remove-button"
+          data-product-id="${id}">
+          Remove
+        </button>
+
+      </div>
+    `;
+  }).join("");
 
   const total = cart.reduce(
-    (sum, item) => sum + Number(item.price_ugx || 0) * Number(item.quantity || 0), 0
+    (sum, item) =>
+      sum + Number(item.price_ugx || 0) * Number(item.quantity || 0),
+    0
   );
 
-  cartTotal.textContent = "UGX " + total.toLocaleString();
+  cartTotal.textContent = formatUGX(total);
 }
+
+// ------------------------------------------------------
+// CART QUANTITY AND REMOVE ACTIONS
+// ------------------------------------------------------
 
 function changeCartQuantity(productId, amount) {
   const item = cart.find(
@@ -501,12 +798,21 @@ function changeCartQuantity(productId, amount) {
     return;
   }
 
-  if (newQuantity > Number(item.stock_quantity || 0)) {
+  const product = allProducts.find(
+    p => String(p["Founders Sample Products"]) === String(productId)
+  );
+
+  const maximumStock = Number(
+    product?.stock_quantity ?? item.stock_quantity ?? 0
+  );
+
+  if (newQuantity > maximumStock) {
     alert("Maximum available stock reached.");
     return;
   }
 
   item.quantity = newQuantity;
+
   saveCart();
   renderCart();
 }
@@ -520,7 +826,26 @@ function removeFromCart(productId) {
   renderCart();
 }
 
-// CART OPEN AND CLOSE
+cartItems?.addEventListener("click", event => {
+  const quantityButton = event.target.closest(".cart-quantity-button");
+  const removeButton = event.target.closest(".cart-remove-button");
+
+  if (quantityButton) {
+    changeCartQuantity(
+      quantityButton.dataset.productId,
+      Number(quantityButton.dataset.change)
+    );
+  }
+
+  if (removeButton) {
+    removeFromCart(removeButton.dataset.productId);
+  }
+});
+
+// ------------------------------------------------------
+// OPEN AND CLOSE CART
+// ------------------------------------------------------
+
 cartButton?.addEventListener("click", () => {
   cartPanel?.classList.remove("hidden");
 });
@@ -529,10 +854,13 @@ closeCart?.addEventListener("click", () => {
   cartPanel?.classList.add("hidden");
 });
 
+// ------------------------------------------------------
 // LOAD PRODUCTS FROM SUPABASE
+// ------------------------------------------------------
+
 async function loadProducts() {
   if (!grid) {
-    console.error("Product grid not found");
+    console.error("Product grid not found.");
     return;
   }
 
@@ -541,7 +869,7 @@ async function loadProducts() {
   try {
     const pageSize = 1000;
     let from = 0;
-    let allActiveProducts = [];
+    let loadedProducts = [];
 
     while (true) {
       const response = await fetch(
@@ -559,14 +887,15 @@ async function loadProducts() {
       }
 
       const page = await response.json();
-      allActiveProducts = allActiveProducts.concat(page);
+
+      loadedProducts = loadedProducts.concat(page);
 
       if (page.length < pageSize) break;
 
       from += pageSize;
     }
 
-    allProducts = allActiveProducts;
+    allProducts = loadedProducts;
 
     console.log("Loaded active products:", allProducts.length);
 
@@ -576,13 +905,18 @@ async function loadProducts() {
 
   } catch (error) {
     console.error("Product loading error:", error);
-    alert(error.message);
-    grid.innerHTML = "<p>Could not load products. Please try again.</p>";
+
+    grid.innerHTML = `
+      <p>Could not load products. Please refresh and try again.</p>
+    `;
+
+    alert("Product loading error: " + error.message);
   }
 }
 
-// REFRESH BUTTON — REGISTER ONLY ONCE
-const refreshButton = document.getElementById("refreshProducts");
+// ------------------------------------------------------
+// REFRESH PRODUCTS
+// ------------------------------------------------------
 
 refreshButton?.addEventListener("click", async function () {
   this.disabled = true;
@@ -596,93 +930,139 @@ refreshButton?.addEventListener("click", async function () {
   }
 });
 
+// ------------------------------------------------------
 // SEARCH AND SORT
+// ------------------------------------------------------
+
 searchInput?.addEventListener("input", renderProducts);
 sortSelect?.addEventListener("change", renderProducts);
 
-// WHATSAPP CHECKOUT
-const checkoutButton = document.getElementById("checkoutButton");
+// ------------------------------------------------------
+// WHATSAPP CHECKOUT + SUPABASE ORDER SAVING
+// ------------------------------------------------------
 
 checkoutButton?.addEventListener("click", async () => {
-  const name = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("customerPhone").value.trim();
-  const location = document.getElementById("customerLocation").value.trim();
+  try {
+    const nameInput = document.getElementById("customerName");
+    const phoneInput = document.getElementById("customerPhone");
+    const locationInput = document.getElementById("customerLocation");
 
-  if (!name || !phone || !location) {
-    alert("Please enter your name, phone number and delivery location.");
-    return;
-  }
+    const name = nameInput?.value.trim() || "";
+    const phone = phoneInput?.value.trim() || "";
+    const location = locationInput?.value.trim() || "";
 
-  if (cart.length === 0) {
-    alert("Your cart is empty.");
-    return;
-  }
-
-  const orderItems = cart.map(item =>
-    `${item["Fashion"]} x ${item.quantity} - UGX ${(Number(item.price_ugx) * item.quantity).toLocaleString()}`
-  ).join("\n");
-
-  const total = cart.reduce(
-    (sum, item) => sum + Number(item.price_ugx) * item.quantity, 0
-  );
-
-  const authClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  const { data: sessionData } = await authClient.auth.getSession();
-  const customerSession = sessionData?.session || null;
-
-  const orderData = {
-    currency: "UGX",
-    subtotal_ugx: total,
-    delivery_fee_ugx: 0,
-    total_ugx: total,
-    delivery_name: name,
-    delivery_phone: phone,
-    delivery_address: location,
-    customer_id: customerSession ? customerSession.user.id : null,
-    items: cart.map(item => ({
-      product_id: item["Founders Sample Products"],
-      name: item["Fashion"],
-      quantity: item.quantity,
-      unit_price_ugx: Number(item.price_ugx)
-    }))
-  };
-
-  const orderResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/orders`,
-    {
-      method: "POST",
-      headers: {
-        apikey: SUPABASE_KEY,
-        ...(customerSession
-          ? { Authorization: `Bearer ${customerSession.access_token}` }
-          : {}),
-        "Content-Type": "application/json",
-        Prefer: "return=minimal"
-      },
-      body: JSON.stringify(orderData)
+    if (!name || !phone || !location) {
+      alert("Please enter your name, phone number and delivery location.");
+      return;
     }
-  );
 
-  if (!orderResponse.ok) {
-    const errorText = await orderResponse.text();
-    alert("Order could not be saved: " + errorText);
-    return;
+    if (cart.length === 0) {
+      alert("Your shopping bag is empty.");
+      return;
+    }
+
+    const orderItems = cart.map(item =>
+      `${item["Fashion"]} x ${item.quantity} - ${formatUGX(
+        Number(item.price_ugx) * Number(item.quantity)
+      )}`
+    ).join("\n");
+
+    const total = cart.reduce(
+      (sum, item) =>
+        sum + Number(item.price_ugx || 0) * Number(item.quantity || 0),
+      0
+    );
+
+    let customerSession = null;
+
+    if (window.supabase?.createClient) {
+      const authClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+
+      const { data: sessionData } = await authClient.auth.getSession();
+
+      customerSession = sessionData?.session || null;
+    }
+
+    const orderData = {
+      currency: "UGX",
+      subtotal_ugx: total,
+      delivery_fee_ugx: 0,
+      total_ugx: total,
+      delivery_name: name,
+      delivery_phone: phone,
+      delivery_address: location,
+      customer_id: customerSession
+        ? customerSession.user.id
+        : null,
+
+      items: cart.map(item => ({
+        product_id: item["Founders Sample Products"],
+        name: item["Fashion"],
+        quantity: item.quantity,
+        unit_price_ugx: Number(item.price_ugx)
+      }))
+    };
+
+    const orderResponse = await fetch(
+      `${SUPABASE_URL}/rest/v1/orders`,
+      {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_KEY,
+
+          ...(customerSession
+            ? {
+                Authorization:
+                  `Bearer ${customerSession.access_token}`
+              }
+            : {}),
+
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify(orderData)
+      }
+    );
+
+    if (!orderResponse.ok) {
+      const errorText = await orderResponse.text();
+
+      alert("Order could not be saved: " + errorText);
+      return;
+    }
+
+    const message =
+      `NEW FOUNDERS MARKET ORDER\n\n` +
+      `Customer: ${name}\n` +
+      `Phone: ${phone}\n` +
+      `Delivery location: ${location}\n\n` +
+      `${orderItems}\n\n` +
+      `TOTAL: ${formatUGX(total)}`;
+
+    window.open(
+      "https://wa.me/256774189070?text=" +
+      encodeURIComponent(message),
+      "_blank"
+    );
+
+  } catch (error) {
+    console.error("Checkout error:", error);
+    alert("Checkout could not be completed: " + error.message);
   }
-
-  const message = `NEW FOUNDERS MARKET ORDER\n\nCustomer: ${name}\nPhone: ${phone}\nDelivery location: ${location}\n\n${orderItems}\n\nTOTAL: UGX ${total.toLocaleString()}`;
-
-  window.open(
-    "https://wa.me/256774189070?text=" + encodeURIComponent(message),
-    "_blank"
-  );
 });
 
-// INITIALIZE
+// ------------------------------------------------------
+// INITIALIZE MARKETPLACE
+// ------------------------------------------------------
+
 renderCart();
 loadProducts();
+
+// ======================================================
+// END OF THE FOUNDERS MARKET APPLICATION
+// ======================================================
 
 
