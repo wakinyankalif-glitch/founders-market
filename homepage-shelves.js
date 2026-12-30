@@ -163,7 +163,7 @@ const previews = [...previewProducts, ...previewProducts];
           </div>
 
           <div class="banner-product-previews">
-            ${featured.slice(0, 6).map(p => `
+            ${[...featured.slice(0, 6), ...featured.slice(0, 6)].map(p => `
               <div class="banner-mini-product">
                 <img src="${esc(p.image_url)}"
                      alt="${esc(p["Fashion"] || "Product")}"
