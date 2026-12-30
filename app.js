@@ -375,14 +375,11 @@ function openProductDetails(productId) {
       <button
         class="fm-details-action"
         id="detailsActionButton"
-        ${!supplierOrder && stock < 1 ? "disabled" : ""}
-      >
-        ${supplierOrder
-          ? "Request Supplier Quote"
-          : stock > 0
-            ? "Add to Shopping Bag"
-            : "Out of Stock"
-        }
+      
+    ${supplierOrder
+  ? "Request Supplier Quote"
+  : "Add to Shopping Bag"
+    }
       </button>
     </div>
   `;
