@@ -70,12 +70,16 @@
           <h3>${name}</h3>
           <strong>${supplier ? "Price on request" : "UGX " + Number(product.price_ugx || 0).toLocaleString("en-US")}</strong>
           <button class="view-details" data-product-id="${id}">View Details</button>
-          <button class="add-to-cart" data-product-id="${id}" data-supplier="${supplier}" ${!supplier && stock < 1 ? "disabled" : ""}>
-            ${supplier ? "Request Supplier Quote" : stock > 0 ? "Add to Cart" : "Out of Stock"}
-          </button>
-        </div>
-      </article>`;
+          <button
+  class="add-to-cart"
+  data-product-id="${id}"
+  data-supplier="${supplier}"
+>
+  ${supplier
+    ? "Request Supplier Quote"
+    : "Add to Cart"
   }
+</button>
 
   
 function showShelves() {
