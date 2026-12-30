@@ -272,3 +272,156 @@
     height: 125px;
   }
 }
+/* FOUNDERS MARKET — DISTINCT CATEGORY BANNERS */
+
+.category-banner {
+  margin: 28px 0;
+  padding: 22px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+}
+
+.category-banner .promo-heading h3 {
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.category-banner .promo-products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* FEATURED PRODUCTS — VERTICAL PRESENTATION */
+
+.featured-vertical {
+  margin: 25px 0 35px;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #101d32, #344b68, #94733e);
+  color: #fff;
+}
+
+.featured-vertical .promo-heading h3 {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.featured-vertical .promo-heading p {
+  color: #f4e8d0;
+}
+
+.featured-vertical .shelf-kicker {
+  color: #f1d18a;
+}
+
+.featured-vertical .promo-products {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.featured-vertical .product-card {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+  color: #202b3d;
+}
+
+.featured-vertical .product-image {
+  height: 115px;
+  border-radius: 10px;
+}
+
+.featured-vertical .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.featured-vertical .product-info h3 {
+  font-size: 14px;
+}
+
+.featured-vertical .product-info strong {
+  color: #98702d;
+  font-size: 15px;
+}
+
+/* DISTINCT CATEGORY COLOURS */
+
+.mobile-phones {
+  background: linear-gradient(120deg, #102b46, #24749a);
+  color: #fff;
+}
+
+.home-living {
+  background: linear-gradient(120deg, #f3e6d1, #d6b98d);
+  color: #553c25;
+}
+
+.agriculture {
+  background: linear-gradient(120deg, #173d2d, #6b9c55);
+  color: #fff;
+}
+
+.beauty {
+  background: linear-gradient(120deg, #542b48, #c17b9c);
+  color: #fff;
+}
+
+.books-stationery {
+  background: linear-gradient(120deg, #26345c, #7189b9);
+  color: #fff;
+}
+
+.sports {
+  background: linear-gradient(120deg, #263d32, #8b9e48);
+  color: #fff;
+}
+
+.baby-kids {
+  background: linear-gradient(120deg, #f7e3e9, #f2c7d4);
+  color: #713e58;
+}
+
+.toys-games {
+  background: linear-gradient(120deg, #463078, #a17acb);
+  color: #fff;
+}
+
+/* MOBILE DISPLAY */
+
+@media (max-width: 700px) {
+  .category-banner,
+  .featured-vertical {
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .category-banner .promo-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .featured-vertical .product-card {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 9px;
+    padding: 8px;
+  }
+
+  .featured-vertical .product-image {
+    height: 95px;
+  }
+
+  .featured-vertical .product-info h3 {
+    font-size: 12px;
+  }
+}
