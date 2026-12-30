@@ -268,7 +268,6 @@ const previews = [...previewProducts, ...previewProducts];
     } else if (image) {
       openProductImage(image.src, image.alt);
     }
-  openProductDetails(add.dataset.productId);
   });
   // In case the product request completed before this file loaded.
 if (Array.isArray(allProducts) && allProducts.length) renderHomepage();
