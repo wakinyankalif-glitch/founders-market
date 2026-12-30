@@ -515,3 +515,89 @@
     font-size: 12px;
   }
 }
+/* FOUNDERS MARKET — FINAL SEPARATE BANNER AND PRODUCT LAYOUT */
+
+.promo-section {
+  display: block;
+  width: 100%;
+  margin: 28px 0 36px;
+}
+
+.promo-section .promo-banner {
+  width: 100%;
+  margin: 0 0 14px;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+/* PRODUCT CARDS OUTSIDE THE BANNERS */
+
+.promo-section > .promo-products {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 14px;
+  width: 100%;
+  padding: 8px 2px 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.promo-section > .promo-products .product-card {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 190px !important;
+  width: 190px !important;
+  min-width: 190px !important;
+  padding: 0 !important;
+  background: #fff !important;
+  color: #202b3d !important;
+  border-radius: 13px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  box-shadow: 0 4px 14px rgba(0,0,0,.10);
+}
+
+.promo-section > .promo-products .product-image {
+  height: 145px !important;
+  padding: 10px;
+  background: #fff;
+}
+
+.promo-section > .promo-products .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.promo-section > .promo-products .product-info {
+  padding: 10px;
+}
+
+.promo-section > .promo-products .product-info h3 {
+  color: #202b3d;
+  font-size: 12px;
+}
+
+.promo-section > .promo-products .product-info strong {
+  color: #98702d;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .promo-section .promo-banner {
+    padding: 14px;
+  }
+
+  .promo-section > .promo-products .product-card {
+    flex-basis: 155px !important;
+    width: 155px !important;
+    min-width: 155px !important;
+  }
+
+  .promo-section > .promo-products .product-image {
+    height: 125px !important;
+  }
+}
