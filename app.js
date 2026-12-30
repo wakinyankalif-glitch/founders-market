@@ -792,34 +792,6 @@ function changeCartQuantity(productId, amount) {
   renderCart();
 }
 
-  if (!item) return;
-
-  const newQuantity = Number(item.quantity) + amount;
-
-  if (newQuantity <= 0) {
-    removeFromCart(productId);
-    return;
-  }
-
-  const product = allProducts.find(
-    p => String(p["Founders Sample Products"]) === String(productId)
-  );
-
-  const maximumStock = Number(
-    product?.stock_quantity ?? item.stock_quantity ?? 0
-  );
-
-  if (newQuantity > maximumStock) {
-    alert("Maximum available stock reached.");
-    return;
-  }
-
-  item.quantity = newQuantity;
-
-  saveCart();
-  renderCart();
-}
-
 function removeFromCart(productId) {
   cart = cart.filter(
     item => String(item["Founders Sample Products"]) !== String(productId)
