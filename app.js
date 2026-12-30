@@ -690,23 +690,11 @@ function addToCart(productId) {
 
   if (!product) return;
 
-  const stock = Number(product.stock_quantity || 0);
-
-  if (stock < 1) {
-    alert("This product is out of stock.");
-    return;
-  }
-
   const existing = cart.find(
     item => String(item["Founders Sample Products"]) === String(productId)
   );
 
   if (existing) {
-    if (Number(existing.quantity) >= stock) {
-      alert("Sorry, maximum available stock reached.");
-      return;
-    }
-
     existing.quantity++;
   } else {
     cart.push({ ...product, quantity: 1 });
