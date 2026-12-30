@@ -80,8 +80,8 @@
   
 function showShelves() {
     const productPool = allProducts.filter(p =>
-      String(p.status || "").toLowerCase() === "active" && p.image_url
-    );
+  String(p.Active || "").toLowerCase() === "active" && p.image_url
+);
 
     const featured = productPool.slice(0, 8);
 
