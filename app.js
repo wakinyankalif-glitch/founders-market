@@ -748,7 +748,7 @@ function addToCart(productId) {
   const product = allProducts.find(
     item => String(item["Founders Sample Products"]) === String(productId)
   );
-
+  
   if (!product) return;
 
   const existing = cart.find(
