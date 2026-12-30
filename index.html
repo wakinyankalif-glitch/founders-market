@@ -1,65 +1,136 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#111827">
-  <meta name="description" content="FOUNDERS MARKET — Shop trusted Ugandan businesses in one place.">
-  <title>FOUNDERS MARKET</title>
+  <meta name="description" content="THE FOUNDERS MARKET — Discover and shop products from businesses across Uganda and Africa.">
+  <title>THE FOUNDERS MARKET | Shop Africa</title>
+
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261230">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
   <div class="order-tracking-bar">
-    <a href="track-order.html">Track My Order</a>
+    <span>THE FOUNDERS GROUP</span>
+    <a href="track-order.html">Track My Order →</a>
   </div>
 
   <header class="topbar">
     <a class="brand" href="#" aria-label="Founders Market home">
       <span class="brand-mark">F</span>
-      <span>FOUNDERS <b>MARKET</b><small>AFRICA SHOPS HERE.</small></span>
+      <span class="brand-name">
+        FOUNDERS <b>MARKET</b>
+        <small>AFRICA SHOPS HERE.</small>
+      </span>
     </a>
 
+    <nav class="main-navigation" aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="#benefits">Why Founders</a>
+      <a href="track-order.html">Track Order</a>
+    </nav>
+
     <button id="cartButton" class="cart-button" aria-label="Open cart">
-      Cart <span id="cartCount">0</span>
+      <span>Shopping Bag</span>
+      <span id="cartCount">0</span>
     </button>
   </header>
 
   <main>
+
     <section class="hero">
-      <p class="eyebrow">THE FOUNDERS GROUP PRESENTS</p>
-      <h1>Everything you need.<br><em>One marketplace.</em></h1>
-      <p>Discover products from trusted Ugandan businesses and the Founders store.</p>
-      <a href="#shop" class="primary-link">Explore products</a>
-    </section>
+      <div class="hero-content">
+        <p class="eyebrow">WELCOME TO THE FOUNDERS MARKET</p>
 
-    <section class="trust-row" aria-label="Marketplace benefits">
-      <span>✓ Local sellers</span>
-      <span>✓ Clear prices</span>
-      <span>✓ Support when you need it</span>
-    </section>
+        <h1>
+          Discover more.<br>
+          Shop better.<br>
+          <em>Grow together.</em>
+        </h1>
 
-    <section id="shop" class="shop-section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">SHOP FOUNDERS MARKET</p>
-          <h2>Find your next essential</h2>
+        <p>
+          Your destination for discovering products, supporting businesses
+          and connecting with sellers across Uganda and beyond.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#shop" class="primary-link">Explore the marketplace →</a>
+          <a href="#benefits" class="secondary-link">Discover our marketplace</a>
+        </div>
+
+        <div class="hero-note">
+          <span class="hero-note-mark">✦</span>
+          A marketplace built for ambitious businesses and everyday shoppers.
         </div>
       </div>
 
-      <label class="search-wrap">
-        <span>⌕</span>
-        <input id="searchInput" type="search"
-          placeholder="Search products or shops..."
-          aria-label="Search products">
-      </label>
+      <div class="hero-decoration" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-emblem">F</div>
+        <span class="hero-decoration-label">SHOP • DISCOVER • GROW</span>
+      </div>
+    </section>
+
+    <section id="benefits" class="trust-row" aria-label="Marketplace benefits">
+      <div>
+        <span class="trust-icon">✦</span>
+        <span><strong>Discover businesses</strong><small>Explore a growing marketplace</small></span>
+      </div>
+      <div>
+        <span class="trust-icon">◇</span>
+        <span><strong>Clear product prices</strong><small>Know what you are shopping for</small></span>
+      </div>
+      <div>
+        <span class="trust-icon">↗</span>
+        <span><strong>Shopping support</strong><small>Our team is here to help</small></span>
+      </div>
+    </section>
+
+    <section id="shop" class="shop-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE MARKETPLACE</p>
+          <h2>Find something exceptional.</h2>
+          <p class="section-description">
+            Explore products and discover something new.
+          </p>
+        </div>
+        <span class="section-side-label">SHOP THE COLLECTION</span>
+      </div>
+
+      <div class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="What are you looking for today?"
+          aria-label="Search products or shops">
+      </div>
+
+      <div class="discovery-heading">
+        <h3>Explore categories</h3>
+        <span>Find your favourites</span>
+      </div>
 
       <div id="categories" class="category-list"></div>
 
       <div class="result-line">
-        <span id="resultCount">Products</span>
+        <div>
+          <span class="result-label">MARKETPLACE COLLECTION</span>
+          <strong id="resultCount">Products</strong>
+        </div>
+
         <select id="sortSelect" aria-label="Sort products">
           <option value="featured">Featured</option>
           <option value="low">Price: low to high</option>
@@ -73,20 +144,61 @@
         ↻ Refresh Products
       </button>
     </section>
+
+    <section class="marketplace-message">
+      <p class="eyebrow">THE FOUNDERS DIFFERENCE</p>
+      <h2>More than shopping.<br><em>A place to grow.</em></h2>
+      <p>
+        We bring shoppers and businesses together through one growing
+        marketplace, creating more opportunities to discover, connect
+        and do business.
+      </p>
+      <a href="#shop" class="primary-link">Explore products →</a>
+    </section>
+
   </main>
 
-  <footer>
-    <strong>FOUNDERS MARKET</strong>
-    <span>A business of The Founders Group</span>
-    <small>real founders market</small>
-    <p><a href="track-order.html">Track your order</a></p>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#">
+          <span class="brand-mark">F</span>
+          <span class="brand-name">
+            FOUNDERS <b>MARKET</b>
+            <small>AFRICA SHOPS HERE.</small>
+          </span>
+        </a>
+        <p>
+          Discover products. Support businesses.
+          Be part of a growing marketplace.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <strong>SHOP</strong>
+        <a href="#shop">Explore products</a>
+        <a href="#categories">Categories</a>
+      </div>
+
+      <div class="footer-links">
+        <strong>HELP</strong>
+        <a href="track-order.html">Track your order</a>
+        <a href="#benefits">About the marketplace</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 THE FOUNDERS MARKET</span>
+      <span>A business of The Founders Group</span>
+    </div>
   </footer>
 
   <div id="cartPanel" class="drawer hidden" role="dialog"
     aria-modal="true" aria-labelledby="cartTitle">
+
     <div class="drawer-card">
       <div class="drawer-head">
-        <h2 id="cartTitle">Your cart</h2>
+        <h2 id="cartTitle">Your shopping bag</h2>
         <button id="closeCart" class="icon-button"
           aria-label="Close cart">×</button>
       </div>
@@ -106,10 +218,13 @@
 
       <div class="checkout-details">
         <h3>Customer details</h3>
+
         <input id="customerName" type="text"
           placeholder="Your full name" required>
+
         <input id="customerPhone" type="tel"
           placeholder="Your phone number" required>
+
         <textarea id="customerLocation"
           placeholder="Your delivery location" required></textarea>
       </div>
@@ -124,9 +239,10 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js?v=175"></script>
+
 </body>
 </html>
-        
+
 
 
 
