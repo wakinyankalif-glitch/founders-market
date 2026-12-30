@@ -601,3 +601,46 @@
     height: 125px !important;
   }
 }
+/* NEW FOUNDERS MARKET PROMOTIONAL BANNERS */
+
+.food-groceries {
+  background: linear-gradient(120deg, #176b45, #83bd69);
+  color: #fff;
+}
+
+.fashion {
+  background: linear-gradient(120deg, #6d285c, #d58bb5);
+  color: #fff;
+}
+
+.more-electronics {
+  background: linear-gradient(120deg, #172b59, #4386c8);
+  color: #fff;
+}
+
+.laptops {
+  background: linear-gradient(120deg, #263746, #8299a9);
+  color: #fff;
+}
+
+.televisions {
+  background: linear-gradient(120deg, #6b2525, #d17b4d);
+  color: #fff;
+}
+
+/* Banner heading visibility */
+.food-groceries h3,
+.fashion h3,
+.more-electronics h3,
+.laptops h3,
+.televisions h3 {
+  color: #fff !important;
+}
+
+.food-groceries p,
+.fashion p,
+.more-electronics p,
+.laptops p,
+.televisions p {
+  color: rgba(255,255,255,.92) !important;
+}
