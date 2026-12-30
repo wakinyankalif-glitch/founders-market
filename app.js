@@ -857,7 +857,7 @@ async function loadProducts() {
     allProducts = loadedProducts;
 
     console.log("Loaded active products:", allProducts.length);
-
+console.log("FIRST PRODUCT:", allProducts[0]);
     renderCategories();
     renderProducts();
     renderCart();
