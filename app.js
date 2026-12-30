@@ -334,7 +334,6 @@ function openProductDetails(productId) {
   const description = product.description ||
     "Contact us for more information about this product.";
 
-  const stock = Number(product.stock_quantity || 0);
 
   const price = supplierOrder
     ? "Price on request"
@@ -371,14 +370,8 @@ function openProductDetails(productId) {
       </p>
 
       <div class="fm-details-stock">
-        ${supplierOrder
-          ? "Available on supplier order"
-          : stock > 0
-            ? "Available stock: " + stock
-            : "Currently out of stock"
-        }
-      </div>
-
+  Available for order
+</div>
       <button
         class="fm-details-action"
         id="detailsActionButton"
