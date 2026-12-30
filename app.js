@@ -948,7 +948,12 @@ const orderData = {
   subtotal_ugx: total,
   delivery_fee_ugx: deliveryFee,
   total_ugx: total + deliveryFee,
-
+delivery_name: name,
+delivery_phone: phone,
+delivery_address: location,
+customer_id: customerSession
+  ? customerSession.user.id
+  : null,
       items: cart.map(item => ({
         product_id: item["Founders Sample Products"],
         name: item["Fashion"],
