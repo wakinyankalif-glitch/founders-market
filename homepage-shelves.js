@@ -80,7 +80,9 @@
     : "Add to Cart"
   }
 </button>
-
+        </div>
+      </article>`;
+  }
   
 function showShelves() {
   const productPool = allProducts.filter(p =>
