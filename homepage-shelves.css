@@ -2673,3 +2673,42 @@ html, body { overflow-x: clip; }
     object-position:center center!important;
   }
 }
+
+
+/* CATEGORY COLLECTIONS — complete, clear product images without cropping */
+.product-shelf .shelf-track .product-card .product-image{
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:1/1!important;
+  flex:0 0 auto!important;
+  padding:12px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  border-bottom:1px solid #edf0f4!important;
+}
+.product-shelf .shelf-track .product-card .product-image img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important;
+  margin:0 auto!important;
+  padding:0!important;
+  opacity:1!important;
+  filter:none!important;
+}
+@media(max-width:700px){
+  .product-shelf .shelf-track .product-card .product-image{
+    padding:9px!important;
+  }
+  .product-shelf .shelf-track .product-card .product-image img{
+    transform:none!important;
+  }
+}
