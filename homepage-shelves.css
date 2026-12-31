@@ -2284,3 +2284,17 @@ html, body { overflow-x: clip; }
 @media(prefers-reduced-motion:reduce){
   .fm-inline-ad .fm-inline-ad-item{animation:none!important}
 }
+
+
+/* LARGER PRODUCT IMAGES IN EVERY HORIZONTAL PRODUCT SHELF */
+.shelf-track{grid-auto-columns:235px!important;gap:16px!important}
+.shelf-track .product-card{width:235px!important}
+.shelf-track .product-image{height:220px!important;padding:10px!important}
+.shelf-track .product-image img{width:100%!important;height:100%!important;object-fit:contain!important}
+@media(max-width:700px){.shelf-track{grid-auto-columns:190px!important;gap:12px!important}.shelf-track .product-card{width:190px!important}.shelf-track .product-image{height:180px!important;padding:8px!important}}
+@media(max-width:380px){.shelf-track{grid-auto-columns:178px!important}.shelf-track .product-card{width:178px!important}.shelf-track .product-image{height:168px!important}}
+/* Larger product photos in the six featured advert cards */
+.fm-inline-ad .fm-inline-ad-orbit{height:190px!important;min-height:190px!important}
+.fm-inline-ad .fm-inline-ad-orbit img{width:100%!important;height:100%!important;object-fit:contain!important}
+.fm-inline-ad .fm-inline-ad-item{min-height:445px!important}
+@media(max-width:700px){.fm-inline-ad .fm-inline-ad-orbit{height:175px!important;min-height:175px!important}.fm-inline-ad .fm-inline-ad-item{min-height:420px!important}}
