@@ -1473,3 +1473,21 @@ body{background:#f5f6f8}
 @media(max-width:520px){
   .topbar .brand-logo{width:42px!important;height:42px!important;max-width:42px!important}
 }
+
+
+/* REMOVE ONLY THE TEXT PANEL; KEEP THE WELCOME COPY VISIBLE */
+.hero.founders-world .hero-content{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+}
+.hero.founders-world .hero-content h1,
+.hero.founders-world .hero-content .hero-description,
+.hero.founders-world .hero-content .hero-slogan{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
