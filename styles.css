@@ -1451,3 +1451,25 @@ body{background:#f5f6f8}
 .hero.founders-world .hero-content .hero-slogan{
   color:#9b742e!important;
 }
+
+
+/* USE THE APPROVED CIRCULAR FOUNDERS MARKET LOGO IN HEADER AND FOOTER */
+.topbar .brand-logo,
+.site-footer .brand-logo{
+  display:block!important;
+  width:48px!important;
+  height:48px!important;
+  max-width:48px!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  border:2px solid #d4af37!important;
+  background:#050505!important;
+  padding:0!important;
+}
+.site-footer .brand-logo{width:54px!important;height:54px!important;max-width:54px!important}
+@media(max-width:520px){
+  .topbar .brand-logo{width:42px!important;height:42px!important;max-width:42px!important}
+}
