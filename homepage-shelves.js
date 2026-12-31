@@ -92,6 +92,13 @@ function showShelves() {
   );
 
   const featured = productPool.slice(0, 8);
+  // Reserve a separate, non-repeating set of real active catalogue products for each weekday ad.
+  const featuredIds = new Set(featured.map(p => String(p["Founders Sample Products"])));
+  const dailyAdPool = productPool.filter(p => !featuredIds.has(String(p["Founders Sample Products"])));
+  weeklyCatalogCampaigns = weekdayNames.map((day, dayIndex) => ({
+    day,
+    products: dailyAdPool.slice(dayIndex * 4, dayIndex * 4 + 4)
+  }));
 
   const visible = shelves.map(shelf => ({
     ...shelf,
@@ -501,57 +508,41 @@ const previews = [...previewProducts, ...previewProducts];
 
   let campaignStripIndex = 0;
   let campaignUsedIds = new Set();
+  let weeklyCatalogCampaigns = [];
 
   function campaignStrip(seed) {
-    const weekday = weeklyCampaigns[campaignStripIndex % weekdayNames.length];
+    const weekday = weeklyCatalogCampaigns[campaignStripIndex % weekdayNames.length];
     campaignStripIndex++;
     if (!weekday || !weekday.products.length) return "";
-    const dayProducts = weekday.products.filter(item => !campaignUsedIds.has(item.id));
-    if (!dayProducts.length) return "";
-    dayProducts.forEach(item => campaignUsedIds.add(item.id));
-
-    // Keep products grouped by department, but use a different, dedicated set for each weekday.
-    const grouped = [...new Set(dayProducts.map(item => item.group || "Other"))]
-      .map(group => ({
-        group,
-        items: dayProducts.filter(item => (item.group || "Other") === group)
-      }));
     const palettes = ["fm-ad-blue","fm-ad-gold","fm-ad-coral","fm-ad-green","fm-ad-violet","fm-ad-teal"];
-
+    const palette = palettes[seed % palettes.length];
     return `
       <section class="fm-inline-ad" aria-label="${weekday.day} featured advertisements">
         <div class="fm-inline-ad-head">
           <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • ${weekday.day.toUpperCase()}</span>
           <strong>${weekday.day} discoveries</strong>
-          <small>Different daily picks • Shop by department • Prices in UGX</small></div>
+          <small>Fresh products from the live catalogue • Prices in UGX</small></div>
           <span class="fm-inline-ad-mark">✦</span>
         </div>
         <div class="fm-ad-panels">
-        ${grouped.map((ad,adIndex) => {
-          const palette=palettes[(adIndex+seed)%palettes.length];
-          const chunks = [];
-          for (let i=0;i<ad.items.length;i+=4) chunks.push(ad.items.slice(i,i+4));
-          return chunks.map((items,chunkIndex) => {
-            const title = chunkIndex ? `${ad.group} • More picks ${chunkIndex+1}` : ad.group;
-            return `
-              <div class="fm-inline-ad-department ${palette}">
-                <div class="fm-inline-ad-department-title">${esc(title)}</div>
-                <div class="fm-inline-ad-track" tabindex="0" aria-label="${esc(title)} products">
-                  ${items.map(p=>`
-                    <article class="fm-inline-ad-item" data-ad-index="${campaignProducts.indexOf(p)}">
-                      <button type="button" class="fm-inline-ad-view" aria-label="View details for ${esc(p.name)}">
-                        <span class="fm-inline-ad-orbit">
-                          ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}
-                          <span class="fm-inline-ad-fallback" ${p.image ? "hidden" : ""}>${p.icon}</span>
-                        </span>
-                        <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>${esc(ad.group)}</em></span>
-                      </button>
-                      <button type="button" class="fm-inline-ad-add">Add to Bag</button>
-                    </article>`).join("")}
-                </div>
-              </div>`;
-          }).join("");
-        }).join("")}
+          <div class="fm-inline-ad-department ${palette}">
+            <div class="fm-inline-ad-department-title">Today's selected products</div>
+            <div class="fm-inline-ad-track" tabindex="0" aria-label="${weekday.day} products">
+              ${weekday.products.map(p => {
+                const id = esc(p["Founders Sample Products"]);
+                const name = esc(p["Fashion"] || "Product");
+                const price = p.fulfillment_type === "supplier_order" ? "Price on request" : "UGX " + Number(p.price_ugx || 0).toLocaleString("en-US");
+                return `
+                  <article class="fm-inline-ad-item">
+                    <button type="button" class="fm-inline-ad-view view-details" data-product-id="${id}" aria-label="View details for ${name}">
+                      <span class="fm-inline-ad-orbit"><img src="${esc(p.image_url)}" alt="${name}" loading="lazy"></span>
+                      <span class="fm-inline-ad-copy"><strong>${name}</strong><small>${esc(p.description || "Explore this product at THE FOUNDERS MARKET.")}</small><b>${price}</b><em>THE FOUNDERS MARKET</em></span>
+                    </button>
+                    <button type="button" class="fm-inline-ad-add add-to-cart" data-product-id="${id}">Add to Bag</button>
+                  </article>`;
+              }).join("")}
+            </div>
+          </div>
         </div>
         <div class="fm-inline-ad-foot"><span>MONDAY–SUNDAY DAILY SHOWCASE</span><span>Swipe or drag left and right to explore</span></div>
       </section>`;
