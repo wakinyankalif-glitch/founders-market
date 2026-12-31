@@ -1391,3 +1391,21 @@ html, body { overflow-x: clip; }
 .fm-inline-ad-add:disabled,.fm-campaign-add:disabled{opacity:.65;cursor:default}
 
 .fm-campaign-detail-icon{display:grid;place-items:center;width:min(240px,65%);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#fff8e8,#e9d8b2);font-size:clamp(72px,12vw,128px);box-shadow:inset 0 0 0 1px rgba(154,116,47,.18)}
+
+
+/* Campaign detail gallery: browse multiple advertised products before ordering */
+.fm-campaign-detail-shell{position:relative;width:min(1000px,100%);max-height:94vh;overflow:auto;border-radius:20px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.32)}
+.fm-campaign-detail-shell .fm-campaign-detail{width:100%;max-height:none;overflow:visible;border-radius:20px 20px 0 0;box-shadow:none}
+.fm-campaign-detail-shell>.fm-campaign-close{position:sticky;float:right;top:10px;margin:10px 10px -50px 0}
+.fm-campaign-more{padding:18px 22px 24px;border-top:1px solid #eee7da}
+.fm-campaign-more-heading{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fm-campaign-more-heading span{color:#a17b39;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.fm-campaign-more-heading strong{color:#172238;font-size:19px}
+.fm-campaign-more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fm-campaign-more-card{display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:7px;padding:10px;border:1px solid #eee6d6;border-radius:12px;background:#fff}
+.fm-campaign-more-icon{display:grid;place-items:center;min-height:64px;border-radius:9px;background:#f7f3e9;font-size:32px}
+.fm-campaign-more-card>strong{min-height:32px;color:#172238;font-size:11px;line-height:1.35}
+.fm-campaign-more-card>b{color:#98702d;font-size:12px}
+.fm-campaign-more-card button{min-height:32px;padding:6px;border:0;border-radius:7px;background:#14223a;color:#fff;font-size:10px;font-weight:800}
+.fm-campaign-more-card .fm-campaign-more-view{background:#eee8dc;color:#172238}
+@media(max-width:650px){.fm-campaign-detail-shell{width:100%;height:100%;max-height:100vh;border-radius:0}.fm-campaign-detail-shell .fm-campaign-detail{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,25vh) auto;border-radius:0}.fm-campaign-detail-shell .fm-campaign-detail-image{min-height:0;padding:14px}.fm-campaign-detail-shell .fm-campaign-detail-copy{padding:18px 18px 22px;gap:9px}.fm-campaign-more{padding:15px 12px 22px}.fm-campaign-more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
