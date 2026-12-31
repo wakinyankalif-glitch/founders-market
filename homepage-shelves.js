@@ -349,8 +349,6 @@ const previews = [...previewProducts, ...previewProducts];
       openProductImage(image.src, image.alt);
     }
   });
-  // In case the product request completed before this file loaded.
-if (Array.isArray(allProducts) && allProducts.length) renderHomepage();
 
   // DAILY + PUBLIC-HOLIDAY ADS: use live active catalogue products and prices.
   const adRoot = document.createElement("section");
@@ -449,6 +447,9 @@ if (Array.isArray(allProducts) && allProducts.length) renderHomepage();
       adRoot.dataset.eventsReady="true";
     }
   }
+
+  // Render once if product data arrived before this script initialized.
+  if (Array.isArray(allProducts) && allProducts.length) renderHomepage();
 
 })();
 
