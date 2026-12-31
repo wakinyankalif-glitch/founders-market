@@ -939,19 +939,23 @@ closeCart?.addEventListener("click", () => {
 
 async function loadProducts() {
   if (!grid) { console.error("Product grid not found."); return; }
-  if (!allProducts.length) grid.innerHTML = "";
   try {
-    const pageSize = 1000;
+    // Show the first batch quickly, then complete the catalogue in the background.
+    const pageSize = 250;
     const endpoint = `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active&order=%22Founders%20Sample%20Products%22.asc`;
     const firstResponse = await fetch(endpoint, {
       headers: { apikey: SUPABASE_KEY, Range: `0-${pageSize - 1}`, Prefer: "count=exact" }
     });
     if (!firstResponse.ok) throw new Error(await firstResponse.text());
     const firstPage = await firstResponse.json();
+    allProducts = firstPage;
+    renderCategories();
+    renderProducts();
+    renderCart();
+
     const contentRange = firstResponse.headers.get("content-range") || "";
     const totalMatch = contentRange.match(/\/(\d+)$/);
     const totalCount = totalMatch ? Number(totalMatch[1]) : null;
-    const loadedProducts = [...firstPage];
     if (totalCount !== null && totalCount > firstPage.length) {
       const starts = [];
       for (let from = pageSize; from < totalCount; from += pageSize) starts.push(from);
@@ -960,23 +964,25 @@ async function loadProducts() {
         if (!response.ok) throw new Error(await response.text());
         return response.json();
       }));
-      loadedProducts.push(...pages.flat());
+      allProducts = [...firstPage, ...pages.flat()];
+      renderProducts();
+      renderCart();
     } else if (totalCount === null && firstPage.length === pageSize) {
       let from = pageSize;
+      const pages = [];
       while (true) {
         const response = await fetch(endpoint, { headers: { apikey: SUPABASE_KEY, Range: `${from}-${from + pageSize - 1}` } });
         if (!response.ok) throw new Error(await response.text());
         const page = await response.json();
-        loadedProducts.push(...page);
+        pages.push(...page);
         if (page.length < pageSize) break;
         from += pageSize;
       }
+      allProducts = [...firstPage, ...pages];
+      renderProducts();
+      renderCart();
     }
-    allProducts = loadedProducts;
     console.log("Loaded active products:", allProducts.length);
-    renderCategories();
-    renderProducts();
-    renderCart();
   } catch (error) {
     console.error("Product loading error:", error);
     if (!allProducts.length) grid.innerHTML = "<p>Products could not be loaded. Please try again.</p>";
