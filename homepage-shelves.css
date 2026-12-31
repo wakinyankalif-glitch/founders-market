@@ -2712,3 +2712,26 @@ html, body { overflow-x: clip; }
     transform:none!important;
   }
 }
+
+
+/* TIGHTER HOMEPAGE PRODUCT LAYOUT — closer cards and larger, clear photos */
+.product-shelves{gap:12px!important}
+.product-shelf .shelf-track,
+.shelf-track{column-gap:9px!important;gap:9px!important}
+.shelf-track .product-card{margin:0!important}
+.product-shelf .shelf-track .product-card .product-image{
+  padding:5px!important;
+}
+.product-shelf .shelf-track .product-card .product-image img{
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+}
+.fm-inline-ad .fm-inline-ad-track{gap:9px!important}
+.fm-inline-ad .fm-inline-ad-item{margin:0!important}
+@media(max-width:700px){
+  .product-shelves{gap:10px!important}
+  .product-shelf .shelf-track,
+  .shelf-track{column-gap:7px!important;gap:7px!important}
+  .product-shelf .shelf-track .product-card .product-image{padding:4px!important}
+  .fm-inline-ad .fm-inline-ad-track{gap:7px!important}
+}
