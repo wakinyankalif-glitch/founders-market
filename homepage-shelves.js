@@ -215,6 +215,9 @@ const previews = [...previewProducts, ...previewProducts];
           </section>`;
       return shelfMarkup + ((i + 1) % 2 === 0 ? campaignStrip(i) : "");
     }).join("")}
+    ${Array.from({length: Math.max(0, weekdayNames.length - campaignStripIndex)}, (_, offset) =>
+      campaignStrip(visible.length + offset + 1)
+    ).join("")}
   `;
 
   // Auto-move product cards below each banner; customers can still swipe/drag horizontally.
