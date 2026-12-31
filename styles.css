@@ -1314,7 +1314,8 @@ body{background:#f5f6f8}
   max-width:none!important;
   object-fit:contain!important;
   object-position:center!important;
-  border-radius:0!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
   filter:none!important;
 }
 @media(max-width:800px){
