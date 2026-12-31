@@ -1290,3 +1290,44 @@ html, body { overflow-x: clip; }
 .banner-product-previews > .banner-mini-product .banner-mini-add:active {
   transform: scale(.98);
 }
+
+
+/* DAILY + PUBLIC-HOLIDAY AD CAMPAIGNS */
+.fm-market-ads{display:flex;flex-direction:column;gap:18px;margin:22px 0 26px}
+.fm-daily-panel,.fm-holiday-panel{min-width:0;padding:20px;border:1px solid #e9e1d1;border-radius:18px;background:#fff;box-shadow:0 7px 22px rgba(17,24,39,.055)}
+.fm-ad-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.fm-ad-heading span:first-child{color:#a17b39;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.fm-ad-heading h2{margin:4px 0;color:#101a2b;font:700 clamp(21px,3vw,28px) 'Playfair Display',serif}
+.fm-ad-heading h3{margin:3px 0 0;color:#172238;font-size:18px}
+.fm-ad-heading p{margin:4px 0 0;color:#747b86;font-size:12px}
+.fm-ad-sparkle{color:#b38a3c;font-size:32px}
+.fm-ad-days{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.fm-ad-day{flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:5px 4px 8px;border:1px solid transparent;border-radius:12px;background:transparent;color:#273348;cursor:pointer}
+.fm-ad-day.is-active{border-color:#c7a45d;background:#fbf7ed;color:#795a23}
+.fm-ad-day-image{width:52px;height:52px;display:grid;place-items:center;overflow:hidden;border:2px solid #e6d8b9;border-radius:50%;background:#f7f4ed;color:#a17b39;font-size:20px}
+.fm-ad-day-image img{width:100%;height:100%;object-fit:cover}
+.fm-ad-day strong{font-size:10px;letter-spacing:.7px}
+.fm-ad-subheading{margin:4px 0 12px}
+.fm-ad-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fm-ad-card{min-width:0;overflow:hidden;border:1px solid #eee9df;border-radius:13px;background:#fff}
+.fm-ad-image{width:100%;height:150px;display:grid;place-items:center;padding:10px;border:0;background:#f8f7f3;cursor:zoom-in}
+.fm-ad-image img{width:100%;height:100%;object-fit:contain}
+.fm-ad-copy{padding:11px}
+.fm-ad-tag{color:#a17b39;font-size:8px;font-weight:900;letter-spacing:1px}
+.fm-ad-copy h4{min-height:34px;margin:5px 0;color:#172238;font-size:12px;line-height:1.4}
+.fm-ad-copy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:48px;margin:5px 0 8px;color:#6b7280;font-size:10px;line-height:1.5}
+.fm-ad-prices{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-height:24px;margin-bottom:9px}
+.fm-ad-prices strong{color:#98702d;font-size:13px}
+.fm-ad-prices del{color:#9298a2;font-size:10px}
+.fm-ad-prices small{padding:3px 5px;border-radius:5px;background:#f9e8e5;color:#a33c32;font-size:9px;font-weight:900}
+.fm-ad-actions{display:grid;grid-template-columns:1fr;gap:6px}
+.fm-ad-actions button{min-height:34px;border-radius:7px;font-size:10px;font-weight:800;cursor:pointer}
+.fm-ad-details{border:1px solid #d8c59e;background:#fff;color:#172238}
+.fm-ad-add{border:0;background:#111d31;color:#fff}
+.fm-holiday-panel{background:linear-gradient(135deg,#fffaf0,#fff);border-color:#e6d4ad}
+.fm-holiday-mark{padding:8px 12px;border-radius:30px;background:#172238;color:#f4d58d;font-size:11px;font-weight:900;letter-spacing:1px}
+.fm-holiday-teaser{padding:17px 20px;border:1px dashed #d9c69e;border-radius:14px;background:#fbf8f0}
+.fm-holiday-teaser span{display:block;color:#a17b39;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.fm-holiday-teaser strong{display:block;margin:6px 0;color:#172238;font-size:16px}
+.fm-holiday-teaser p,.fm-ad-empty{margin:0;color:#707887;font-size:12px;line-height:1.5}
+@media(max-width:700px){.fm-market-ads{gap:13px;margin:16px 0 20px}.fm-daily-panel,.fm-holiday-panel{padding:13px;border-radius:14px}.fm-ad-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fm-ad-image{height:130px}.fm-ad-copy{padding:9px}.fm-ad-copy h4{font-size:11px}.fm-ad-copy p{font-size:9px;min-height:42px}.fm-ad-prices strong{font-size:12px}.fm-ad-day{flex-basis:61px}.fm-ad-day-image{width:47px;height:47px}}
