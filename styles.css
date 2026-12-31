@@ -1152,3 +1152,54 @@ body{background:#f5f6f8}
     height:88px!important;
   }
 }
+
+
+/* COMPACT HERO STACK — logo first, concise message directly underneath */
+.hero.founders-world{
+  min-height:0!important;
+  padding:clamp(24px,4vw,42px) 24px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.hero.founders-world .hero-content{
+  position:relative!important;
+  z-index:2!important;
+  width:min(100%,780px)!important;
+  max-width:780px!important;
+  margin:0 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  text-align:center!important;
+  gap:0!important;
+}
+.hero.founders-world .hero-brand-lockup{
+  align-items:center!important;
+  margin:0 0 8px!important;
+  gap:0!important;
+}
+.hero.founders-world .hero-brand-logo{
+  width:clamp(220px,32vw,340px)!important;
+  height:clamp(70px,10vw,108px)!important;
+  object-position:center!important;
+}
+.hero.founders-world .hero-content h1{
+  margin:3px 0 7px!important;
+  font-size:clamp(28px,4.2vw,46px)!important;
+  line-height:1.08!important;
+}
+.hero.founders-world .hero-content>p:not(.eyebrow){
+  max-width:620px!important;
+  margin:0 auto 14px!important;
+  font-size:clamp(13px,1.5vw,16px)!important;
+  line-height:1.5!important;
+}
+.hero.founders-world .hero-actions{justify-content:center!important;margin:0!important}
+.hero.founders-world .hero-note{display:none!important}
+@media(max-width:800px){
+  .hero.founders-world{padding:22px 16px 26px!important}
+  .hero.founders-world .hero-brand-logo{width:230px!important;height:74px!important}
+  .hero.founders-world .hero-content h1{font-size:29px!important}
+  .hero.founders-world .hero-content>p:not(.eyebrow){font-size:13px!important;margin-bottom:12px!important}
+}
