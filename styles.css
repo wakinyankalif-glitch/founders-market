@@ -1017,3 +1017,36 @@ body{background:#f5f6f8}
   .product-grid .product-card .product-image,
   #productGrid .product-card .product-image{padding:3px!important}
 }
+
+
+/* HERO BRAND SIGNATURE — approved Founders Market logo and welcome line */
+.hero-brand-lockup{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:7px;
+  margin:0 0 17px;
+}
+.hero-brand-logo{
+  display:block;
+  width:clamp(150px,18vw,218px);
+  height:clamp(48px,5.5vw,66px);
+  max-width:100%;
+  object-fit:contain;
+  object-position:left center;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.22));
+}
+.hero-brand-line{
+  margin:0!important;
+  color:#f0d28e!important;
+  font-size:11px!important;
+  line-height:1.4!important;
+  font-weight:750!important;
+  letter-spacing:.055em;
+}
+.hero .eyebrow{color:#f7dfaa!important}
+@media(max-width:800px){
+  .hero-brand-lockup{gap:5px;margin-bottom:13px}
+  .hero-brand-logo{width:165px;height:49px}
+  .hero-brand-line{font-size:10px!important}
+}
