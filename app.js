@@ -221,8 +221,8 @@ marketplaceStyle.textContent = `
     background:white;
     font-size:30px;
     cursor:pointer;
-  }
-}
+    }
+    
   .fm-related-products {
     width:100%;
     margin:10px 0 24px;
