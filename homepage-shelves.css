@@ -963,3 +963,87 @@
     width: 104px !important;
   }
 }
+
+
+/* PRODUCT ROWS BELOW BANNERS: FULL IMAGE + TWO-DIRECTION PAGE BROWSING */
+.promo-section > .promo-products {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 10px 3px 18px !important;
+  scroll-snap-type: x proximity !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+.promo-section > .promo-products > .product-card {
+  display: grid !important;
+  grid-template-columns: 112px minmax(0, 1fr) !important;
+  flex: 0 0 290px !important;
+  width: 290px !important;
+  min-width: 290px !important;
+  max-width: 290px !important;
+  min-height: 150px !important;
+  height: auto !important;
+  align-items: stretch !important;
+  overflow: hidden !important;
+}
+.promo-section > .promo-products > .product-card .product-image {
+  width: 112px !important;
+  min-width: 112px !important;
+  height: 150px !important;
+  min-height: 150px !important;
+  max-height: 150px !important;
+  padding: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #fff !important;
+  overflow: hidden !important;
+}
+.promo-section > .promo-products > .product-card .product-image img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+.promo-section > .promo-products > .product-card .product-info {
+  min-width: 0 !important;
+  padding: 10px !important;
+  overflow-wrap: anywhere;
+}
+.promo-section > .promo-products > .product-card .product-info h3 {
+  min-height: 0 !important;
+  line-height: 1.35 !important;
+}
+@media (max-width: 700px) {
+  .promo-section > .promo-products {
+    gap: 10px !important;
+    margin-right: -2px;
+    padding-right: 12px !important;
+  }
+  .promo-section > .promo-products > .product-card {
+    flex-basis: 270px !important;
+    width: 270px !important;
+    min-width: 270px !important;
+    max-width: 270px !important;
+    grid-template-columns: 105px minmax(0, 1fr) !important;
+  }
+  .promo-section > .promo-products > .product-card .product-image {
+    width: 105px !important;
+    min-width: 105px !important;
+    height: 148px !important;
+    min-height: 148px !important;
+    max-height: 148px !important;
+  }
+}
+/* The document itself remains vertically scrollable; each product row scrolls sideways. */
+html, body { overflow-x: clip; }
