@@ -2246,3 +2246,41 @@ html, body { overflow-x: clip; }
   background:linear-gradient(#e9f8f7,#c8e8e5) padding-box,
     linear-gradient(135deg,#548d87,#eafffc,#548d87) border-box!important;
 }
+
+
+/* WARM FLAME-GLOW EDGES — elegant ember effect, not literal flames */
+@keyframes fm-ember-glow{
+  0%,100%{filter:drop-shadow(0 0 3px rgba(255,154,54,.22)) drop-shadow(0 0 7px rgba(218,91,28,.12))}
+  50%{filter:drop-shadow(0 0 6px rgba(255,166,65,.48)) drop-shadow(0 0 13px rgba(224,83,25,.24))}
+}
+@keyframes fm-ember-border{
+  0%,100%{opacity:.72;background-position:0% 50%}
+  50%{opacity:1;background-position:100% 50%}
+}
+.fm-inline-ad .fm-inline-ad-item{
+  isolation:isolate!important;
+  animation:fm-ember-glow 3.8s ease-in-out infinite!important;
+  border:2px solid transparent!important;
+  background:
+    linear-gradient(var(--fm-ad-bg,#fff8e9),var(--fm-ad-bg,#fff8e9)) padding-box,
+    linear-gradient(125deg,#8e4b21,#f3c46a,#fff0bb,#d76b2c,#9c5426,#f5d58a) border-box!important;
+  background-size:auto,260% 260%!important;
+}
+.fm-inline-ad .fm-inline-ad-item::before{
+  content:"✦"!important;color:#b85a25!important;
+  text-shadow:0 0 5px rgba(255,164,65,.7),0 1px 0 #fff!important;
+}
+.fm-inline-ad .fm-inline-ad-item::after{
+  border-color:rgba(198,112,46,.38)!important;
+}
+.fm-inline-ad .fm-inline-ad-orbit{
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 0 10px rgba(231,139,57,.14)!important;
+}
+.fm-inline-ad .fm-inline-ad-add{
+  background:linear-gradient(110deg,#17243b,#6e3b20,#17243b)!important;
+  background-size:200% 100%!important;
+  box-shadow:0 3px 10px rgba(166,78,28,.22)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .fm-inline-ad .fm-inline-ad-item{animation:none!important}
+}
