@@ -401,7 +401,8 @@ const relatedProducts = allProducts
 
 .fm-related-card img {
   width:100%;
-  height:115px;
+  height:75px;
+  max-height:75px;
   object-fit:contain;
   background:#f7f5ef;
   border-radius:8px;
