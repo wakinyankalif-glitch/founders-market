@@ -228,7 +228,66 @@ marketplaceStyle.textContent = `
       padding:10px;
       align-items:flex-start;
     }
+  .fm-related-products {
+    width:100%;
+    margin:10px 0 24px;
+  }
 
+  .fm-related-products h3 {
+    font-size:16px;
+    color:#111827;
+    margin:0 0 10px;
+  }
+
+  .fm-related-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+  }
+
+  .fm-related-card {
+    min-width:0;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    padding:8px;
+    background:#fff;
+  }
+
+  .fm-related-card img {
+    display:block;
+    width:100%;
+    height:72px;
+    object-fit:contain;
+    background:#f7f5ef;
+    border-radius:7px;
+  }
+
+  .fm-related-card h4 {
+    font-size:12px;
+    line-height:1.3;
+    margin:7px 0 4px;
+    color:#111827;
+  }
+
+  .fm-related-card p {
+    font-size:12px;
+    font-weight:700;
+    color:#a47b2c;
+    margin:0 0 7px;
+  }
+
+  .fm-related-view {
+    width:100%;
+    padding:7px;
+    font-size:12px;
+    border:1px solid #a47b2c;
+    border-radius:8px;
+    background:#fff;
+    color:#111827;
+    font-weight:700;
+    cursor:pointer;
+  }
     #productDetailsViewer .fm-details-card {
       grid-template-columns:1fr;
       max-height:95vh;
