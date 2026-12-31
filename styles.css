@@ -912,3 +912,12 @@ body{background:#f5f6f8}
  .hero{min-height:145px}
  .trust-row>div{gap:6px}
 }
+
+
+/* LARGER PRODUCT PHOTOGRAPHY — applies across all marketplace product cards */
+.product-grid .product-card .product-image,
+#productGrid .product-card .product-image { height:250px!important; padding:12px!important; }
+.product-grid .product-card .product-image img,
+#productGrid .product-card .product-image img { width:100%!important; height:100%!important; object-fit:contain!important; padding:0!important; }
+@media(max-width:800px){.product-grid .product-card .product-image,#productGrid .product-card .product-image{height:205px!important}}
+@media(max-width:520px){.product-grid .product-card .product-image,#productGrid .product-card .product-image{height:185px!important}}
