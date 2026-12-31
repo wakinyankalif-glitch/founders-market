@@ -109,7 +109,7 @@ function showShelves() {
   const dailyAdPool = productPool.filter(p => !featuredIds.has(String(p["Founders Sample Products"])));
   weeklyCatalogCampaigns = weekdayNames.map((day, dayIndex) => ({
     day,
-    products: dailyAdPool.slice(dayIndex * 12, dayIndex * 12 + 12)
+    products: dailyAdPool.slice(dayIndex * 6, dayIndex * 6 + 6)
   }));
   advertisedProductIds = new Set(weeklyCatalogCampaigns.flatMap(day =>
     day.products.map(p => String(p["Founders Sample Products"]))
@@ -182,9 +182,28 @@ const previews = [...previewProducts, ...previewProducts];
       </div>
     </div>`;
 }
-  // Place the compact rotating advert cards directly under "Shop by category".
+  // Place six live catalogue advert cards directly under "Shop by category".
   campaignStripIndex = (new Date().getDay() + 6) % 7;
-  if (campaignSlot) { campaignSlot.hidden = false; campaignSlot.innerHTML = campaignStrip(0); }
+  if (campaignSlot) {
+    campaignSlot.hidden = false;
+    campaignSlot.innerHTML = campaignStrip(0);
+    if (!campaignSlot.dataset.adClickReady) {
+      campaignSlot.addEventListener("click", event => {
+        const view = event.target.closest(".fm-inline-ad-view");
+        const add = event.target.closest(".fm-inline-ad-add");
+        if (!view && !add) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const button = view || add;
+        const productId = button.dataset.productId;
+        const product = allProducts.find(p => String(p["Founders Sample Products"]) === String(productId));
+        if (!product) return;
+        if (add && product.fulfillment_type === "supplier_order") requestSupplierQuote(productId);
+        else openProductDetails(productId);
+      });
+      campaignSlot.dataset.adClickReady = "true";
+    }
+  }
   shelvesEl.innerHTML = visible.map((shelf, i) => `
     <section class="product-shelf">
       <div class="shelf-heading">
@@ -204,7 +223,7 @@ const previews = [...previewProducts, ...previewProducts];
   `).join("");
 
   // Auto-move the compact advert tiles continuously; pause while customers touch, drag or scroll.
-  shelvesEl.querySelectorAll(".fm-inline-ad-track").forEach(track => {
+  campaignSlot?.querySelectorAll(".fm-inline-ad-track").forEach(track => {
     if (track.dataset.autoAdvertReady === "true") return;
     const originals = Array.from(track.children);
     if (originals.length > 1) originals.forEach(item => {
