@@ -938,58 +938,48 @@ closeCart?.addEventListener("click", () => {
 // ------------------------------------------------------
 
 async function loadProducts() {
-  if (!grid) {
-    console.error("Product grid not found.");
-    return;
-  }
-
-  grid.innerHTML = "<p>Loading products...</p>";
-
+  if (!grid) { console.error("Product grid not found."); return; }
+  if (!allProducts.length) grid.innerHTML = "";
   try {
     const pageSize = 1000;
-    let from = 0;
-    let loadedProducts = [];
-
-    while (true) {
-      const response = await fetch(
-        `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active&order=%22Founders%20Sample%20Products%22.asc`,
-        {
-          headers: {
-            apikey: SUPABASE_KEY,
-            Range: `${from}-${from + pageSize - 1}`
-          }
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(await response.text());
+    const endpoint = `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active&order=%22Founders%20Sample%20Products%22.asc`;
+    const firstResponse = await fetch(endpoint, {
+      headers: { apikey: SUPABASE_KEY, Range: `0-${pageSize - 1}`, Prefer: "count=exact" }
+    });
+    if (!firstResponse.ok) throw new Error(await firstResponse.text());
+    const firstPage = await firstResponse.json();
+    const contentRange = firstResponse.headers.get("content-range") || "";
+    const totalMatch = contentRange.match(/\/(\d+)$/);
+    const totalCount = totalMatch ? Number(totalMatch[1]) : null;
+    const loadedProducts = [...firstPage];
+    if (totalCount !== null && totalCount > firstPage.length) {
+      const starts = [];
+      for (let from = pageSize; from < totalCount; from += pageSize) starts.push(from);
+      const pages = await Promise.all(starts.map(async from => {
+        const response = await fetch(endpoint, { headers: { apikey: SUPABASE_KEY, Range: `${from}-${from + pageSize - 1}` } });
+        if (!response.ok) throw new Error(await response.text());
+        return response.json();
+      }));
+      loadedProducts.push(...pages.flat());
+    } else if (totalCount === null && firstPage.length === pageSize) {
+      let from = pageSize;
+      while (true) {
+        const response = await fetch(endpoint, { headers: { apikey: SUPABASE_KEY, Range: `${from}-${from + pageSize - 1}` } });
+        if (!response.ok) throw new Error(await response.text());
+        const page = await response.json();
+        loadedProducts.push(...page);
+        if (page.length < pageSize) break;
+        from += pageSize;
       }
-
-      const page = await response.json();
-
-      loadedProducts = loadedProducts.concat(page);
-
-      if (page.length < pageSize) break;
-
-      from += pageSize;
     }
-
     allProducts = loadedProducts;
-
     console.log("Loaded active products:", allProducts.length);
-console.log("FIRST PRODUCT:", allProducts[0]);
     renderCategories();
     renderProducts();
     renderCart();
-
   } catch (error) {
     console.error("Product loading error:", error);
-
-    grid.innerHTML = `
-      <p>Could not load products. Please refresh and try again.</p>
-    `;
-
-    alert("Product loading error: " + error.message);
+    if (!allProducts.length) grid.innerHTML = "<p>Products could not be loaded. Please try again.</p>";
   }
 }
 
