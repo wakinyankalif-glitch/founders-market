@@ -253,12 +253,12 @@ const previews = [...previewProducts, ...previewProducts];
     ["pointerdown","touchstart","wheel","pointerup","touchend","keydown"].forEach(type =>
       track.addEventListener(type,pause,{passive:true})
     );
-    const loopWidth = () => track.scrollWidth / 2;
+    const loopWidth = () => Math.max(0, track.scrollWidth - track.clientWidth);
     const moveAd = () => {
       if (Date.now() > pausedUntil && track.scrollWidth > track.clientWidth + 2) {
         track.scrollLeft += 0.45;
         const halfway=loopWidth();
-        if (halfway>0 && track.scrollLeft>=halfway) track.scrollLeft-=halfway;
+        if (halfway>0 && track.scrollLeft>=halfway) track.scrollLeft=0;
       }
       requestAnimationFrame(moveAd);
     };
@@ -488,14 +488,21 @@ const previews = [...previewProducts, ...previewProducts];
     campaignDetailsModal.hidden = false;
   }
 
+  let campaignStripIndex = 0;
+  let campaignUsedIds = new Set();
+
   function campaignStrip(seed) {
-    const available = campaignProducts.filter(campaignIsNew);
+    const available = campaignProducts.filter(item => campaignIsNew(item) && !campaignUsedIds.has(item.id));
     if (!available.length) return "";
-    const groups = [...new Set(available.map(item => item.group || "Other"))];
+    const rotation = campaignStripIndex++ % available.length;
+    const rotatedPool = available.slice(rotation).concat(available.slice(0, rotation));
+    const selectedProducts = rotatedPool.slice(0, 4);
+    selectedProducts.forEach(item => campaignUsedIds.add(item.id));
+    const groups = [...new Set(selectedProducts.map(item => item.group || "Other"))];
     const palettes = ["fm-ad-blue","fm-ad-gold","fm-ad-coral","fm-ad-green","fm-ad-violet","fm-ad-teal"];
     const ads = [];
     groups.forEach(group => {
-      const items = available.filter(item => (item.group || "Other") === group);
+      const items = selectedProducts.filter(item => (item.group || "Other") === group);
       const chunks = [];
       for (let i=0;i<items.length;i+=4) chunks.push(items.slice(i,i+4));
       chunks.forEach((chunk,chunkIndex) => {
@@ -518,7 +525,7 @@ const previews = [...previewProducts, ...previewProducts];
         ${ordered.map((ad,adIndex) => {
           const palette=palettes[(adIndex+seed)%palettes.length];
           const title=ad.chunkIndex ? `${ad.group} • More picks ${ad.chunkIndex+1}` : ad.group;
-          const repeated=[...ad.items,...ad.items];
+          const repeated=ad.items;
           return `
             <div class="fm-inline-ad-department ${palette}">
               <div class="fm-inline-ad-department-title">${esc(title)}</div>
