@@ -749,35 +749,35 @@
     animation: none;
   }
 }
-/* EXTRA-LARGE MOVING PRODUCT CARDS */
+/* PREMIUM OVERSIZED MOVING PRODUCT CARDS */
 .banner-mini-product {
-  flex: 0 0 190px;
-  min-width: 190px;
-  padding: 14px;
-  border-radius: 17px;
+  flex: 0 0 240px;
+  min-width: 240px;
+  padding: 16px;
+  border-radius: 20px;
 }
 
 .banner-mini-product img {
-  height: 155px;
+  height: 190px;
 }
 
 .banner-mini-product span {
-  font-size: 14px;
-  min-height: 40px;
+  font-size: 15px;
+  min-height: 44px;
 }
 
 .banner-mini-product strong {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 @media (max-width: 700px) {
   .banner-mini-product {
-    flex: 0 0 175px;
-    min-width: 175px;
-    padding: 12px;
+    flex: 0 0 210px;
+    min-width: 210px;
+    padding: 14px;
   }
 
   .banner-mini-product img {
-    height: 135px;
+    height: 170px;
   }
 }
