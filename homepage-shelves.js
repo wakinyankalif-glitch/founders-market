@@ -60,6 +60,7 @@
     const id = esc(product["Founders Sample Products"]);
     const name = esc(product["Fashion"] || "Product");
     const image = esc(product.image_url || "");
+    const description = esc(product.description || "Contact us for more product information.");
    
     return `
       <article class="product-card">
@@ -71,6 +72,7 @@
         </div>
         <div class="product-info">
           <h3>${name}</h3>
+          <p class="product-card-description">${description}</p>
           <strong>${supplier ? "Price on request" : "UGX " + Number(product.price_ugx || 0).toLocaleString("en-US")}</strong>
           <button class="view-details" data-product-id="${id}">View Details</button>
           <button
