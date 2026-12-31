@@ -1294,11 +1294,11 @@ body{background:#f5f6f8}
 
 /* LOGO HOLDER: circular frame only; preserve the complete original logo artwork */
 .hero.founders-world .hero-brand-lockup{
-  width:clamp(230px,32vw,360px)!important;
-  height:clamp(230px,32vw,360px)!important;
+  width:clamp(170px,22vw,250px)!important;
+  height:clamp(170px,22vw,250px)!important;
   aspect-ratio:1/1!important;
-  margin:0 auto 14px!important;
-  padding:12px!important;
+  margin:0 auto 10px!important;
+  padding:8px!important;
   border-radius:50%!important;
   overflow:hidden!important;
   display:flex!important;
@@ -1319,10 +1319,10 @@ body{background:#f5f6f8}
 }
 @media(max-width:800px){
   .hero.founders-world .hero-brand-lockup{
-    width:clamp(210px,66vw,280px)!important;
-    height:clamp(210px,66vw,280px)!important;
-    padding:9px!important;
-    margin-bottom:10px!important;
+    width:clamp(150px,48vw,205px)!important;
+    height:clamp(150px,48vw,205px)!important;
+    padding:6px!important;
+    margin-bottom:8px!important;
   }
   .hero.founders-world .hero-brand-logo{height:100%!important;width:100%!important;object-fit:contain!important}
 }
