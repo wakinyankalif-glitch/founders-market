@@ -357,7 +357,22 @@ const previews = [...previewProducts, ...previewProducts];
     {id:"hair-trimmer",name:"Oraimo SmartTrimmer 2 Pro",image:"",match:["oraimo smarttrimmer"],price:48000,icon:"✂️",desc:"Rechargeable grooming trimmer with adjustable blade head and cordless use.",source:"Oraimo Uganda"},
     {id:"dry-iron",name:"Pixel 1000W Dry Flat Iron",image:"",match:["pixel dry flat iron"],price:26500,icon:"👔",desc:"A compact fast-heating dry iron for everyday clothes care.",source:"Jumia Uganda"},
     {id:"digital-food-scale",name:"CYFAZA Digital Kitchen Scale 10kg",image:"",match:["cyfaza digital food scale"],price:22299,icon:"⚖️",desc:"Digital kitchen scale for weighing ingredients while cooking and baking.",source:"Jumia Uganda"},
-    {id:"blender-cup",name:"Oraimo SmartBlender Cup 1L",image:"",match:["oraimo smartblender cup"],price:99000,icon:"🥤",desc:"Portable 1-litre blender cup for smoothies and drinks on the go.",source:"Oraimo Uganda"}
+    {id:"blender-cup",name:"Oraimo SmartBlender Cup 1L",image:"",match:["oraimo smartblender cup"],price:99000,icon:"🥤",desc:"Portable 1-litre blender cup for smoothies and drinks on the go.",source:"Oraimo Uganda"},
+    {id:"roch-kettle",name:"Roch 2L Electric Kettle",image:"",match:["roch 2 litres fast boiling percolator"],price:15900,icon:"🫖",desc:"Two-litre electric kettle for boiling water at home or in the office.",source:"Jumia Uganda"},
+    {id:"pixel-blender",name:"Pixel 1.5L Blender with Grinder",image:"",match:["pixel 1.5 liters blender"],price:47700,icon:"🥤",desc:"Kitchen blender set with a 1.5-litre jar and grinder attachment.",source:"Jumia Uganda"},
+    {id:"hisense-microwave",name:"Hisense 20L Microwave Oven",image:"",match:["hisense 20 liters microwave"],price:226800,icon:"🍲",desc:"20-litre microwave oven for reheating and everyday kitchen use.",source:"Jumia Uganda"},
+    {id:"marado-kettle",name:"Marado 2.3L Electric Kettle",image:"",match:["marado electric kettle"],price:24400,icon:"🫖",desc:"Electric kettle with a 2.3-litre capacity for everyday hot drinks.",source:"Jumia Uganda"},
+    {id:"mosquito-net",name:"David Four-Stand Mosquito Net",image:"",match:["david ultimate protection cozy mosquito net"],price:34000,icon:"🛏️",desc:"Bed mosquito net supplied with four supporting stands.",source:"Jumia Uganda"},
+    {id:"roch-smart-tv",name:"Roch 32-inch Smart Android TV",image:"",match:["roch 32 inch smart android"],price:349000,icon:"📺",desc:"32-inch smart television listing with Android smart-TV features.",source:"Jumia Uganda"},
+    {id:"water-jug-set",name:"Tankoo Water Jug Set with 4 Cups",image:"",match:["tankoo large melamine water jug set"],price:11200,icon:"🥛",desc:"Reusable serving jug set supplied with four matching cups.",source:"Jumia Uganda"},
+    {id:"coffee-cups",name:"Happy Home 6-Piece Coffee Cups",image:"",match:["happy home 6set modern colored coffee cups"],price:8800,icon:"☕",desc:"Six-piece coloured coffee cup set for home serving.",source:"Jumia Uganda"},
+    {id:"couple-watches",name:"Couple Silicone-Band Watches Set",image:"",match:["couple watches casual silicone band"],price:21074,icon:"⌚",desc:"Matching casual quartz watches with silicone bands.",source:"Jumia Uganda"},
+    {id:"usb-flash",name:"128GB USB Flash Drive with OTG Adapter",image:"",match:["gueeton 128gb usb flash drive"],price:20700,icon:"💾",desc:"128GB USB storage listing with a three-in-one OTG adapter.",source:"Jumia Uganda"},
+    {id:"bedsheets",name:"Grace Foam 5×6 Bedsheet Set",image:"",match:["grace foam 5 6 cotton urban design bedsheets"],price:25000,icon:"🛌",desc:"Cotton-look 5×6 bedsheet set supplied with two pillowcases.",source:"Jumia Uganda"},
+    {id:"midea-steam-iron",name:"Midea 2000–2400W Steam Iron",image:"",match:["midea steam iron 2000"],price:89000,icon:"👕",desc:"Steam iron listed with a 2000–2400W power range.",source:"Jumia Uganda"},
+    {id:"roch-digital-tv",name:"Roch 32-inch HD Digital TV",image:"",match:["roch 32 inch hd digital satellite"],price:265000,icon:"📺",desc:"32-inch HD digital television listing.",source:"Jumia Uganda"},
+    {id:"tankoo-jug",name:"Tankoo 1.7L Jug with 4 Cups",image:"",match:["tankoo 1.7l clear melamine water jug"],price:11800,icon:"🍹",desc:"1.7-litre clear serving jug set with four cups.",source:"Jumia Uganda"},
+    {id:"stabex-gas-set",name:"Stabex 6kg Gas Full Set",image:"",match:["stabex gas full set 6 kg"],price:121600,icon:"🔥",desc:"6kg gas starter set listing; delivery coverage and included fittings require confirmation.",source:"Jumia Uganda"}
   ];
   const weekdayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const campaignDay = new Date().getDay();
@@ -380,14 +395,19 @@ const previews = [...previewProducts, ...previewProducts];
       campaignDetailsModal.className = "fm-campaign-detail-overlay";
       campaignDetailsModal.setAttribute("role", "dialog");
       campaignDetailsModal.setAttribute("aria-modal", "true");
-      campaignDetailsModal.setAttribute("aria-label", "Advertised product details");
+      campaignDetailsModal.setAttribute("aria-label", "Founders Market advertised products");
       document.body.appendChild(campaignDetailsModal);
       campaignDetailsModal.addEventListener("click", event => {
         if (event.target === campaignDetailsModal || event.target.closest(".fm-campaign-close")) {
           campaignDetailsModal.hidden = true;
           return;
         }
-        const addButton = event.target.closest(".fm-campaign-add");
+        const moreView = event.target.closest(".fm-campaign-more-view");
+        if (moreView) {
+          openCampaignDetails(Number(moreView.dataset.viewAdIndex));
+          return;
+        }
+        const addButton = event.target.closest(".fm-campaign-add, .fm-campaign-more-add");
         if (addButton) {
           const item = campaignProducts[Number(addButton.dataset.addAdIndex)];
           if (item && typeof window.fmAddCampaignProduct === "function") {
@@ -403,20 +423,39 @@ const previews = [...previewProducts, ...previewProducts];
         }
       });
     }
+    const moreProducts = campaignProducts
+      .map((item, itemIndex) => ({item,itemIndex}))
+      .filter(entry => entry.itemIndex !== index && campaignIsNew(entry.item))
+      .slice(0, 8);
     campaignDetailsModal.innerHTML = `
-      <article class="fm-campaign-detail">
+      <div class="fm-campaign-detail-shell">
         <button type="button" class="fm-campaign-close" aria-label="Close details">×</button>
-        <div class="fm-campaign-detail-image"><div class="fm-campaign-detail-icon" role="img" aria-label="${esc(product.name)}">${product.icon}</div></div>
-        <div class="fm-campaign-detail-copy">
-          <span class="fm-campaign-detail-kicker">THE FOUNDERS MARKET • ADVERTISED FIND</span>
-          <h2>${esc(product.name)}</h2>
-          <p>${esc(product.desc)}</p>
-          <strong>UGX ${Number(product.price).toLocaleString("en-US")}</strong>
-          <small>Featured Founders Market campaign item. Price is shown as a retailer-based reference and availability is confirmed when the order is reviewed.</small>
-          <button type="button" class="fm-campaign-add" data-add-ad-index="${index}">Add to Founders Market Bag</button>
-          <small class="fm-campaign-holiday-note">Daily discoveries • Seasonal and public-holiday picks.</small>
-        </div>
-      </article>`;
+        <article class="fm-campaign-detail">
+          <div class="fm-campaign-detail-image"><div class="fm-campaign-detail-icon" role="img" aria-label="${esc(product.name)}">${product.icon}</div></div>
+          <div class="fm-campaign-detail-copy">
+            <span class="fm-campaign-detail-kicker">THE FOUNDERS MARKET • ADVERTISED FIND</span>
+            <h2>${esc(product.name)}</h2>
+            <p>${esc(product.desc)}</p>
+            <strong>UGX ${Number(product.price).toLocaleString("en-US")}</strong>
+            <small>Reference price from ${esc(product.source)}. Availability and final price must be confirmed before fulfilment.</small>
+            <button type="button" class="fm-campaign-add" data-add-ad-index="${index}">Add to Founders Market Bag</button>
+            <small class="fm-campaign-holiday-note">Browse more products below before placing your order.</small>
+          </div>
+        </article>
+        <section class="fm-campaign-more">
+          <div class="fm-campaign-more-heading"><span>EXPLORE MORE</span><strong>More products to discover</strong></div>
+          <div class="fm-campaign-more-grid">
+            ${moreProducts.map(({item, itemIndex}) => `
+              <article class="fm-campaign-more-card">
+                <div class="fm-campaign-more-icon">${item.icon}</div>
+                <strong>${esc(item.name)}</strong>
+                <b>UGX ${Number(item.price).toLocaleString("en-US")}</b>
+                <button type="button" class="fm-campaign-more-view" data-view-ad-index="${itemIndex}">View product</button>
+                <button type="button" class="fm-campaign-more-add" data-add-ad-index="${itemIndex}">Add to Bag</button>
+              </article>`).join("")}
+          </div>
+        </section>
+      </div>`;
     campaignDetailsModal.hidden = false;
   }
 
