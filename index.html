@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=20261230">
-<link rel="stylesheet" href="homepage-shelves.css?v=28">
+<link rel="stylesheet" href="homepage-shelves.css?v=30">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -39,7 +39,13 @@
       <span>Shopping Bag</span>
       <span id="cartCount">0</span>
     </button>
+    <div class="search-wrap">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Search products, brands and categories..." aria-label="Search products or shops">
+    </div>
   </header>
+
+  <div class="category-nav-wrap"><div id="categories" class="category-list" aria-label="Shop categories"></div></div>
 
   <section class="hero founders-world">
     <div class="hero-content">
@@ -97,20 +103,13 @@
         
       </div>
 
-      <div class="search-wrap">
-        <span aria-hidden="true">⌕</span>
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="Search products..."
-          aria-label="Search products or shops">
-      </div>
+
 
       <div class="discovery-heading">
         <h3>Shop by category</h3>
       </div>
 
-      <div id="categories" class="category-list"></div>
+      
 <div id="productShelves" class="product-shelves" aria-label="Shop by collection"></div>
       <div class="result-line">
         <div>
@@ -224,7 +223,7 @@
   <div id="toast" class="toast" role="status"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=177"></script>
-<script src="homepage-shelves.js?v=29"></script>
+<script src="homepage-shelves.js?v=30"></script>
 
 </body>
 </html>
