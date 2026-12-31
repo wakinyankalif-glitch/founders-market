@@ -314,6 +314,7 @@ const previews = [...previewProducts, ...previewProducts];
   function renderHomepage() {
     if (activeCategory === "All" && !(searchEl?.value || "").trim()) showShelves();
     else showGrid();
+    renderAdCampaigns();
   }
 
   // Replace the global renderer used by category controls and product loading.
@@ -350,6 +351,105 @@ const previews = [...previewProducts, ...previewProducts];
   });
   // In case the product request completed before this file loaded.
 if (Array.isArray(allProducts) && allProducts.length) renderHomepage();
+
+  // DAILY + PUBLIC-HOLIDAY ADS: use live active catalogue products and prices.
+  const adRoot = document.createElement("section");
+  adRoot.id = "fmMarketAds";
+  adRoot.className = "fm-market-ads";
+  adRoot.setAttribute("aria-label", "Daily deals and public holiday offers");
+  shelvesEl.parentNode.insertBefore(adRoot, shelvesEl);
+  const adDays = [
+    {name:"Sunday",short:"SUN",note:"Sunday Specials"},
+    {name:"Monday",short:"MON",note:"Monday Market Finds"},
+    {name:"Tuesday",short:"TUE",note:"Tuesday Deals"},
+    {name:"Wednesday",short:"WED",note:"Midweek Offers"},
+    {name:"Thursday",short:"THU",note:"Thursday Picks"},
+    {name:"Friday",short:"FRI",note:"Friday Favourites"},
+    {name:"Saturday",short:"SAT",note:"Weekend Deals"}
+  ];
+  let selectedAdDay = new Date().getDay();
+
+  function adProductsForDay(dayIndex) {
+    const pool = allProducts.filter(p =>
+      String(p.Active || "").toLowerCase() === "active" && p.image_url &&
+      (activeCategory === "All" || String(p.category_id) === String(activeCategory))
+    );
+    if (!pool.length) return [];
+    const offset = (dayIndex * 7) % pool.length;
+    return pool.slice(offset).concat(pool.slice(0, offset)).slice(0, 8);
+  }
+
+  function adProductCard(p, holiday) {
+    const id = esc(p["Founders Sample Products"]);
+    const name = esc(p["Fashion"] || "Product");
+    const price = Number(p.price_ugx || 0);
+    const promo = Number(p.promo_price_ugx || p.sale_price_ugx || 0);
+    const discounted = holiday && price > 0 && promo > 0 && promo < price;
+    const supplier = p.fulfillment_type === "supplier_order";
+    return `
+      <article class="fm-ad-card">
+        <button class="fm-ad-image" type="button" data-ad-details="${id}" aria-label="View ${name}">
+          <img src="${esc(p.image_url)}" alt="${name}" loading="lazy">
+        </button>
+        <div class="fm-ad-copy">
+          <span class="fm-ad-tag">${holiday ? "PUBLIC HOLIDAY OFFER" : "DAILY MARKET FIND"}</span>
+          <h4>${name}</h4>
+          <p>${esc(p.description || "Discover this product at THE FOUNDERS MARKET.")}</p>
+          <div class="fm-ad-prices">
+            ${supplier ? "<strong>Price on request</strong>" : discounted
+              ? `<del>UGX ${price.toLocaleString("en-US")}</del><strong>UGX ${promo.toLocaleString("en-US")}</strong><small>${Math.round((1-promo/price)*100)}% OFF</small>`
+              : `<strong>UGX ${price.toLocaleString("en-US")}</strong>`}
+          </div>
+          <div class="fm-ad-actions">
+            <button type="button" class="fm-ad-details" data-ad-details="${id}">View details</button>
+            <button type="button" class="fm-ad-add" data-ad-add="${id}">${supplier ? "Request quote" : "Add to cart"}</button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderAdCampaigns() {
+    const todayProducts = adProductsForDay(selectedAdDay);
+    const days = adDays.map((day,index) => {
+      const sample = adProductsForDay(index)[0];
+      return `<button type="button" class="fm-ad-day ${index===selectedAdDay?"is-active":""}" data-ad-day="${index}" aria-pressed="${index===selectedAdDay}">
+        <span class="fm-ad-day-image">${sample ? `<img src="${esc(sample.image_url)}" alt="" loading="lazy">` : "✦"}</span><strong>${day.short}</strong></button>`;
+    }).join("");
+    const holidayProducts = allProducts.filter(p => {
+      const price=Number(p.price_ugx||0), promo=Number(p.promo_price_ugx||p.sale_price_ugx||0);
+      return String(p.Active||"").toLowerCase()==="active" && p.image_url && price>0 && promo>0 && promo<price &&
+        (activeCategory==="All" || String(p.category_id)===String(activeCategory));
+    }).slice(0,8);
+    adRoot.innerHTML = `
+      <section class="fm-daily-panel">
+        <div class="fm-ad-heading"><div><span>THE FOUNDERS MARKET</span><h2>Daily Market Deals</h2><p>Fresh finds across the marketplace, every day.</p></div><span class="fm-ad-sparkle">✦</span></div>
+        <div class="fm-ad-days" aria-label="Choose a day">${days}</div>
+        <div class="fm-ad-heading fm-ad-subheading"><div><span>${adDays[selectedAdDay].name.toUpperCase()}</span><h3>${adDays[selectedAdDay].note}</h3></div></div>
+        <div class="fm-ad-products">${todayProducts.length ? todayProducts.map(p=>adProductCard(p,false)).join("") : '<p class="fm-ad-empty">No active products with images in this category yet.</p>'}</div>
+      </section>
+      ${holidayProducts.length ? `
+        <section class="fm-holiday-panel"><div class="fm-ad-heading"><div><span>LIMITED-TIME CELEBRATIONS</span><h2>Public Holiday Savings</h2><p>Reduced prices appear only when a lower Founders Market promotional price is set.</p></div><span class="fm-holiday-mark">SALE</span></div>
+        <div class="fm-ad-products">${holidayProducts.map(p=>adProductCard(p,true)).join("")}</div></section>`
+        : `<section class="fm-holiday-teaser"><span>✦ PUBLIC HOLIDAY CAMPAIGNS</span><strong>Special holiday savings are coming.</strong><p>Discounted products will appear here once their Founders Market sale prices are confirmed.</p></section>`}
+    `;
+    if (!adRoot.dataset.eventsReady) {
+      adRoot.addEventListener("click",event=>{
+        const day=event.target.closest("[data-ad-day]");
+        const details=event.target.closest("[data-ad-details]");
+        const add=event.target.closest("[data-ad-add]");
+        if(day){selectedAdDay=Number(day.dataset.adDay);renderAdCampaigns();return;}
+        if(details){openProductDetails(details.dataset.adDetails);return;}
+        if(add){
+          const id=add.dataset.adAdd;
+          const product=allProducts.find(p=>String(p["Founders Sample Products"])===String(id));
+          if(product?.fulfillment_type==="supplier_order") requestSupplierQuote(id);
+          else addToCart(id);
+        }
+      });
+      adRoot.dataset.eventsReady="true";
+    }
+  }
+
 })();
 
 
