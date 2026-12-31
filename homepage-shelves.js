@@ -103,14 +103,32 @@ function showShelves() {
     String(p.Active || "").toLowerCase() === "active" && p.image_url
   );
 
-  const featured = productPool.slice(0, 8);
-  // Reserve a separate, non-repeating set of real active catalogue products for each weekday ad.
-  const featuredIds = new Set(featured.map(p => String(p["Founders Sample Products"])));
-  const dailyAdPool = productPool.filter(p => !featuredIds.has(String(p["Founders Sample Products"])));
-  weeklyCatalogCampaigns = weekdayNames.map((day, dayIndex) => ({
-    day,
-    products: dailyAdPool.slice(dayIndex * 6, dayIndex * 6 + 6)
-  }));
+  // Curated homepage adverts: one attractive, active, image-ready catalogue product
+  // from each requested category. No old generic/random advert rotation.
+  const electronicsId = "2b948692-2365-416c-92a6-8546983e0942";
+  const foodId = "feb7d243-6646-4acf-bb4d-b587f24e1799";
+  const beautyId = "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2";
+  const nameOf = p => String(p["Fashion"] || "");
+  const inElectronics = p => String(p.category_id) === electronicsId;
+  const pickAd = predicate => productPool.find(p => predicate(p));
+  const curatedAds = [
+    { category: "LAPTOPS", product: pickAd(p => inElectronics(p) && /laptop|notebook|macbook|chromebook/i.test(nameOf(p))) },
+    { category: "TELEVISIONS", product: pickAd(p => inElectronics(p) && /television|\\btv\\b|smart tv|led tv|oled|qled/i.test(nameOf(p))) },
+    { category: "REFRIGERATORS", product: pickAd(p => inElectronics(p) && /refrigerator|fridge/i.test(nameOf(p))) },
+    { category: "FOOD & GROCERIES", product: pickAd(p => String(p.category_id) === foodId) },
+    { category: "BEAUTY", product: pickAd(p => String(p.category_id) === beautyId) },
+    { category: "MORE ELECTRONICS", product: pickAd(p => inElectronics(p) && /tablet|monitor|headphone|earbud|speaker|printer|camera|router|projector|microwave|blender|washing machine|air conditioner/i.test(nameOf(p))) }
+  ].filter(item => item.product);
+  const uniqueAds = [];
+  const seenAdIds = new Set();
+  curatedAds.forEach(item => {
+    const productId = String(item.product["Founders Sample Products"]);
+    if (!seenAdIds.has(productId)) {
+      seenAdIds.add(productId);
+      uniqueAds.push({ ...item.product, _fmAdCategory: item.category });
+    }
+  });
+  weeklyCatalogCampaigns = weekdayNames.map(day => ({ day, products: uniqueAds }));
   advertisedProductIds = new Set(weeklyCatalogCampaigns.flatMap(day =>
     day.products.map(p => String(p["Founders Sample Products"]))
   ));
@@ -570,9 +588,9 @@ const previews = [...previewProducts, ...previewProducts];
     return `
       <section class="fm-inline-ad" aria-label="${weekday.day} featured advertisements">
         <div class="fm-inline-ad-head">
-          <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • ${weekday.day.toUpperCase()}</span>
+          <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • CURATED FINDS</span>
           <strong>Featured product offers</strong>
-          <small>Six individual product advertisements • Prices in UGX</small></div>
+          <small>Laptops • TVs • Refrigerators • Food • Beauty • Electronics</small></div>
           <span class="fm-inline-ad-mark">✦</span>
         </div>
         <div class="fm-inline-ad-track" tabindex="0" aria-label="${weekday.day} individual product advertisements">
@@ -584,7 +602,7 @@ const previews = [...previewProducts, ...previewProducts];
               <article class="fm-inline-ad-item ${palettes[itemIndex % palettes.length]}">
                 <button type="button" class="fm-inline-ad-view view-details" data-product-id="${id}" aria-label="View details for ${name}">
                   <span class="fm-inline-ad-orbit"><img src="${esc(p.image_url)}" alt="${name}" loading="lazy"></span>
-                  <span class="fm-inline-ad-copy"><strong>${name}</strong><small>${esc(p.description || "Explore this product at THE FOUNDERS MARKET.")}</small><b>${price}</b><em>THE FOUNDERS MARKET</em></span>
+                  <span class="fm-inline-ad-copy"><em>${esc(p._fmAdCategory || "FEATURED PRODUCT")}</em><strong>${name}</strong><small>${esc(p.description || "Explore this product at THE FOUNDERS MARKET.")}</small><b>${price}</b><em>THE FOUNDERS MARKET</em></span>
                 </button>
                 <button type="button" class="fm-inline-ad-add add-to-cart" data-product-id="${id}">View & Shop</button>
               </article>`;
