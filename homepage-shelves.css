@@ -871,3 +871,95 @@
     min-width: 0 !important;
   }
 }
+
+/* FINAL TARGETED FIX: HORIZONTAL PRODUCT CARDS BELOW PROMO BANNERS
+   Keeps every banner and the mini product previews inside banners unchanged. */
+.promo-section > .promo-products {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+  width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 8px 2px 16px !important;
+  scroll-snap-type: x mandatory !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.promo-section > .promo-products > .product-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  flex: 0 0 300px !important;
+  width: 300px !important;
+  min-width: 300px !important;
+  max-width: 300px !important;
+  min-height: 138px;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.promo-section > .promo-products > .product-card .product-image {
+  flex: 0 0 112px !important;
+  width: 112px !important;
+  height: auto !important;
+  min-height: 138px !important;
+  max-height: none !important;
+  padding: 8px !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #f7f7f5 !important;
+}
+
+.promo-section > .promo-products > .product-card .product-image img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 122px;
+  object-fit: contain !important;
+}
+
+.promo-section > .promo-products > .product-card .product-info {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 10px !important;
+  gap: 7px !important;
+  overflow-wrap: anywhere;
+}
+
+.promo-section > .promo-products > .product-card .product-info h3 {
+  min-height: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.35;
+}
+
+.promo-section > .promo-products > .product-card .product-info strong {
+  font-size: 13px !important;
+}
+
+.promo-section > .promo-products > .product-card .view-details,
+.promo-section > .promo-products > .product-card .add-to-cart {
+  width: 100%;
+  padding: 7px 6px !important;
+  font-size: 10px !important;
+}
+
+@media (max-width: 700px) {
+  .promo-section > .promo-products {
+    gap: 10px !important;
+  }
+
+  .promo-section > .promo-products > .product-card {
+    flex-basis: 270px !important;
+    width: 270px !important;
+    min-width: 270px !important;
+    max-width: 270px !important;
+  }
+
+  .promo-section > .promo-products > .product-card .product-image {
+    flex-basis: 104px !important;
+    width: 104px !important;
+  }
+}
