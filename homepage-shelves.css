@@ -1602,3 +1602,57 @@ html, body { overflow-x: clip; }
   .fm-inline-ad-copy b{font-size:10px!important}
   .fm-inline-ad-add{min-height:29px!important;font-size:8px!important}
 }
+
+
+/* PRODUCT CARD SIZE + FULL PRODUCT PHOTOGRAPHY */
+.product-card .product-image{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:#fff!important;
+}
+.product-card .product-image img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  padding:8px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.shelf-track{grid-auto-columns:220px!important;gap:14px!important}
+.shelf-track .product-card{width:220px!important}
+.shelf-track .product-image{height:190px!important;padding:8px!important}
+.shelf-track .product-info{padding:12px!important}
+.shelf-track .product-info h3{font-size:13px!important;min-height:38px!important}
+.shelf-track .product-info strong{font-size:14px!important}
+.promo-section>.promo-products>.product-card{
+  grid-template-columns:160px minmax(0,1fr)!important;
+  flex-basis:360px!important;width:360px!important;min-width:360px!important;max-width:360px!important;
+  min-height:200px!important;
+}
+.promo-section>.promo-products>.product-card .product-image{
+  width:160px!important;min-width:160px!important;height:200px!important;min-height:200px!important;max-height:200px!important;
+  padding:8px!important;
+}
+.promo-section>.promo-products>.product-card .product-image img{
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  padding:5px!important;object-fit:contain!important;object-position:center!important;
+}
+@media(max-width:700px){
+  .shelf-track{grid-auto-columns:180px!important;gap:10px!important}
+  .shelf-track .product-card{width:180px!important}
+  .shelf-track .product-image{height:165px!important;padding:7px!important}
+  .shelf-track .product-info{padding:9px!important}
+  .shelf-track .product-info h3{font-size:12px!important}
+  .promo-section>.promo-products>.product-card{
+    grid-template-columns:150px minmax(0,1fr)!important;
+    flex-basis:340px!important;width:340px!important;min-width:340px!important;max-width:340px!important;
+    min-height:190px!important;
+  }
+  .promo-section>.promo-products>.product-card .product-image{
+    width:150px!important;min-width:150px!important;height:190px!important;min-height:190px!important;max-height:190px!important;
+  }
+}
