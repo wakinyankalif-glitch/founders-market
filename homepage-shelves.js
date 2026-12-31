@@ -244,16 +244,18 @@ const previews = [...previewProducts, ...previewProducts];
     requestAnimationFrame(moveCards);
   });
 
-  // Attach direct tap handlers to moving banner product images.
-  shelvesEl.querySelectorAll(".banner-product-previews img.product-preview").forEach(img => {
-    img.style.cursor = "zoom-in";
-    img.style.pointerEvents = "auto";
-    img.addEventListener("click", event => {
+  // Capture taps on banner product images before other shelf handlers.
+  // This remains reliable even when animated preview elements are nested or moved.
+  if (!shelvesEl.dataset.imageTapCaptureReady) {
+    shelvesEl.addEventListener("click", event => {
+      const image = event.target.closest(".banner-product-previews img.product-preview");
+      if (!image) return;
       event.preventDefault();
-      event.stopPropagation();
-      openProductImage(img.currentSrc || img.src, img.alt);
-    });
-  });
+      event.stopImmediatePropagation();
+      openProductImage(image.currentSrc || image.src, image.alt);
+    }, true);
+    shelvesEl.dataset.imageTapCaptureReady = "true";
+  }
 
   // Auto-move banner product previews, while allowing customers to swipe/drag them.
   shelvesEl.querySelectorAll(".banner-product-previews").forEach(track => {
