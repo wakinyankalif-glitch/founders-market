@@ -527,10 +527,10 @@ const previews = [...previewProducts, ...previewProducts];
     const weekday = weeklyCatalogCampaigns[campaignStripIndex % weekdayNames.length];
     campaignStripIndex++;
     if (!weekday || !weekday.products.length) return "";
-    const palettes = ["fm-ad-blue","fm-ad-gold","fm-ad-coral","fm-ad-green","fm-ad-violet","fm-ad-teal"];
+    const palettes = ["fm-ad-monday","fm-ad-tuesday","fm-ad-wednesday","fm-ad-thursday","fm-ad-friday","fm-ad-saturday","fm-ad-sunday"];
     const palette = palettes[seed % palettes.length];
     return `
-      <section class="fm-inline-ad" aria-label="${weekday.day} featured advertisements">
+      <section class="fm-inline-ad ${palette}" aria-label="${weekday.day} featured advertisements">
         <div class="fm-inline-ad-head">
           <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • ${weekday.day.toUpperCase()}</span>
           <strong>${weekday.day} discoveries</strong>
