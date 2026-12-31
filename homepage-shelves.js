@@ -314,7 +314,6 @@ const previews = [...previewProducts, ...previewProducts];
   function renderHomepage() {
     if (activeCategory === "All" && !(searchEl?.value || "").trim()) showShelves();
     else showGrid();
-    renderAdCampaigns();
   }
 
   // Replace the global renderer used by category controls and product loading.
@@ -323,6 +322,12 @@ const previews = [...previewProducts, ...previewProducts];
   sortEl?.addEventListener("change", renderHomepage);
 
   shelvesEl.addEventListener("click", event => {
+    const campaignAd = event.target.closest(".fm-inline-ad-item");
+    if (campaignAd) {
+      event.preventDefault();
+      openCampaignDetails(Number(campaignAd.dataset.adIndex));
+      return;
+    }
     const explore = event.target.closest(".shelf-explore");
     const details = event.target.closest(".view-details");
     const add = event.target.closest(".add-to-cart");
@@ -372,6 +377,48 @@ const previews = [...previewProducts, ...previewProducts];
       item.match.some(term => name.includes(normalizeAdName(term)) || normalizeAdName(term).includes(name))
     ));
   }
+  let campaignDetailsModal;
+  function openCampaignDetails(index) {
+    const product = campaignProducts[index];
+    if (!product) return;
+    if (!campaignDetailsModal) {
+      campaignDetailsModal = document.createElement("div");
+      campaignDetailsModal.className = "fm-campaign-detail-overlay";
+      campaignDetailsModal.setAttribute("role", "dialog");
+      campaignDetailsModal.setAttribute("aria-modal", "true");
+      campaignDetailsModal.setAttribute("aria-label", "Advertised product details");
+      document.body.appendChild(campaignDetailsModal);
+      campaignDetailsModal.addEventListener("click", event => {
+        if (event.target === campaignDetailsModal || event.target.closest(".fm-campaign-close")) {
+          campaignDetailsModal.hidden = true;
+        }
+        if (event.target.closest(".fm-campaign-retailer")) {
+          window.open("https://www.chinatownuganda.com/", "_blank", "noopener");
+        }
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && campaignDetailsModal && !campaignDetailsModal.hidden) {
+          campaignDetailsModal.hidden = true;
+        }
+      });
+    }
+    campaignDetailsModal.innerHTML = `
+      <article class="fm-campaign-detail">
+        <button type="button" class="fm-campaign-close" aria-label="Close details">×</button>
+        <div class="fm-campaign-detail-image"><img src="${esc(product.image)}" alt="${esc(product.name)}"></div>
+        <div class="fm-campaign-detail-copy">
+          <span class="fm-campaign-detail-kicker">THE FOUNDERS MARKET • ADVERTISED FIND</span>
+          <h2>${esc(product.name)}</h2>
+          <p>${esc(product.desc)}</p>
+          <strong>UGX ${Number(product.price).toLocaleString("en-US")}</strong>
+          <small>Retailer reference price only. This is not a confirmed Founders Market selling price or catalogue item. Check the retailer for current price and availability.</small>
+          <button type="button" class="fm-campaign-retailer">Check retailer availability ↗</button>
+          <small class="fm-campaign-holiday-note">Holiday and celebration inspiration • No discount is being advertised.</small>
+        </div>
+      </article>`;
+    campaignDetailsModal.hidden = false;
+  }
+
   function campaignStrip(seed) {
     const available = campaignProducts.filter(campaignIsNew);
     if (!available.length) return "";
@@ -384,17 +431,17 @@ const previews = [...previewProducts, ...previewProducts];
         <div class="fm-inline-ad-head">
           <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • ${campaignName.toUpperCase()}</span>
           <strong>${campaignName} discoveries</strong>
-          <small>Fresh finds • Market reference prices</small></div>
+          <small>Daily discoveries • Holiday & celebration picks • Reference prices</small></div>
           <span class="fm-inline-ad-mark">✦</span>
         </div>
         <div class="fm-inline-ad-track" tabindex="0">
           ${repeated.map(p=>`
-            <a class="fm-inline-ad-item" href="https://www.chinatownuganda.com/" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(p.name)} market reference">
+            <button type="button" class="fm-inline-ad-item" data-ad-index="${campaignProducts.indexOf(p)}" aria-label="View details for ${esc(p.name)}">
               <span class="fm-inline-ad-orbit"><img src="${esc(p.image)}" alt="" loading="lazy"><span class="fm-inline-ad-fallback">${p.icon}</span></span>
               <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>Market reference · Check availability ↗</em></span>
             </a>`).join("")}
         </div>
-        <div class="fm-inline-ad-foot"><span>ADVERTISED MARKET REFERENCES</span><span>Swipe to explore →</span></div>
+        <div class="fm-inline-ad-foot"><span>DAILY + PUBLIC-HOLIDAY SHOWCASE</span><span>Tap a find for details →</span></div>
       </section>`;
   }
 
