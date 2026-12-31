@@ -97,7 +97,7 @@ function showShelves() {
   const dailyAdPool = productPool.filter(p => !featuredIds.has(String(p["Founders Sample Products"])));
   weeklyCatalogCampaigns = weekdayNames.map((day, dayIndex) => ({
     day,
-    products: dailyAdPool.slice(dayIndex * 4, dayIndex * 4 + 4)
+    products: dailyAdPool.slice(dayIndex * 8, dayIndex * 8 + 8)
   }));
 
   const visible = shelves.map(shelf => ({
