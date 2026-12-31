@@ -1327,3 +1327,39 @@ body{background:#f5f6f8}
   }
   .hero.founders-world .hero-brand-logo{height:100%!important;width:100%!important;object-fit:contain!important}
 }
+
+
+/* FINAL OVERRIDE: remove every rectangular logo holder; show a black-and-gold circle only */
+.hero.founders-world .hero-brand-lockup,
+.hero.founders-world .hero-brand-lockup::before,
+.hero.founders-world .hero-brand-lockup::after{
+  box-sizing:border-box!important;
+  width:clamp(150px,22vw,250px)!important;
+  height:clamp(150px,22vw,250px)!important;
+  min-width:0!important;
+  max-width:none!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  background:#050505!important;
+  border:3px solid #d4af37!important;
+  box-shadow:0 0 0 4px rgba(212,175,55,.18),0 8px 24px rgba(0,0,0,.35)!important;
+}
+.hero.founders-world .hero-brand-lockup::before,
+.hero.founders-world .hero-brand-lockup::after{content:none!important;display:none!important}
+.hero.founders-world .hero-brand-logo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  border:0!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+@media(max-width:800px){
+ .hero.founders-world .hero-brand-lockup{width:clamp(145px,46vw,195px)!important;height:clamp(145px,46vw,195px)!important}
+}
