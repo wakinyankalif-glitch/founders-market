@@ -1229,3 +1229,33 @@ html, body { overflow-x: clip; }
     font-size: 13px !important;
   }
 }
+
+
+/* MOVING BANNER PRODUCTS: AUTO-GLIDE + CUSTOMER SWIPE/DRAG */
+.banner-product-previews {
+  display: flex !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  animation: none !important;
+  transform: none !important;
+  scroll-behavior: auto !important;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.banner-product-previews::-webkit-scrollbar { display: none; }
+.banner-product-previews:active { cursor: grabbing; }
+.banner-product-previews > .banner-mini-product {
+  flex: 0 0 240px !important;
+  min-width: 240px !important;
+}
+@media (max-width: 700px) {
+  .banner-product-previews > .banner-mini-product {
+    flex-basis: 210px !important;
+    min-width: 210px !important;
+  }
+}
