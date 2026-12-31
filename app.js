@@ -784,39 +784,27 @@ function renderCart() {
   cartItems.innerHTML = cart.map(item => {
     const id = escapeHTML(item["Founders Sample Products"]);
     const name = escapeHTML(item["Fashion"] || "Product");
+    const image = escapeHTML(item.image_url || "");
+    const description = escapeHTML(item.description || "Contact us for more product information.");
     const price = Number(item.price_ugx || 0);
     const quantity = Number(item.quantity || 0);
 
     return `
-      <div class="cart-item">
-
-        <strong>${name}</strong>
-
-        <p>${formatUGX(price)}</p>
-
-        <p>Quantity: ${quantity}</p>
-
-        <button
-          class="cart-quantity-button"
-          data-product-id="${id}"
-          data-change="-1">
-          −
-        </button>
-
-        <button
-          class="cart-quantity-button"
-          data-product-id="${id}"
-          data-change="1">
-          +
-        </button>
-
-        <button
-          class="cart-remove-button"
-          data-product-id="${id}">
-          Remove
-        </button>
-
-      </div>
+      <article class="cart-item" style="display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #e5e7eb;">
+        <div style="width:88px;height:88px;background:#f7f5ef;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          ${image ? `<img src="${image}" alt="${name}" style="width:100%;height:100%;object-fit:contain;">` : `<span style="font-size:11px;color:#6b7280;">No image</span>`}
+        </div>
+        <div style="min-width:0;">
+          <strong style="display:block;margin-bottom:5px;">${name}</strong>
+          <p style="font-size:13px;line-height:1.5;color:#596273;margin:4px 0 8px;">${description}</p>
+          <p style="margin:4px 0;"><strong>Unit price: ${formatUGX(price)}</strong></p>
+          <p style="margin:4px 0;">Quantity: ${quantity}</p>
+          <p style="margin:4px 0 9px;font-weight:800;color:#98702d;">Item total: ${formatUGX(price * quantity)}</p>
+          <button class="cart-quantity-button" data-product-id="${id}" data-change="-1">−</button>
+          <button class="cart-quantity-button" data-product-id="${id}" data-change="1">+</button>
+          <button class="cart-remove-button" data-product-id="${id}">Remove</button>
+        </div>
+      </article>
     `;
   }).join("");
 
