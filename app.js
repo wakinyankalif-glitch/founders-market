@@ -242,13 +242,13 @@ marketplaceStyle.textContent = `
       padding:15px;
     }
 
-    .fm-details-image {
-      max-height:270px;
-    }
+    .
 
-    .fm-details-info {
-      padding:25px 20px;
-    }
+    .fm-details-image-area {
+    min-height:160px;
+max-height:190px;
+      border-radius:20px 20px 0 0;
+      padding:15px;
 
     .fm-details-title {
       font-size:23px;
