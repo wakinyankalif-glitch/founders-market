@@ -566,37 +566,31 @@ const previews = [...previewProducts, ...previewProducts];
     const weekday = weeklyCatalogCampaigns[campaignStripIndex % weekdayNames.length];
     campaignStripIndex++;
     if (!weekday || !weekday.products.length) return "";
-    const palettes = ["fm-ad-monday","fm-ad-tuesday","fm-ad-wednesday","fm-ad-thursday","fm-ad-friday","fm-ad-saturday","fm-ad-sunday"];
-    const palette = palettes[seed % palettes.length];
+    const palettes = ["fm-ad-tile-gold","fm-ad-tile-blue","fm-ad-tile-green","fm-ad-tile-violet","fm-ad-tile-coral","fm-ad-tile-teal"];
     return `
-      <section class="fm-inline-ad ${palette}" aria-label="${weekday.day} featured advertisements">
+      <section class="fm-inline-ad" aria-label="${weekday.day} featured advertisements">
         <div class="fm-inline-ad-head">
           <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • ${weekday.day.toUpperCase()}</span>
-          <strong>${weekday.day} discoveries</strong>
-          <small>Fresh products from the live catalogue • Prices in UGX</small></div>
+          <strong>Featured product offers</strong>
+          <small>Six individual product advertisements • Prices in UGX</small></div>
           <span class="fm-inline-ad-mark">✦</span>
         </div>
-        <div class="fm-ad-panels">
-          <div class="fm-inline-ad-department ${palette}">
-            <div class="fm-inline-ad-department-title">Today's selected products</div>
-            <div class="fm-inline-ad-track" tabindex="0" aria-label="${weekday.day} products">
-              ${weekday.products.map(p => {
-                const id = esc(p["Founders Sample Products"]);
-                const name = esc(p["Fashion"] || "Product");
-                const price = p.fulfillment_type === "supplier_order" ? "Price on request" : "UGX " + Number(p.price_ugx || 0).toLocaleString("en-US");
-                return `
-                  <article class="fm-inline-ad-item">
-                    <button type="button" class="fm-inline-ad-view view-details" data-product-id="${id}" aria-label="View details for ${name}">
-                      <span class="fm-inline-ad-orbit"><img src="${esc(p.image_url)}" alt="${name}" loading="lazy"></span>
-                      <span class="fm-inline-ad-copy"><strong>${name}</strong><small>${esc(p.description || "Explore this product at THE FOUNDERS MARKET.")}</small><b>${price}</b><em>THE FOUNDERS MARKET</em></span>
-                    </button>
-                    <button type="button" class="fm-inline-ad-add add-to-cart" data-product-id="${id}">Add to Bag</button>
-                  </article>`;
-              }).join("")}
-            </div>
-          </div>
+        <div class="fm-inline-ad-track" tabindex="0" aria-label="${weekday.day} individual product advertisements">
+          ${weekday.products.slice(0, 6).map((p, itemIndex) => {
+            const id = esc(p["Founders Sample Products"]);
+            const name = esc(p["Fashion"] || "Product");
+            const price = p.fulfillment_type === "supplier_order" ? "Price on request" : "UGX " + Number(p.price_ugx || 0).toLocaleString("en-US");
+            return `
+              <article class="fm-inline-ad-item ${palettes[itemIndex % palettes.length]}">
+                <button type="button" class="fm-inline-ad-view view-details" data-product-id="${id}" aria-label="View details for ${name}">
+                  <span class="fm-inline-ad-orbit"><img src="${esc(p.image_url)}" alt="${name}" loading="lazy"></span>
+                  <span class="fm-inline-ad-copy"><strong>${name}</strong><small>${esc(p.description || "Explore this product at THE FOUNDERS MARKET.")}</small><b>${price}</b><em>THE FOUNDERS MARKET</em></span>
+                </button>
+                <button type="button" class="fm-inline-ad-add add-to-cart" data-product-id="${id}">View & Shop</button>
+              </article>`;
+          }).join("")}
         </div>
-        <div class="fm-inline-ad-foot"><span>MONDAY–SUNDAY DAILY SHOWCASE</span><span>Swipe or drag left and right to explore</span></div>
+        <div class="fm-inline-ad-foot"><span>ONE PRODUCT PER BANNER</span><span>Swipe or drag to explore all six</span></div>
       </section>`;
   }
 
