@@ -175,9 +175,9 @@ const previews = [...previewProducts, ...previewProducts];
       </div>
     </div>`;
 }
-  // Show today's unique catalogue advert row immediately after Mobile Phones.
+  // Place the compact rotating advert cards directly under "Shop by category".
   campaignStripIndex = (new Date().getDay() + 6) % 7;
-  shelvesEl.innerHTML = visible.map((shelf, i) => `
+  shelvesEl.innerHTML = campaignStrip(0) + visible.map((shelf, i) => `
     <section class="product-shelf">
       <div class="shelf-heading">
         <div>
@@ -193,7 +193,6 @@ const previews = [...previewProducts, ...previewProducts];
         ${shelf.products.map(card).join("")}
       </div>
     </section>
-    ${shelf.title === "Mobile Phones" ? campaignStrip(0) : ""}
   `).join("");
 
   // Auto-move the compact advert tiles continuously; pause while customers touch, drag or scroll.
