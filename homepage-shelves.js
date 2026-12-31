@@ -175,6 +175,8 @@ const previews = [...previewProducts, ...previewProducts];
       </div>
     </div>`;
 }
+  // Show today's unique catalogue advert row immediately after Mobile Phones.
+  campaignStripIndex = (new Date().getDay() + 6) % 7;
   shelvesEl.innerHTML = visible.map((shelf, i) => `
     <section class="product-shelf">
       <div class="shelf-heading">
@@ -191,7 +193,51 @@ const previews = [...previewProducts, ...previewProducts];
         ${shelf.products.map(card).join("")}
       </div>
     </section>
+    ${shelf.title === "Mobile Phones" ? campaignStrip(0) : ""}
   `).join("");
+
+  // Auto-move the compact advert tiles continuously; pause while customers touch, drag or scroll.
+  shelvesEl.querySelectorAll(".fm-inline-ad-track").forEach(track => {
+    if (track.dataset.autoAdvertReady === "true") return;
+    const originals = Array.from(track.children);
+    if (originals.length > 1) originals.forEach(item => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+    track.dataset.autoAdvertReady = "true";
+    let pausedUntil = 0;
+    let dragging = false;
+    let startX = 0;
+    let startScroll = 0;
+    const pause = () => { pausedUntil = Date.now() + 2600; };
+    track.addEventListener("pointerdown", event => {
+      pause();
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      dragging = true; startX = event.clientX; startScroll = track.scrollLeft;
+      track.classList.add("is-dragging");
+      track.setPointerCapture(event.pointerId);
+    });
+    track.addEventListener("pointermove", event => {
+      if (dragging) track.scrollLeft = startScroll - (event.clientX - startX);
+    });
+    const stop = () => { dragging = false; track.classList.remove("is-dragging"); pause(); };
+    track.addEventListener("pointerup", stop);
+    track.addEventListener("pointercancel", stop);
+    track.addEventListener("lostpointercapture", stop);
+    track.addEventListener("touchstart", pause, {passive:true});
+    track.addEventListener("touchend", pause, {passive:true});
+    track.addEventListener("wheel", pause, {passive:true});
+    const move = () => {
+      if (!dragging && Date.now() > pausedUntil && track.scrollWidth > track.clientWidth + 2) {
+        track.scrollLeft += 0.42;
+        const loopAt = track.scrollWidth / 2;
+        if (track.scrollLeft >= loopAt) track.scrollLeft -= loopAt;
+      }
+      requestAnimationFrame(move);
+    };
+    requestAnimationFrame(move);
+  });
 
   // Auto-move product cards below each banner; customers can still swipe/drag horizontally.
   shelvesEl.querySelectorAll(".promo-products").forEach(track => {
