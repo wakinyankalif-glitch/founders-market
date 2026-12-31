@@ -1656,3 +1656,16 @@ html, body { overflow-x: clip; }
     width:150px!important;min-width:150px!important;height:190px!important;min-height:190px!important;max-height:190px!important;
   }
 }
+
+
+/* DAILY ADVERTISEMENT PRODUCT ROWS — horizontal scrolling only; preserve all existing tile dimensions */
+.fm-inline-ad-track{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;
+}
+.fm-inline-ad-item{flex-shrink:0!important;}
