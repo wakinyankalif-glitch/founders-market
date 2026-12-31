@@ -8,6 +8,13 @@
   const resultLineEl = document.querySelector(".result-line");
   const searchEl = document.getElementById("searchInput");
   const sortEl = document.getElementById("sortSelect");
+  let campaignSlot = document.getElementById("fm-top-ad-slot");
+  if (!campaignSlot) {
+    campaignSlot = document.createElement("div");
+    campaignSlot.id = "fm-top-ad-slot";
+    campaignSlot.className = "fm-top-ad-slot";
+    document.querySelector(".discovery-heading")?.insertAdjacentElement("afterend", campaignSlot);
+  }
 
   if (!shelvesEl || !gridEl) return;
 
@@ -177,7 +184,8 @@ const previews = [...previewProducts, ...previewProducts];
 }
   // Place the compact rotating advert cards directly under "Shop by category".
   campaignStripIndex = (new Date().getDay() + 6) % 7;
-  shelvesEl.innerHTML = campaignStrip(0) + visible.map((shelf, i) => `
+  if (campaignSlot) { campaignSlot.hidden = false; campaignSlot.innerHTML = campaignStrip(0); }
+  shelvesEl.innerHTML = visible.map((shelf, i) => `
     <section class="product-shelf">
       <div class="shelf-heading">
         <div>
@@ -361,6 +369,7 @@ const previews = [...previewProducts, ...previewProducts];
     if (sortEl?.value === "high") list.sort((a, b) => Number(b.price_ugx || 0) - Number(a.price_ugx || 0));
 
     shelvesEl.hidden = true;
+    if (campaignSlot) { campaignSlot.hidden = true; campaignSlot.innerHTML = ""; }
     gridEl.hidden = false;
     if (resultLineEl) resultLineEl.hidden = false;
     const count = document.getElementById("resultCount");
