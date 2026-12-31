@@ -209,6 +209,29 @@ const previews = [...previewProducts, ...previewProducts];
     ).join("")}
   `;
 
+  // Auto-move banner product previews, while allowing customers to swipe/drag them.
+  shelvesEl.querySelectorAll(".banner-product-previews").forEach(track => {
+    if (track.dataset.autoScrollReady === "true") return;
+    track.dataset.autoScrollReady = "true";
+    let pausedUntil = 0;
+    let frameId;
+    const pauseForInteraction = () => { pausedUntil = Date.now() + 2200; };
+    track.addEventListener("pointerdown", pauseForInteraction, { passive: true });
+    track.addEventListener("touchstart", pauseForInteraction, { passive: true });
+    track.addEventListener("wheel", pauseForInteraction, { passive: true });
+    track.addEventListener("pointerup", pauseForInteraction, { passive: true });
+    track.addEventListener("touchend", pauseForInteraction, { passive: true });
+    const move = () => {
+      if (Date.now() > pausedUntil && track.scrollWidth > track.clientWidth + 2) {
+        track.scrollLeft += 0.45;
+        const loopPoint = track.scrollWidth / 2;
+        if (track.scrollLeft >= loopPoint) track.scrollLeft -= loopPoint;
+      }
+      frameId = requestAnimationFrame(move);
+    };
+    frameId = requestAnimationFrame(move);
+  });
+
   shelvesEl.hidden = false;
   gridEl.hidden = true;
   gridEl.innerHTML = "";
