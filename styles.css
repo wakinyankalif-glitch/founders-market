@@ -324,7 +324,7 @@ button {
 }
 
 .product-image {
-  height: 250px;
+  height: 215px;
   background: #f2f3f5;
   display: grid;
   place-items: center;
@@ -643,7 +643,7 @@ footer a {
   }
 
   .product-image {
-    height: 190px;
+    height: 165px;
   }
 }
 
@@ -655,7 +655,7 @@ footer a {
   }
 
   .product-image {
-    height: 185px;
+    height: 165px;
   }
 
   .shop-section {
@@ -712,7 +712,7 @@ footer a {
   }
 
   .product-image {
-    height: 205px;
+    height: 175px;
   }
 
   .product-info {
@@ -763,19 +763,19 @@ select:focus-visible {
 .brand-logo {
   display: block;
   width: auto;
-  height: 48px;
+  height: 38px;
   max-width: min(220px, 42vw);
   object-fit: contain;
 }
 
 @media (max-width: 520px) {
   .brand-logo {
-    height: 42px;
+    height: 33px;
     max-width: 48vw;
   }
 }
 
 .site-footer .brand-logo {
-  height: 54px;
+  height: 44px;
   max-width: 240px;
 }
