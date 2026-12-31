@@ -2298,3 +2298,75 @@ html, body { overflow-x: clip; }
 .fm-inline-ad .fm-inline-ad-orbit img{width:100%!important;height:100%!important;object-fit:contain!important}
 .fm-inline-ad .fm-inline-ad-item{min-height:445px!important}
 @media(max-width:700px){.fm-inline-ad .fm-inline-ad-orbit{height:175px!important;min-height:175px!important}.fm-inline-ad .fm-inline-ad-item{min-height:420px!important}}
+
+
+/* CLEARER, MORE PROMINENT PRODUCT PHOTOGRAPHY */
+.shelf-track .product-card .product-image{
+  height:252px!important;
+  padding:5px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  border-bottom:1px solid #edf0f4!important;
+}
+.shelf-track .product-card .product-image img,
+.product-grid .product-card .product-image img,
+#productGrid .product-card .product-image img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:0!important;
+  margin:0 auto!important;
+  image-rendering:auto!important;
+  filter:none!important;
+  opacity:1!important;
+}
+.product-grid .product-card .product-image,
+#productGrid .product-card .product-image{
+  height:250px!important;
+  padding:5px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#fff!important;
+  overflow:hidden!important;
+}
+.fm-inline-ad .fm-inline-ad-orbit{
+  height:220px!important;
+  min-height:220px!important;
+  padding:4px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#fff!important;
+  overflow:hidden!important;
+}
+.fm-inline-ad .fm-inline-ad-orbit img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  image-rendering:auto!important;
+  filter:none!important;
+  opacity:1!important;
+}
+.fm-inline-ad .fm-inline-ad-item{min-height:475px!important}
+@media(max-width:700px){
+  .shelf-track .product-card .product-image{height:215px!important;padding:4px!important}
+  .product-grid .product-card .product-image,
+  #productGrid .product-card .product-image{height:205px!important;padding:4px!important}
+  .fm-inline-ad .fm-inline-ad-orbit{height:205px!important;min-height:205px!important}
+  .fm-inline-ad .fm-inline-ad-item{min-height:490px!important}
+}
+@media(max-width:380px){
+  .shelf-track .product-card .product-image{height:200px!important}
+}
