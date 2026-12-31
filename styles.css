@@ -1491,3 +1491,30 @@ body{background:#f5f6f8}
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* HARD REMOVE THE HERO RECTANGLE AROUND THE WELCOME WORDS */
+section.hero.founders-world,
+.hero.founders-world,
+.hero.founders-world .hero-content{
+  background:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.hero.founders-world{
+  min-height:0!important;
+}
+.hero.founders-world::before,
+.hero.founders-world::after,
+.hero.founders-world .hero-content::before,
+.hero.founders-world .hero-content::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
