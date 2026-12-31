@@ -2646,3 +2646,30 @@ html, body { overflow-x: clip; }
   }
   .fm-inline-ad .fm-inline-ad-orbit img{transform:scale(1.25)!important}
 }
+
+
+/* BALANCED PRODUCT PHOTO FRAMING — show the complete item clearly */
+.shelf-track .product-card .product-image img,
+.product-grid .product-card .product-image img,
+#productGrid .product-card .product-image img,
+.promo-section .product-card .product-image img{
+  transform:scale(1.08)!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+.fm-inline-ad .fm-inline-ad-orbit img{
+  transform:scale(1.08)!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+@media(max-width:700px){
+  .shelf-track .product-card .product-image img,
+  .product-grid .product-card .product-image img,
+  #productGrid .product-card .product-image img,
+  .promo-section .product-card .product-image img,
+  .fm-inline-ad .fm-inline-ad-orbit img{
+    transform:scale(1.05)!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+  }
+}
