@@ -352,27 +352,27 @@ const previews = [...previewProducts, ...previewProducts];
 
   // IN-FLOW ADVERTISING: independent products, filtered against the live catalogue.
   const campaignProducts = [
-    {id:"solar-lamp-pair",name:"Oraimo SmartLamp Solar (2 Pack)",image:"",match:["oraimo smartlamp solar"],price:35000,icon:"☀️",desc:"Two solar-powered lamps with two lighting modes for everyday home lighting.",source:"Oraimo Uganda"},
-    {id:"electric-hotplate",name:"Oraimo FlexiCooker Electric Hot Plate",image:"",match:["oraimo flexicooker"],price:130000,icon:"🍳",desc:"A 2200W electric ceramic hot plate for convenient everyday cooking.",source:"Oraimo Uganda"},
-    {id:"hair-trimmer",name:"Oraimo SmartTrimmer 2 Pro",image:"",match:["oraimo smarttrimmer"],price:48000,icon:"✂️",desc:"Rechargeable grooming trimmer with adjustable blade head and cordless use.",source:"Oraimo Uganda"},
-    {id:"dry-iron",name:"Pixel 1000W Dry Flat Iron",image:"",match:["pixel dry flat iron"],price:26500,icon:"👔",desc:"A compact fast-heating dry iron for everyday clothes care.",source:"Jumia Uganda"},
-    {id:"digital-food-scale",name:"CYFAZA Digital Kitchen Scale 10kg",image:"",match:["cyfaza digital food scale"],price:22299,icon:"⚖️",desc:"Digital kitchen scale for weighing ingredients while cooking and baking.",source:"Jumia Uganda"},
-    {id:"blender-cup",name:"Oraimo SmartBlender Cup 1L",image:"",match:["oraimo smartblender cup"],price:99000,icon:"🥤",desc:"Portable 1-litre blender cup for smoothies and drinks on the go.",source:"Oraimo Uganda"},
-    {id:"roch-kettle",name:"Roch 2L Electric Kettle",image:"",match:["roch 2 litres fast boiling percolator"],price:15900,icon:"🫖",desc:"Two-litre electric kettle for boiling water at home or in the office.",source:"Jumia Uganda"},
-    {id:"pixel-blender",name:"Pixel 1.5L Blender with Grinder",image:"",match:["pixel 1.5 liters blender"],price:47700,icon:"🥤",desc:"Kitchen blender set with a 1.5-litre jar and grinder attachment.",source:"Jumia Uganda"},
-    {id:"hisense-microwave",name:"Hisense 20L Microwave Oven",image:"",match:["hisense 20 liters microwave"],price:226800,icon:"🍲",desc:"20-litre microwave oven for reheating and everyday kitchen use.",source:"Jumia Uganda"},
-    {id:"marado-kettle",name:"Marado 2.3L Electric Kettle",image:"",match:["marado electric kettle"],price:24400,icon:"🫖",desc:"Electric kettle with a 2.3-litre capacity for everyday hot drinks.",source:"Jumia Uganda"},
-    {id:"mosquito-net",name:"David Four-Stand Mosquito Net",image:"",match:["david ultimate protection cozy mosquito net"],price:34000,icon:"🛏️",desc:"Bed mosquito net supplied with four supporting stands.",source:"Jumia Uganda"},
-    {id:"roch-smart-tv",name:"Roch 32-inch Smart Android TV",image:"",match:["roch 32 inch smart android"],price:349000,icon:"📺",desc:"32-inch smart television listing with Android smart-TV features.",source:"Jumia Uganda"},
-    {id:"water-jug-set",name:"Tankoo Water Jug Set with 4 Cups",image:"",match:["tankoo large melamine water jug set"],price:11200,icon:"🥛",desc:"Reusable serving jug set supplied with four matching cups.",source:"Jumia Uganda"},
-    {id:"coffee-cups",name:"Happy Home 6-Piece Coffee Cups",image:"",match:["happy home 6set modern colored coffee cups"],price:8800,icon:"☕",desc:"Six-piece coloured coffee cup set for home serving.",source:"Jumia Uganda"},
-    {id:"couple-watches",name:"Couple Silicone-Band Watches Set",image:"",match:["couple watches casual silicone band"],price:21074,icon:"⌚",desc:"Matching casual quartz watches with silicone bands.",source:"Jumia Uganda"},
-    {id:"usb-flash",name:"128GB USB Flash Drive with OTG Adapter",image:"",match:["gueeton 128gb usb flash drive"],price:20700,icon:"💾",desc:"128GB USB storage listing with a three-in-one OTG adapter.",source:"Jumia Uganda"},
-    {id:"bedsheets",name:"Grace Foam 5×6 Bedsheet Set",image:"",match:["grace foam 5 6 cotton urban design bedsheets"],price:25000,icon:"🛌",desc:"Cotton-look 5×6 bedsheet set supplied with two pillowcases.",source:"Jumia Uganda"},
-    {id:"midea-steam-iron",name:"Midea 2000–2400W Steam Iron",image:"",match:["midea steam iron 2000"],price:89000,icon:"👕",desc:"Steam iron listed with a 2000–2400W power range.",source:"Jumia Uganda"},
-    {id:"roch-digital-tv",name:"Roch 32-inch HD Digital TV",image:"",match:["roch 32 inch hd digital satellite"],price:265000,icon:"📺",desc:"32-inch HD digital television listing.",source:"Jumia Uganda"},
-    {id:"tankoo-jug",name:"Tankoo 1.7L Jug with 4 Cups",image:"",match:["tankoo 1.7l clear melamine water jug"],price:11800,icon:"🍹",desc:"1.7-litre clear serving jug set with four cups.",source:"Jumia Uganda"},
-    {id:"stabex-gas-set",name:"Stabex 6kg Gas Full Set",image:"",match:["stabex gas full set 6 kg"],price:121600,icon:"🔥",desc:"6kg gas starter set listing; delivery coverage and included fittings require confirmation.",source:"Jumia Uganda"}
+    {id:"solar-lamp-pair",name:"Oraimo SmartLamp Solar (2 Pack)",image:"",match:["oraimo smartlamp solar"],price:35000,icon:"☀️",desc:"Two solar-powered lamps with two lighting modes for everyday home lighting.",group:"Electrical Appliances",source:"Oraimo Uganda"},
+    {id:"electric-hotplate",name:"Oraimo FlexiCooker Electric Hot Plate",image:"",match:["oraimo flexicooker"],price:130000,icon:"🍳",desc:"A 2200W electric ceramic hot plate for convenient everyday cooking.",group:"Electrical Appliances",source:"Oraimo Uganda"},
+    {id:"hair-trimmer",name:"Oraimo SmartTrimmer 2 Pro",image:"",match:["oraimo smarttrimmer"],price:48000,icon:"✂️",desc:"Rechargeable grooming trimmer with adjustable blade head and cordless use.",group:"Personal Care",source:"Oraimo Uganda"},
+    {id:"dry-iron",name:"Pixel 1000W Dry Flat Iron",image:"",match:["pixel dry flat iron"],price:26500,icon:"👔",desc:"A compact fast-heating dry iron for everyday clothes care.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"digital-food-scale",name:"CYFAZA Digital Kitchen Scale 10kg",image:"",match:["cyfaza digital food scale"],price:22299,icon:"⚖️",desc:"Digital kitchen scale for weighing ingredients while cooking and baking.",group:"Kitchen & Dining",source:"Jumia Uganda"},
+    {id:"blender-cup",name:"Oraimo SmartBlender Cup 1L",image:"",match:["oraimo smartblender cup"],price:99000,icon:"🥤",desc:"Portable 1-litre blender cup for smoothies and drinks on the go.",group:"Electrical Appliances",source:"Oraimo Uganda"},
+    {id:"roch-kettle",name:"Roch 2L Electric Kettle",image:"",match:["roch 2 litres fast boiling percolator"],price:15900,icon:"🫖",desc:"Two-litre electric kettle for boiling water at home or in the office.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"pixel-blender",name:"Pixel 1.5L Blender with Grinder",image:"",match:["pixel 1.5 liters blender"],price:47700,icon:"🥤",desc:"Kitchen blender set with a 1.5-litre jar and grinder attachment.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"hisense-microwave",name:"Hisense 20L Microwave Oven",image:"",match:["hisense 20 liters microwave"],price:226800,icon:"🍲",desc:"20-litre microwave oven for reheating and everyday kitchen use.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"marado-kettle",name:"Marado 2.3L Electric Kettle",image:"",match:["marado electric kettle"],price:24400,icon:"🫖",desc:"Electric kettle with a 2.3-litre capacity for everyday hot drinks.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"mosquito-net",name:"David Four-Stand Mosquito Net",image:"",match:["david ultimate protection cozy mosquito net"],price:34000,icon:"🛏️",desc:"Bed mosquito net supplied with four supporting stands.",group:"Home & Bedding",source:"Jumia Uganda"},
+    {id:"roch-smart-tv",name:"Roch 32-inch Smart Android TV",image:"",match:["roch 32 inch smart android"],price:349000,icon:"📺",desc:"32-inch smart television listing with Android smart-TV features.",group:"TVs & Electronics",source:"Jumia Uganda"},
+    {id:"water-jug-set",name:"Tankoo Water Jug Set with 4 Cups",image:"",match:["tankoo large melamine water jug set"],price:11200,icon:"🥛",desc:"Reusable serving jug set supplied with four matching cups.",group:"Kitchen & Dining",source:"Jumia Uganda"},
+    {id:"coffee-cups",name:"Happy Home 6-Piece Coffee Cups",image:"",match:["happy home 6set modern colored coffee cups"],price:8800,icon:"☕",desc:"Six-piece coloured coffee cup set for home serving.",group:"Kitchen & Dining",source:"Jumia Uganda"},
+    {id:"couple-watches",name:"Couple Silicone-Band Watches Set",image:"",match:["couple watches casual silicone band"],price:21074,icon:"⌚",desc:"Matching casual quartz watches with silicone bands.",group:"Fashion & Accessories",source:"Jumia Uganda"},
+    {id:"usb-flash",name:"128GB USB Flash Drive with OTG Adapter",image:"",match:["gueeton 128gb usb flash drive"],price:20700,icon:"💾",desc:"128GB USB storage listing with a three-in-one OTG adapter.",group:"TVs & Electronics",source:"Jumia Uganda"},
+    {id:"bedsheets",name:"Grace Foam 5×6 Bedsheet Set",image:"",match:["grace foam 5 6 cotton urban design bedsheets"],price:25000,icon:"🛌",desc:"Cotton-look 5×6 bedsheet set supplied with two pillowcases.",group:"Home & Bedding",source:"Jumia Uganda"},
+    {id:"midea-steam-iron",name:"Midea 2000–2400W Steam Iron",image:"",match:["midea steam iron 2000"],price:89000,icon:"👕",desc:"Steam iron listed with a 2000–2400W power range.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"roch-digital-tv",name:"Roch 32-inch HD Digital TV",image:"",match:["roch 32 inch hd digital satellite"],price:265000,icon:"📺",desc:"32-inch HD digital television listing.",group:"TVs & Electronics",source:"Jumia Uganda"},
+    {id:"tankoo-jug",name:"Tankoo 1.7L Jug with 4 Cups",image:"",match:["tankoo 1.7l clear melamine water jug"],price:11800,icon:"🍹",desc:"1.7-litre clear serving jug set with four cups.",group:"Kitchen & Dining",source:"Jumia Uganda"},
+    {id:"stabex-gas-set",name:"Stabex 6kg Gas Full Set",image:"",match:["stabex gas full set 6 kg"],price:121600,icon:"🔥",desc:"6kg gas starter set listing; delivery coverage and included fittings require confirmation.",group:"Gas & Cooking",source:"Jumia Uganda"}
   ];
   const weekdayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const campaignDay = new Date().getDay();
@@ -423,10 +423,8 @@ const previews = [...previewProducts, ...previewProducts];
         }
       });
     }
-    const moreProducts = campaignProducts
-      .map((item, itemIndex) => ({item,itemIndex}))
-      .filter(entry => entry.itemIndex !== index && campaignIsNew(entry.item))
-      .slice(0, 8);
+    const groupedProducts = [...new Set(campaignProducts.filter(item => campaignIsNew(item)).map(item => item.group || "Other"))]
+      .map(group => ({group,items:campaignProducts.map((item,itemIndex)=>({item,itemIndex})).filter(entry => entry.item.group === group)}));
     campaignDetailsModal.innerHTML = `
       <div class="fm-campaign-detail-shell">
         <button type="button" class="fm-campaign-close" aria-label="Close details">×</button>
@@ -443,17 +441,21 @@ const previews = [...previewProducts, ...previewProducts];
           </div>
         </article>
         <section class="fm-campaign-more">
-          <div class="fm-campaign-more-heading"><span>EXPLORE MORE</span><strong>More products to discover</strong></div>
-          <div class="fm-campaign-more-grid">
-            ${moreProducts.map(({item, itemIndex}) => `
-              <article class="fm-campaign-more-card">
-                <div class="fm-campaign-more-icon">${item.icon}</div>
-                <strong>${esc(item.name)}</strong>
-                <b>UGX ${Number(item.price).toLocaleString("en-US")}</b>
-                <button type="button" class="fm-campaign-more-view" data-view-ad-index="${itemIndex}">View product</button>
-                <button type="button" class="fm-campaign-more-add" data-add-ad-index="${itemIndex}">Add to Bag</button>
-              </article>`).join("")}
-          </div>
+          <div class="fm-campaign-more-heading"><span>SHOP BY DEPARTMENT</span><strong>Explore products in separate groups</strong></div>
+          ${groupedProducts.map(({group,items}) => `
+            <div class="fm-campaign-group">
+              <div class="fm-campaign-group-title">${esc(group)}</div>
+              <div class="fm-campaign-more-grid">
+                ${items.map(({item,itemIndex}) => `
+                  <article class="fm-campaign-more-card">
+                    <div class="fm-campaign-more-icon">${item.icon}</div>
+                    <strong>${esc(item.name)}</strong>
+                    <b>UGX ${Number(item.price).toLocaleString("en-US")}</b>
+                    <button type="button" class="fm-campaign-more-view" data-view-ad-index="${itemIndex}">View product</button>
+                    <button type="button" class="fm-campaign-more-add" data-add-ad-index="${itemIndex}">Add to Bag</button>
+                  </article>`).join("")}
+              </div>
+            </div>`).join("")}
         </section>
       </div>`;
     campaignDetailsModal.hidden = false;
@@ -462,29 +464,37 @@ const previews = [...previewProducts, ...previewProducts];
   function campaignStrip(seed) {
     const available = campaignProducts.filter(campaignIsNew);
     if (!available.length) return "";
-    const offset = (campaignDay + Math.floor(seed / 2)) % available.length;
-    const ordered = available.slice(offset).concat(available.slice(0,offset));
-    const featured = ordered.slice(0,4);
-    const repeated = [...featured,...featured];
+    const groups = [...new Set(available.map(item => item.group || "Other"))];
+    const shift = (campaignDay + Math.floor(seed / 2)) % groups.length;
+    const orderedGroups = groups.slice(shift).concat(groups.slice(0,shift));
     return `
       <section class="fm-inline-ad" aria-label="Daily featured advertisements">
         <div class="fm-inline-ad-head">
           <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • ${campaignName.toUpperCase()}</span>
           <strong>${campaignName} discoveries</strong>
-          <small>Daily discoveries • Seasonal picks • Prices shown in UGX</small></div>
+          <small>Browse products by department • Prices shown in UGX</small></div>
           <span class="fm-inline-ad-mark">✦</span>
         </div>
-        <div class="fm-inline-ad-track" tabindex="0">
-          ${repeated.map(p=>`
-            <article class="fm-inline-ad-item" data-ad-index="${campaignProducts.indexOf(p)}">
-              <button type="button" class="fm-inline-ad-view" aria-label="View details for ${esc(p.name)}">
-                <span class="fm-inline-ad-orbit"><span class="fm-inline-ad-fallback">${p.icon}</span></span>
-                <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>Founders Market featured find</em></span>
-              </button>
-              <button type="button" class="fm-inline-ad-add">Add to Bag</button>
-            </article>`).join("")}
-        </div>
-        <div class="fm-inline-ad-foot"><span>DAILY + PUBLIC-HOLIDAY SHOWCASE</span><span>Tap a find for details →</span></div>
+        ${orderedGroups.map(group => {
+          const items = available.filter(item => (item.group || "Other") === group);
+          const rotated = items.slice((campaignDay + seed) % items.length).concat(items.slice(0,(campaignDay + seed) % items.length));
+          const shown = [...rotated,...rotated];
+          return `
+            <div class="fm-inline-ad-department">
+              <div class="fm-inline-ad-department-title">${esc(group)}</div>
+              <div class="fm-inline-ad-track" tabindex="0">
+                ${shown.map(p=>`
+                  <article class="fm-inline-ad-item" data-ad-index="${campaignProducts.indexOf(p)}">
+                    <button type="button" class="fm-inline-ad-view" aria-label="View details for ${esc(p.name)}">
+                      <span class="fm-inline-ad-orbit"><span class="fm-inline-ad-fallback">${p.icon}</span></span>
+                      <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>${esc(group)}</em></span>
+                    </button>
+                    <button type="button" class="fm-inline-ad-add">Add to Bag</button>
+                  </article>`).join("")}
+              </div>
+            </div>`;
+        }).join("")}
+        <div class="fm-inline-ad-foot"><span>DAILY + PUBLIC-HOLIDAY SHOWCASE</span><span>Products organised by department</span></div>
       </section>`;
   }
 
