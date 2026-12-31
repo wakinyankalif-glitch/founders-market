@@ -1356,3 +1356,8 @@ html, body { overflow-x: clip; }
 @media(max-width:700px){.fm-inline-ad{margin:9px 0 11px;padding:11px 10px 9px;border-radius:12px;background:linear-gradient(105deg,#101b30 0%,#1b2940 64%,#f7f2e8 64.2%,#fffdf8 64.3%)}.fm-inline-ad-head strong{font-size:16px}.fm-inline-ad-item{flex-basis:245px;gap:8px;padding:7px}.fm-inline-ad-orbit{flex-basis:50px;width:50px;height:50px}.fm-inline-ad-orbit span{font-size:24px}.fm-inline-ad-copy strong{font-size:10px}.fm-inline-ad-copy small{font-size:8px}}
 @media(prefers-reduced-motion:no-preference){.fm-inline-ad-track{animation:fm-ad-drift 42s linear infinite}.fm-inline-ad-track:hover,.fm-inline-ad-track:focus-within,.fm-inline-ad-track:active{animation-play-state:paused}}
 @keyframes fm-ad-drift{0%{transform:translateX(0)}100%{transform:translateX(-34%)}}
+
+.fm-inline-ad-orbit{position:relative;overflow:hidden;background:#fff}
+.fm-inline-ad-orbit img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:contain;border-radius:50%}
+.fm-inline-ad-fallback{position:relative;z-index:0;opacity:0}
+.fm-inline-ad-copy em{font-size:8px}
