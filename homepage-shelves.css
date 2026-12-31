@@ -1471,3 +1471,39 @@ html, body { overflow-x: clip; }
  .fm-inline-ad-view .fm-inline-ad-orbit{flex-basis:76px;width:76px;height:76px}
  .fm-campaign-more-icon{height:120px;min-height:120px}
 }
+
+
+/* COMPACT AD BANNERS — shorter panels and compact product tiles */
+.fm-inline-ad{margin:8px 0 10px!important;padding:10px 12px 8px!important;border-radius:12px!important}
+.fm-inline-ad-head{margin-bottom:6px!important}
+.fm-inline-ad-head strong{font-size:15px!important}
+.fm-inline-ad-head small{font-size:9px!important}
+.fm-inline-ad-mark{font-size:21px!important}
+.fm-ad-panels{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.fm-inline-ad-department{padding:7px!important;border-radius:10px!important}
+.fm-inline-ad-department-title{margin-bottom:5px!important;padding:5px 8px!important;font-size:9px!important}
+.fm-inline-ad-track{gap:6px!important;padding-bottom:1px!important}
+.fm-inline-ad-item{display:grid!important;grid-template-columns:minmax(0,1fr) 76px!important;align-items:center!important;gap:6px!important;flex:0 0 190px!important;min-width:190px!important;max-width:190px!important;padding:6px!important;border-radius:9px!important}
+.fm-inline-ad-view{align-items:center!important;gap:7px!important}
+.fm-inline-ad-view .fm-inline-ad-orbit{flex:0 0 54px!important;width:54px!important;height:54px!important;border-radius:8px!important}
+.fm-inline-ad-copy{gap:2px!important}
+.fm-inline-ad-copy strong{font-size:9px!important;line-height:1.2!important}
+.fm-inline-ad-copy small{font-size:8px!important;-webkit-line-clamp:1!important}
+.fm-inline-ad-copy b{font-size:10px!important}
+.fm-inline-ad-copy em{font-size:7px!important}
+.fm-inline-ad-add{min-height:29px!important;padding:5px 4px!important;font-size:9px!important;line-height:1.15!important}
+.fm-inline-ad-foot{margin-top:5px!important;font-size:7px!important}
+@media(max-width:700px){
+ .fm-inline-ad{margin:7px 0 9px!important;padding:9px!important}
+ .fm-ad-panels{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .fm-inline-ad-department{padding:6px!important}
+ .fm-inline-ad-item{grid-template-columns:minmax(0,1fr) 66px!important;flex-basis:170px!important;min-width:170px!important;max-width:170px!important;gap:5px!important;padding:5px!important}
+ .fm-inline-ad-view{gap:5px!important}
+ .fm-inline-ad-view .fm-inline-ad-orbit{flex-basis:44px!important;width:44px!important;height:44px!important}
+ .fm-inline-ad-copy strong{font-size:8px!important}
+ .fm-inline-ad-copy small{font-size:7px!important}
+ .fm-inline-ad-copy b{font-size:9px!important}
+ .fm-inline-ad-add{min-height:27px!important;font-size:8px!important}
+ .fm-inline-ad-head strong{font-size:14px!important}
+ .fm-inline-ad-head small{font-size:8px!important}
+}
