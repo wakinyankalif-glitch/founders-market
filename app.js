@@ -773,6 +773,29 @@ function saveCart() {
 // ADD PRODUCTS TO CART
 // ------------------------------------------------------
 
+window.fmAddCampaignProduct = function(product) {
+  if (!product || !product.id || !Number.isFinite(Number(product.price)) || Number(product.price) <= 0) return;
+  const productId = "AD-" + String(product.id);
+  const existing = cart.find(item => String(item["Founders Sample Products"]) === productId);
+  if (existing) {
+    existing.quantity = Number(existing.quantity || 0) + 1;
+  } else {
+    cart.push({
+      "Founders Sample Products": productId,
+      "Fashion": product.name,
+      image_url: product.image || "",
+      description: product.desc || "",
+      price_ugx: Number(product.price),
+      fulfillment_type: "campaign_ad",
+      campaign_source: product.source || "Founders Market campaign",
+      quantity: 1
+    });
+  }
+  saveCart();
+  renderCart();
+  cartPanel?.classList.remove("hidden");
+};
+
 function addToCart(productId, openCartPanel = true) {
   const product = allProducts.find(
     item => String(item["Founders Sample Products"]) === String(productId)
@@ -1056,7 +1079,7 @@ customer_id: customerSession
   ? customerSession.user.id
   : null,
       items: cart.map(item => ({
-        product_id: item["Founders Sample Products"],
+        product_id: String(item["Founders Sample Products"]).startsWith("AD-") ? null : item["Founders Sample Products"],
         name: item["Fashion"],
         quantity: item.quantity,
         unit_price_ugx: Number(item.price_ugx)
