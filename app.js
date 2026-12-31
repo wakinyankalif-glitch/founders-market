@@ -1117,3 +1117,95 @@ loadProducts();
 // ======================================================
 
 
+
+
+// FULL-SCREEN PRODUCT DETAILS VIEW
+marketplaceStyle.textContent += `
+  #productDetailsViewer {
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    height:100dvh;
+    padding:0;
+    margin:0;
+    align-items:stretch;
+    justify-content:stretch;
+    overflow:hidden;
+    background:#fff;
+    backdrop-filter:none;
+  }
+
+  #productDetailsViewer .fm-details-card {
+    width:100%;
+    max-width:none;
+    height:100%;
+    max-height:none;
+    min-height:100%;
+    margin:0;
+    border-radius:0;
+    box-shadow:none;
+    overflow-y:auto;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  }
+
+  #productDetailsViewer .fm-details-image-area {
+    min-height:100%;
+    border-radius:0;
+    padding:clamp(20px,5vw,64px);
+  }
+
+  #productDetailsViewer .fm-details-image {
+    max-height:70vh;
+    max-height:70dvh;
+  }
+
+  #productDetailsViewer .fm-details-info {
+    padding:clamp(55px,7vh,90px) clamp(22px,5vw,72px) 40px;
+    overflow-wrap:anywhere;
+  }
+
+  #productDetailsViewer #closeProductDetails {
+    position:fixed;
+    top:16px;
+    right:18px;
+    width:46px;
+    height:46px;
+    background:#f1f1f1;
+    box-shadow:0 2px 12px rgba(0,0,0,.12);
+  }
+
+  @media(max-width:650px) {
+    #productDetailsViewer .fm-details-card {
+      display:grid;
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:auto 1fr;
+      height:100%;
+      max-height:none;
+      margin:0;
+      border-radius:0;
+    }
+
+    #productDetailsViewer .fm-details-image-area {
+      min-height:38vh;
+      min-height:38dvh;
+      max-height:42vh;
+      max-height:42dvh;
+      padding:18px 22px;
+      border-radius:0;
+    }
+
+    #productDetailsViewer .fm-details-image {
+      max-height:34vh;
+      max-height:34dvh;
+    }
+
+    #productDetailsViewer .fm-details-info {
+      padding:24px 22px 36px;
+    }
+
+    #productDetailsViewer .fm-details-title {
+      font-size:24px;
+    }
+  }
+`;
