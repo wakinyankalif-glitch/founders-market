@@ -462,27 +462,7 @@ const relatedProducts = allProducts
   }
 </button>
     </div>
-  `;
-  <h3>You may also like</h3>
-  <div class="fm-related-grid">
-    ${relatedProducts.map(item => `
-      <article class="fm-related-card">
-        <img
-          src="${escapeHTML(item.image_url || "")}"
-          alt="${escapeHTML(item["Fashion"] || "Product")}"
-        >
-        <h4>${escapeHTML(item["Fashion"] || "Product")}</h4>
-        <p>${formatUGX(item.price_ugx)}</p>
-        <button
-          class="view-details fm-related-view"
-          data-product-id="${escapeHTML(item["Founders Sample Products"])}"
-        >
-          View Product
-        </button>
-      </article>
-    `).join("")}
-  </div>
-</div>
+  
       <div class="fm-details-stock">
   Available for order
 </div>
