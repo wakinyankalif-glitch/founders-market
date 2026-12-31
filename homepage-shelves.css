@@ -749,3 +749,36 @@
     animation: none;
   }
 }
+/* LARGER MOVING PRODUCT CARDS */
+.banner-mini-product {
+  flex: 0 0 160px;
+  min-width: 160px;
+  padding: 12px;
+  border-radius: 15px;
+}
+
+.banner-mini-product img {
+  height: 125px;
+}
+
+.banner-mini-product span {
+  font-size: 13px;
+  min-height: 36px;
+}
+
+.banner-mini-product strong {
+  font-size: 13px;
+}
+
+/* MOBILE SIZE */
+@media (max-width: 700px) {
+  .banner-mini-product {
+    flex: 0 0 145px;
+    min-width: 145px;
+    padding: 10px;
+  }
+
+  .banner-mini-product img {
+    height: 110px;
+  }
+}
