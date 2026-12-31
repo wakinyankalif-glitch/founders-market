@@ -97,7 +97,7 @@ function showShelves() {
   const dailyAdPool = productPool.filter(p => !featuredIds.has(String(p["Founders Sample Products"])));
   weeklyCatalogCampaigns = weekdayNames.map((day, dayIndex) => ({
     day,
-    products: dailyAdPool.slice(dayIndex * 8, dayIndex * 8 + 8)
+    products: dailyAdPool.slice(dayIndex * 12, dayIndex * 12 + 12)
   }));
 
   const visible = shelves.map(shelf => ({
@@ -256,25 +256,38 @@ const previews = [...previewProducts, ...previewProducts];
     requestAnimationFrame(moveCards);
   });
 
-  // Ad rows move gently from left to right; touch, wheel and pointer interaction pauses motion.
+  // Daily ad rows use native touch scrolling and mouse drag; no scripted motion fights the user's gesture.
   shelvesEl.querySelectorAll(".fm-inline-ad-track").forEach(track => {
     if (track.dataset.adMotionReady === "true") return;
     track.dataset.adMotionReady = "true";
-    let pausedUntil = 0;
-    const pause = () => { pausedUntil = Date.now() + 3000; };
-    ["pointerdown","touchstart","wheel","pointerup","touchend","keydown"].forEach(type =>
-      track.addEventListener(type,pause,{passive:true})
-    );
-    const loopWidth = () => Math.max(0, track.scrollWidth - track.clientWidth);
-    const moveAd = () => {
-      if (Date.now() > pausedUntil && track.scrollWidth > track.clientWidth + 2) {
-        track.scrollLeft += 0.45;
-        const halfway=loopWidth();
-        if (halfway>0 && track.scrollLeft>=halfway) track.scrollLeft=0;
-      }
-      requestAnimationFrame(moveAd);
+    let dragging = false;
+    let startX = 0;
+    let startScroll = 0;
+    track.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      dragging = true;
+      startX = event.clientX;
+      startScroll = track.scrollLeft;
+      track.classList.add("is-dragging");
+      track.setPointerCapture(event.pointerId);
+    });
+    track.addEventListener("pointermove", event => {
+      if (!dragging) return;
+      track.scrollLeft = startScroll - (event.clientX - startX);
+    });
+    const stopDrag = () => {
+      dragging = false;
+      track.classList.remove("is-dragging");
     };
-    requestAnimationFrame(moveAd);
+    track.addEventListener("pointerup", stopDrag);
+    track.addEventListener("pointercancel", stopDrag);
+    track.addEventListener("lostpointercapture", stopDrag);
+    track.addEventListener("wheel", event => {
+      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        track.scrollLeft += event.deltaY;
+        event.preventDefault();
+      }
+    }, { passive: false });
   });
 
   // Capture taps on banner product images before other shelf handlers.
