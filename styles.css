@@ -1586,3 +1586,52 @@ section.hero.founders-world{
     padding:12px!important;
   }
 }
+
+
+/* CUSTOMER TRUST STRIP — four clear service promises */
+#benefits.trust-row{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:16px!important;
+  padding:22px clamp(16px,5vw,72px)!important;
+  background:#fff!important;
+  border-top:1px solid #ece7dc!important;
+  border-bottom:1px solid #ece7dc!important;
+}
+#benefits.trust-row>div{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  min-width:0!important;
+  padding:10px 12px!important;
+  border:1px solid #eee8dc!important;
+  border-radius:12px!important;
+  background:linear-gradient(135deg,#fff,#fbf9f4)!important;
+}
+#benefits.trust-row .trust-icon{
+  display:flex!important;
+  flex:0 0 38px!important;
+  width:38px!important;
+  height:38px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border-radius:50%!important;
+  background:#111827!important;
+  color:#e2bd68!important;
+  font-size:18px!important;
+}
+#benefits.trust-row>div>span:last-child{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:3px!important;
+}
+#benefits.trust-row strong{color:#172238!important;font-size:13px!important}
+#benefits.trust-row small{color:#687386!important;font-size:11px!important;line-height:1.4!important}
+@media(max-width:760px){
+  #benefits.trust-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:14px!important;gap:9px!important}
+  #benefits.trust-row>div{padding:9px!important;gap:8px!important}
+  #benefits.trust-row .trust-icon{flex-basis:32px!important;width:32px!important;height:32px!important}
+}
+@media(max-width:380px){
+  #benefits.trust-row{grid-template-columns:1fr!important}
+}
