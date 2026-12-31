@@ -85,6 +85,8 @@
   }
   
 function showShelves() {
+  campaignStripIndex = 0;
+  campaignUsedIds = new Set();
   const productPool = allProducts.filter(p =>
     String(p.Active || "").toLowerCase() === "active" && p.image_url
   );
