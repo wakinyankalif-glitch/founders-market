@@ -2158,3 +2158,43 @@ html, body { overflow-x: clip; }
   .fm-inline-ad .fm-inline-ad-copy b{font-size:13px!important}
   .fm-inline-ad .fm-inline-ad-add{min-height:39px!important;font-size:11px!important}
 }
+
+
+/* EXTRA-LARGE PRODUCT ADVERT BANNERS — larger cards with more readable product details */
+.fm-inline-ad .fm-inline-ad-track{
+  gap:16px!important;padding:7px 4px 16px!important;
+}
+.fm-inline-ad .fm-inline-ad-item{
+  flex:0 0 300px!important;width:300px!important;min-width:300px!important;
+  min-height:410px!important;padding:15px!important;gap:11px!important;
+  border-radius:16px!important;
+}
+.fm-inline-ad .fm-inline-ad-orbit{
+  height:158px!important;min-height:158px!important;border-radius:12px!important;
+}
+.fm-inline-ad .fm-inline-ad-view{gap:10px!important}
+.fm-inline-ad .fm-inline-ad-copy{gap:7px!important}
+.fm-inline-ad .fm-inline-ad-copy strong{
+  font-size:15px!important;line-height:1.4!important;min-height:42px!important;
+}
+.fm-inline-ad .fm-inline-ad-copy small{
+  font-size:12px!important;line-height:1.55!important;min-height:74px!important;
+  -webkit-line-clamp:5!important;
+}
+.fm-inline-ad .fm-inline-ad-copy b{font-size:16px!important}
+.fm-inline-ad .fm-inline-ad-copy em{font-size:9px!important}
+.fm-inline-ad .fm-inline-ad-add{
+  min-height:46px!important;padding:9px 12px!important;font-size:13px!important;border-radius:9px!important;
+}
+@media(max-width:700px){
+  .fm-inline-ad .fm-inline-ad-track{gap:13px!important;padding:6px 3px 14px!important}
+  .fm-inline-ad .fm-inline-ad-item{
+    flex:0 0 280px!important;width:280px!important;min-width:280px!important;
+    min-height:390px!important;padding:13px!important;gap:10px!important;
+  }
+  .fm-inline-ad .fm-inline-ad-orbit{height:145px!important;min-height:145px!important}
+  .fm-inline-ad .fm-inline-ad-copy strong{font-size:14px!important;min-height:40px!important}
+  .fm-inline-ad .fm-inline-ad-copy small{font-size:12px!important;min-height:72px!important}
+  .fm-inline-ad .fm-inline-ad-copy b{font-size:15px!important}
+  .fm-inline-ad .fm-inline-ad-add{min-height:44px!important;font-size:12px!important}
+}
