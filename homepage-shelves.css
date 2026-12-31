@@ -2567,3 +2567,36 @@ html, body { overflow-x: clip; }
     transform:scale(1.10)!important;
   }
 }
+
+
+/* SQUARE-CORNER PRODUCT CARDS — remove any triangular/clipped card styling */
+.shelf-track .product-card,
+.product-grid .product-card,
+#productGrid .product-card,
+.promo-section .product-card,
+.fm-inline-ad .fm-inline-ad-item {
+  clip-path:none!important;
+  -webkit-clip-path:none!important;
+  border-radius:0!important;
+  transform:none;
+  overflow:hidden!important;
+}
+.shelf-track .product-card .product-image,
+.product-grid .product-card .product-image,
+#productGrid .product-card .product-image,
+.promo-section .product-card .product-image {
+  clip-path:none!important;
+  -webkit-clip-path:none!important;
+  border-radius:0!important;
+  aspect-ratio:1/1!important;
+}
+.shelf-track .product-card .product-image img,
+.product-grid .product-card .product-image img,
+#productGrid .product-card .product-image img,
+.promo-section .product-card .product-image img {
+  clip-path:none!important;
+  -webkit-clip-path:none!important;
+  border-radius:0!important;
+  transform:none!important;
+  object-fit:contain!important;
+}
