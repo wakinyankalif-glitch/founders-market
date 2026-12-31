@@ -11,6 +11,8 @@
 
   if (!shelvesEl || !gridEl) return;
 
+  let advertisedProductIds = new Set();
+
   const shelves = [
     {
       title: "Mobile Phones",
@@ -62,6 +64,7 @@
     return `
       <article class="product-card">
         <div class="product-image">
+          ${advertisedProductIds.has(String(product["Founders Sample Products"])) ? '<span class="fm-product-ad-label">ADVERTISEMENT</span>' : ""}
           ${image
             ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy">`
             : `<div class="product-no-image">Image unavailable</div>`}
@@ -99,6 +102,9 @@ function showShelves() {
     day,
     products: dailyAdPool.slice(dayIndex * 12, dayIndex * 12 + 12)
   }));
+  advertisedProductIds = new Set(weeklyCatalogCampaigns.flatMap(day =>
+    day.products.map(p => String(p["Founders Sample Products"]))
+  ));
 
   const visible = shelves.map(shelf => ({
     ...shelf,
@@ -167,65 +173,23 @@ const previews = [...previewProducts, ...previewProducts];
       </div>
     </div>`;
 }
-  shelvesEl.innerHTML = `
-    ${featured.length ? `
-      <div class="promo-section featured-section">
-        <section class="promo-banner featured-vertical">
-          <div class="promo-heading">
-            <div>
-              <span class="shelf-kicker">HANDPICKED ACROSS THE MARKET</span>
-              <h3>Featured Products</h3>
-              <p>Special finds from different collections.</p>
-            </div>
-            <span class="promo-decoration">✦</span>
-          </div>
-
-          <div class="banner-product-previews">
-            ${[...featured.slice(0, 6), ...featured.slice(0, 6)].map(p => `
-              <div class="banner-mini-product">
-                <img class="product-preview" src="${esc(p.image_url)}"
-                     alt="${esc(p["Fashion"] || "Product")}"
-                     loading="lazy">
-                <span>${esc(p["Fashion"] || "Product")}</span>
-                <strong>${p.fulfillment_type === "supplier_order" ? "Price on request" : "UGX " + Number(p.price_ugx || 0).toLocaleString("en-US")}</strong>
-                <button class="add-to-cart banner-mini-add" data-product-id="${esc(p["Founders Sample Products"])}">
-                  ${p.fulfillment_type === "supplier_order" ? "Request Quote" : "Add to Cart"}
-                </button>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-
-        <div class="promo-products">
-          ${featured.map(card).join("")}
+  shelvesEl.innerHTML = visible.map((shelf, i) => `
+    <section class="product-shelf">
+      <div class="shelf-heading">
+        <div>
+          <span class="shelf-kicker">FOUNDERS COLLECTION</span>
+          <h3>${esc(shelf.title)}</h3>
+          <p>${esc(shelf.subtitle)}</p>
         </div>
+        <button class="shelf-explore" data-shelf-category="${esc(shelf.id)}">
+          Explore all <span>→</span>
+        </button>
       </div>
-    ` : ""}
-    ${visible.map((shelf, i) => {
-      const shelfMarkup = bannerStyles[shelf.title]
-        ? categoryBanner(shelf)
-        : `
-          <section class="product-shelf">
-            <div class="shelf-heading">
-              <div>
-                <span class="shelf-kicker">FOUNDERS COLLECTION</span>
-                <h3>${esc(shelf.title)}</h3>
-                <p>${esc(shelf.subtitle)}</p>
-              </div>
-              <button class="shelf-explore" data-shelf-category="${esc(shelf.id)}">
-                Explore all <span>→</span>
-              </button>
-            </div>
-            <div class="shelf-track" id="fm-shelf-${i}">
-              ${shelf.products.map(card).join("")}
-            </div>
-          </section>`;
-      return shelfMarkup + ((i + 1) % 2 === 0 ? campaignStrip(i) : "");
-    }).join("")}
-    ${Array.from({length: Math.max(0, weekdayNames.length - campaignStripIndex)}, (_, offset) =>
-      campaignStrip(visible.length + offset + 1)
-    ).join("")}
-  `;
+      <div class="shelf-track" id="fm-shelf-${i}">
+        ${shelf.products.map(card).join("")}
+      </div>
+    </section>
+  `).join("");
 
   // Auto-move product cards below each banner; customers can still swipe/drag horizontally.
   shelvesEl.querySelectorAll(".promo-products").forEach(track => {
