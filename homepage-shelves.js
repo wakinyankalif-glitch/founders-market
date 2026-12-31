@@ -112,21 +112,7 @@ function showShelves() {
   const inElectronics = p => String(p.category_id) === electronicsId;
 
   const pickAd = predicate => productPool.find(p => predicate(p));
-  // Fill the top hero with real active catalogue photos. This does not alter category shelves.
-  const heroShowcase = document.getElementById("heroShowcase");
-  if (heroShowcase) {
-    const heroPicks = [
-      {label:"Electronics", product:pickAd(p => inElectronics(p) && /laptop|notebook|macbook|chromebook|television|\\btv\\b|smart tv|refrigerator|fridge/i.test(nameOf(p)))},
-      {label:"Food & groceries", product:pickAd(p => String(p.category_id) === foodId)},
-      {label:"Beauty & lifestyle", product:pickAd(p => String(p.category_id) === beautyId)}
-    ].filter(item => item.product && item.product.image_url).slice(0,3);
-    heroShowcase.innerHTML = heroPicks.map((item,i) => `
-      <div class="hero-showcase-card">
-        <img src="${esc(item.product.image_url)}" alt="${esc(nameOf(item.product))}" loading="lazy">
-        <span>${esc(item.label)}</span>
-      </div>`).join("");
-    heroShowcase.hidden = heroPicks.length === 0;
-  }
+  // The hero now displays the official Founders Market logo, not product tiles.
   const curatedAds = [
     { category: "LAPTOPS", product: pickAd(p => inElectronics(p) && /laptop|notebook|macbook|chromebook/i.test(nameOf(p))) },
     { category: "TELEVISIONS", product: pickAd(p => inElectronics(p) && /television|\\btv\\b|smart tv|led tv|oled|qled/i.test(nameOf(p))) },
