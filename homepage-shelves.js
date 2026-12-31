@@ -209,6 +209,35 @@ const previews = [...previewProducts, ...previewProducts];
     ).join("")}
   `;
 
+  // Auto-move product cards below each banner; customers can still swipe/drag horizontally.
+  shelvesEl.querySelectorAll(".promo-products").forEach(track => {
+    if (track.dataset.autoScrollReady === "true") return;
+    const originals = Array.from(track.children);
+    if (originals.length < 2) return;
+    originals.forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+    track.dataset.autoScrollReady = "true";
+    let pausedUntil = 0;
+    const pauseForInteraction = () => { pausedUntil = Date.now() + 2400; };
+    track.addEventListener("pointerdown", pauseForInteraction, { passive: true });
+    track.addEventListener("touchstart", pauseForInteraction, { passive: true });
+    track.addEventListener("wheel", pauseForInteraction, { passive: true });
+    track.addEventListener("pointerup", pauseForInteraction, { passive: true });
+    track.addEventListener("touchend", pauseForInteraction, { passive: true });
+    const moveCards = () => {
+      if (Date.now() > pausedUntil && track.scrollWidth > track.clientWidth + 2) {
+        track.scrollLeft += 0.5;
+        const loopPoint = track.scrollWidth / 2;
+        if (track.scrollLeft >= loopPoint) track.scrollLeft -= loopPoint;
+      }
+      requestAnimationFrame(moveCards);
+    };
+    requestAnimationFrame(moveCards);
+  });
+
   // Auto-move banner product previews, while allowing customers to swipe/drag them.
   shelvesEl.querySelectorAll(".banner-product-previews").forEach(track => {
     if (track.dataset.autoScrollReady === "true") return;
