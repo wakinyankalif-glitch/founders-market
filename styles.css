@@ -1546,3 +1546,43 @@ section.hero.founders-world{
   background:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* ORIGINAL RECTANGULAR LOGO ARTWORK FITTED INSIDE A CIRCULAR HERO FRAME */
+.hero.founders-world .hero-brand-lockup{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:clamp(160px,24vw,230px)!important;
+  height:clamp(160px,24vw,230px)!important;
+  aspect-ratio:1/1!important;
+  margin:0 auto 14px!important;
+  padding:15px!important;
+  border:3px solid #d4af37!important;
+  border-radius:50%!important;
+  background:#050505!important;
+  box-shadow:0 0 0 3px rgba(212,175,55,.15),0 8px 24px rgba(0,0,0,.18)!important;
+  overflow:hidden!important;
+}
+.hero.founders-world .hero-brand-logo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  clip-path:none!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+@media(max-width:800px){
+  .hero.founders-world .hero-brand-lockup{
+    width:clamp(150px,48vw,195px)!important;
+    height:clamp(150px,48vw,195px)!important;
+    padding:12px!important;
+  }
+}
