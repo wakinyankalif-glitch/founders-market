@@ -343,7 +343,8 @@ const previews = [...previewProducts, ...previewProducts];
       if (product?.fulfillment_type === "supplier_order") {
         requestSupplierQuote(productId);
       } else {
-        addToCart(productId);
+        // Open product details first so shoppers can review recommendations before adding.
+        openProductDetails(productId);
       }
     } else if (image) {
       openProductImage(image.src, image.alt);
@@ -441,7 +442,7 @@ const previews = [...previewProducts, ...previewProducts];
           const id=add.dataset.adAdd;
           const product=allProducts.find(p=>String(p["Founders Sample Products"])===String(id));
           if(product?.fulfillment_type==="supplier_order") requestSupplierQuote(id);
-          else addToCart(id);
+          else openProductDetails(id);
         }
       });
       adRoot.dataset.eventsReady="true";
