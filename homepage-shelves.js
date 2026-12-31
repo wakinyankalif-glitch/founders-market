@@ -389,7 +389,13 @@ const previews = [...previewProducts, ...previewProducts];
     {id:"coffee-cups",name:"Happy Home 6-Piece Coffee Cups",image:"",match:["happy home 6set modern colored coffee cups"],price:8800,icon:"☕",desc:"Six-piece coloured coffee cup set for home serving.",group:"Kitchen & Dining",source:"Jumia Uganda"},
     {id:"couple-watches",name:"Couple Silicone-Band Watches Set",image:"https://i.ebayimg.com/images/g/43AAAeSwqNdpVByj/s-l1600.jpg",match:["couple watches casual silicone band"],price:21074,icon:"⌚",desc:"Matching casual quartz watches with silicone bands.",group:"Fashion & Accessories",source:"Jumia Uganda"},
     {id:"usb-flash",name:"128GB USB Flash Drive with OTG Adapter",image:"https://rukmini1.flixcart.com/image/1500/1500/xif0q/pendrive/pendrive/u/i/e/v220-2in1-otg-metals-hp-original-imagtwytgtvd2gtf.jpeg?q=70",match:["gueeton 128gb usb flash drive"],price:20700,icon:"💾",desc:"128GB USB storage listing with a three-in-one OTG adapter.",group:"TVs & Electronics",source:"Jumia Uganda"},
-    {id:"bedsheets",name:"Grace Foam 5×6 Bedsheet Set",image:"",match:["grace foam 5 6 cotton urban design bedsheets"],price:25000,icon:"🛌",desc:"Cotton-look 5×6 bedsheet set supplied with two pillowcases.",group:"Home & Bedding",source:"Jumia Uganda"},
+    {id:"bedsheets",name:"Grace Foam 5×6 Bedsheet Set",image:"",match:["grace foam 5 6 cotton urban design bedsheets"],price:25000,icon:"🛌",desc:"Cotton-look 5×6 bedsheet set supplied with two pillowcases.",group:"Home & Bedding",collection:"Bedsheets",source:"Jumia Uganda"},
+    {id:"bedsheets-grace-5x6-cotton",name:"Grace Foam 5×6 Double Cotton Bedsheets",image:"",match:["grace foam 5 6 double cotton bedsheets"],price:47500,icon:"🛏️",desc:"Four-piece 5×6 cotton bedsheet set with two bed sheets and two pillowcases.",group:"Home & Bedding",collection:"Bedsheets",source:"Jumia Uganda"},
+    {id:"bedsheets-egyptian-6x6",name:"6×6 Egyptian Cotton Bedsheet Set",image:"",match:["6x6 egyptian cotton bedsheet set"],price:75000,icon:"🛏️",desc:"Four-piece king-size Egyptian cotton set with two bedsheets and two pillowcases.",group:"Home & Bedding",collection:"Bedsheets",source:"Jumia Uganda"},
+    {id:"bedsheets-egyptian-5x6-stripe",name:"5×6 Egyptian Cotton Invisible-Stripe Set",image:"",match:["5x6 egyptian cotton invisible stripe bedsheets"],price:70000,icon:"🛏️",desc:"Four-piece 5×6 cotton set with two bedsheets and two pillowcases in an invisible-stripe design.",group:"Home & Bedding",collection:"Bedsheets",source:"Jumia Uganda"},
+    {id:"bedsheets-duvet-5x6",name:"Grace Foam 5×6 Duvet Set",image:"",match:["grace foam 5x6 duvet set"],price:40100,icon:"🛌",desc:"Five-piece bedding option with one duvet, one bedsheet and two pillowcases; colour designs vary.",group:"Home & Bedding",collection:"Bedsheets",source:"Jumia Uganda"},
+    {id:"bedsheets-striped-satin",name:"Striped Satin Polycotton Bedsheets",image:"",match:["striped satin polycotton bedsheets"],price:46900,icon:"🛏️",desc:"Striped satin-finish polycotton bedsheet option for a smooth, decorative bedroom look.",group:"Home & Bedding",collection:"Bedsheets",source:"Jumia Uganda"},
+    {id:"bedsheets-pure-cotton-5x6",name:"100% Pure Cotton 5×6 Bedsheet Set",image:"",match:["100 pure cotton 5x6 bedsheet set"],price:65000,icon:"🛏️",desc:"Four-piece 5×6 pure-cotton set with one fitted sheet, one flat sheet and two pillowcases.",group:"Home & Bedding",collection:"Bedsheets",source:"Jaguza Store"},
     {id:"midea-steam-iron",name:"Midea 2000–2400W Steam Iron",image:"https://sociam.ci/gestion/products/e8758cf0-63b0-4d8b-b042-bc17723c3661.jpg",match:["midea steam iron 2000"],price:89000,icon:"👕",desc:"Steam iron listed with a 2000–2400W power range.",group:"Electrical Appliances",source:"Jumia Uganda"},
     {id:"roch-digital-tv",name:"Roch 32-inch HD Digital TV",image:"",match:["roch 32 inch hd digital satellite"],price:265000,icon:"📺",desc:"32-inch HD digital television listing.",group:"TVs & Electronics",source:"Jumia Uganda"},
     {id:"tankoo-jug",name:"Tankoo 1.7L Jug with 4 Cups",image:"",match:["tankoo 1.7l clear melamine water jug"],price:11800,icon:"🍹",desc:"1.7-litre clear serving jug set with four cups.",group:"Kitchen & Dining",source:"Jumia Uganda"},
@@ -444,8 +450,12 @@ const previews = [...previewProducts, ...previewProducts];
         }
       });
     }
-    const groupedProducts = [...new Set(campaignProducts.filter(item => campaignIsNew(item)).map(item => item.group || "Other"))]
-      .map(group => ({group,items:campaignProducts.map((item,itemIndex)=>({item,itemIndex})).filter(entry => entry.item.group === group)}));
+    const relatedProducts = campaignProducts
+      .map((item,itemIndex)=>({item,itemIndex}))
+      .filter(entry => product.collection
+        ? entry.item.collection === product.collection
+        : entry.item.group === product.group);
+    const relatedTitle = product.collection || product.group || "Related products";
     campaignDetailsModal.innerHTML = `
       <div class="fm-campaign-detail-shell">
         <button type="button" class="fm-campaign-close" aria-label="Close details">×</button>
@@ -462,12 +472,9 @@ const previews = [...previewProducts, ...previewProducts];
           </div>
         </article>
         <section class="fm-campaign-more">
-          <div class="fm-campaign-more-heading"><span>SHOP BY DEPARTMENT</span><strong>Explore products in separate groups</strong></div>
-          ${groupedProducts.map(({group,items}) => `
-            <div class="fm-campaign-group">
-              <div class="fm-campaign-group-title">${esc(group)}</div>
-              <div class="fm-campaign-more-grid">
-                ${items.map(({item,itemIndex}) => `
+          <div class="fm-campaign-more-heading"><span>MORE FROM THIS COLLECTION</span><strong>${esc(relatedTitle)} • ${relatedProducts.length} choices</strong></div>
+          <div class="fm-campaign-more-grid">
+                ${relatedProducts.map(({item,itemIndex}) => `
                   <article class="fm-campaign-more-card">
                     <div class="fm-campaign-more-icon">${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy">` : item.icon}</div>
                     <strong>${esc(item.name)}</strong>
@@ -475,8 +482,7 @@ const previews = [...previewProducts, ...previewProducts];
                     <button type="button" class="fm-campaign-more-view" data-view-ad-index="${itemIndex}">View product</button>
                     <button type="button" class="fm-campaign-more-add" data-add-ad-index="${itemIndex}">Add to Bag</button>
                   </article>`).join("")}
-              </div>
-            </div>`).join("")}
+          </div>
         </section>
       </div>`;
     campaignDetailsModal.hidden = false;
@@ -491,7 +497,7 @@ const previews = [...previewProducts, ...previewProducts];
     groups.forEach(group => {
       const items = available.filter(item => (item.group || "Other") === group);
       const chunks = [];
-      for (let i=0;i<items.length;i+=3) chunks.push(items.slice(i,i+3));
+      for (let i=0;i<items.length;i+=4) chunks.push(items.slice(i,i+4));
       chunks.forEach((chunk,chunkIndex) => {
         const shift=(campaignDay+seed+chunkIndex)%chunk.length;
         const rotated=chunk.slice(shift).concat(chunk.slice(0,shift));
