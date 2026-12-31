@@ -102,7 +102,7 @@ marketplaceStyle.textContent = `
 
   .fm-details-image {
     width:100%;
-    max-height:440px;
+    max-height:180px;
     object-fit:contain;
     cursor:zoom-in;
   }
