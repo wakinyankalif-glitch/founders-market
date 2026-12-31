@@ -1259,3 +1259,34 @@ html, body { overflow-x: clip; }
     min-width: 210px !important;
   }
 }
+
+
+/* VISIBLE ORDER BUTTONS ON THE MOVING MINI-PRODUCTS */
+.banner-product-previews > .banner-mini-product {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+  height: auto !important;
+}
+.banner-product-previews > .banner-mini-product .banner-mini-add {
+  display: block !important;
+  position: relative !important;
+  z-index: 2 !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-height: 36px !important;
+  padding: 8px 10px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: #071a35 !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+.banner-product-previews > .banner-mini-product .banner-mini-add:active {
+  transform: scale(.98);
+}
