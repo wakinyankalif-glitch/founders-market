@@ -449,9 +449,7 @@ const relatedProducts = allProducts
     `).join("")}
   </div>
 </div>
-      <div class="fm-details-stock">
-  Available for order
-</div>
+    
       <button
   class="fm-details-action"
   id="detailsActionButton"
