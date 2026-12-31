@@ -496,11 +496,14 @@ const previews = [...previewProducts, ...previewProducts];
   function campaignStrip(seed) {
     const available = campaignProducts.filter(item => campaignIsNew(item) && !campaignUsedIds.has(item.id));
     if (!available.length) return "";
-    const rotation = campaignStripIndex++ % available.length;
-    const rotatedPool = available.slice(rotation).concat(available.slice(0, rotation));
-    const selectedProducts = rotatedPool.slice(0, 4);
+    // Keep every product in a department together in one advertisement banner.
+    // Select a department, then include all its remaining products before moving on.
+    const availableGroups = [...new Set(available.map(item => item.group || "Other"))];
+    const groupIndex = campaignStripIndex++ % availableGroups.length;
+    const selectedGroup = availableGroups[groupIndex];
+    const selectedProducts = available.filter(item => (item.group || "Other") === selectedGroup);
     selectedProducts.forEach(item => campaignUsedIds.add(item.id));
-    const groups = [...new Set(selectedProducts.map(item => item.group || "Other"))];
+    const groups = [selectedGroup];
     const palettes = ["fm-ad-blue","fm-ad-gold","fm-ad-coral","fm-ad-green","fm-ad-violet","fm-ad-teal"];
     const ads = [];
     groups.forEach(group => {
