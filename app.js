@@ -450,10 +450,7 @@ const relatedProducts = allProducts
   </div>
 </div>
     
-      <button
-  class="fm-details-action"
-  id="detailsActionButton"
->
+      
   ${supplierOrder
     ? "Request Supplier Quote"
     : "Add to Shopping Bag"
