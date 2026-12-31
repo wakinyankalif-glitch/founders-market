@@ -140,7 +140,7 @@ const previews = [...previewProducts, ...previewProducts];
         <div class="banner-product-previews">
           ${previews.map(p => `
             <div class="banner-mini-product">
-              <img src="${esc(p.image_url)}"
+              <img class="product-preview" src="${esc(p.image_url)}"
                    alt="${esc(p["Fashion"] || "Product")}"
                    loading="lazy">
               <span>${esc(p["Fashion"] || "Product")}</span>
@@ -174,7 +174,7 @@ const previews = [...previewProducts, ...previewProducts];
           <div class="banner-product-previews">
             ${[...featured.slice(0, 6), ...featured.slice(0, 6)].map(p => `
               <div class="banner-mini-product">
-                <img src="${esc(p.image_url)}"
+                <img class="product-preview" src="${esc(p.image_url)}"
                      alt="${esc(p["Fashion"] || "Product")}"
                      loading="lazy">
                 <span>${esc(p["Fashion"] || "Product")}</span>
