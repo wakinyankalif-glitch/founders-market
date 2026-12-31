@@ -403,9 +403,7 @@ const previews = [...previewProducts, ...previewProducts];
     {id:"tankoo-jug",name:"Tankoo 1.7L Jug with 4 Cups",image:"https://ug.jumia.is/product/05/7411062/1.jpg",match:["tankoo 1.7l clear melamine water jug"],price:11800,icon:"🍹",desc:"1.7-litre clear serving jug set with four cups.",group:"Kitchen & Dining",collection:"Water Jugs",source:"Jumia Uganda"},
     {id:"stabex-gas-set",name:"Stabex 6kg Gas Full Set",image:"https://kibuga.com/assets/images/backend/product/gallery/68e3b392155b91759753106.jpg",match:["stabex gas full set 6 kg"],price:121600,icon:"🔥",desc:"6kg gas starter set listing; delivery coverage and included fittings require confirmation.",group:"Gas & Cooking",collection:"Gas Sets",source:"Jumia Uganda"}
   ];
-  const weekdayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  const campaignDay = new Date().getDay();
-  const campaignName = weekdayNames[campaignDay];
+  const weekdayNames = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
   const normalizeAdName = value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
   function campaignIsNew(item) {
     const liveNames = allProducts.map(p => normalizeAdName(p["Fashion"]));
@@ -415,6 +413,14 @@ const previews = [...previewProducts, ...previewProducts];
       item.match.some(term => name.includes(normalizeAdName(term)) || normalizeAdName(term).includes(name))
     ));
   }
+  // Assign each eligible advertised product to exactly one weekday.
+  // Round-robin allocation keeps the Monday–Sunday selections distinct and balanced.
+  const weeklyCampaigns = weekdayNames.map((day, dayIndex) => ({
+    day,
+    products: campaignProducts.filter((item, itemIndex) =>
+      campaignIsNew(item) && itemIndex % weekdayNames.length === dayIndex
+    )
+  }));
   let campaignDetailsModal;
   function openCampaignDetails(index) {
     const product = campaignProducts[index];
@@ -494,63 +500,57 @@ const previews = [...previewProducts, ...previewProducts];
   let campaignUsedIds = new Set();
 
   function campaignStrip(seed) {
-    const available = campaignProducts.filter(item => campaignIsNew(item) && !campaignUsedIds.has(item.id));
-    if (!available.length) return "";
-    // Keep every product in a department together in one advertisement banner.
-    // Select a department, then include all its remaining products before moving on.
-    const availableGroups = [...new Set(available.map(item => item.group || "Other"))];
-    const groupIndex = campaignStripIndex++ % availableGroups.length;
-    const selectedGroup = availableGroups[groupIndex];
-    const selectedProducts = available.filter(item => (item.group || "Other") === selectedGroup);
-    selectedProducts.forEach(item => campaignUsedIds.add(item.id));
-    const groups = [selectedGroup];
+    const weekday = weeklyCampaigns[campaignStripIndex % weekdayNames.length];
+    campaignStripIndex++;
+    if (!weekday || !weekday.products.length) return "";
+    const dayProducts = weekday.products.filter(item => !campaignUsedIds.has(item.id));
+    if (!dayProducts.length) return "";
+    dayProducts.forEach(item => campaignUsedIds.add(item.id));
+
+    // Keep products grouped by department, but use a different, dedicated set for each weekday.
+    const grouped = [...new Set(dayProducts.map(item => item.group || "Other"))]
+      .map(group => ({
+        group,
+        items: dayProducts.filter(item => (item.group || "Other") === group)
+      }));
     const palettes = ["fm-ad-blue","fm-ad-gold","fm-ad-coral","fm-ad-green","fm-ad-violet","fm-ad-teal"];
-    const ads = [];
-    groups.forEach(group => {
-      const items = selectedProducts.filter(item => (item.group || "Other") === group);
-      const chunks = [];
-      for (let i=0;i<items.length;i+=4) chunks.push(items.slice(i,i+4));
-      chunks.forEach((chunk,chunkIndex) => {
-        const shift=(campaignDay+seed+chunkIndex)%chunk.length;
-        const rotated=chunk.slice(shift).concat(chunk.slice(0,shift));
-        ads.push({group,items:rotated,chunkIndex});
-      });
-    });
-    const shift=(campaignDay+Math.floor(seed/2))%Math.max(1,ads.length);
-    const ordered=ads.slice(shift).concat(ads.slice(0,shift));
+
     return `
-      <section class="fm-inline-ad" aria-label="Daily featured advertisements">
+      <section class="fm-inline-ad" aria-label="${weekday.day} featured advertisements">
         <div class="fm-inline-ad-head">
-          <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • ${campaignName.toUpperCase()}</span>
-          <strong>${campaignName} discoveries</strong>
-          <small>Fresh picks • Shop by department • Prices in UGX</small></div>
+          <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • ${weekday.day.toUpperCase()}</span>
+          <strong>${weekday.day} discoveries</strong>
+          <small>Different daily picks • Shop by department • Prices in UGX</small></div>
           <span class="fm-inline-ad-mark">✦</span>
         </div>
         <div class="fm-ad-panels">
-        ${ordered.map((ad,adIndex) => {
+        ${grouped.map((ad,adIndex) => {
           const palette=palettes[(adIndex+seed)%palettes.length];
-          const title=ad.chunkIndex ? `${ad.group} • More picks ${ad.chunkIndex+1}` : ad.group;
-          const repeated=ad.items;
-          return `
-            <div class="fm-inline-ad-department ${palette}">
-              <div class="fm-inline-ad-department-title">${esc(title)}</div>
-              <div class="fm-inline-ad-track" tabindex="0" aria-label="${esc(title)} products">
-                ${repeated.map(p=>`
-                  <article class="fm-inline-ad-item" data-ad-index="${campaignProducts.indexOf(p)}">
-                    <button type="button" class="fm-inline-ad-view" aria-label="View details for ${esc(p.name)}">
-                      <span class="fm-inline-ad-orbit">
-                        ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}
-                        <span class="fm-inline-ad-fallback" ${p.image ? "hidden" : ""}>${p.icon}</span>
-                      </span>
-                      <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>${esc(ad.group)}</em></span>
-                    </button>
-                    <button type="button" class="fm-inline-ad-add">Add to Bag</button>
-                  </article>`).join("")}
-              </div>
-            </div>`;
+          const chunks = [];
+          for (let i=0;i<ad.items.length;i+=4) chunks.push(ad.items.slice(i,i+4));
+          return chunks.map((items,chunkIndex) => {
+            const title = chunkIndex ? `${ad.group} • More picks ${chunkIndex+1}` : ad.group;
+            return `
+              <div class="fm-inline-ad-department ${palette}">
+                <div class="fm-inline-ad-department-title">${esc(title)}</div>
+                <div class="fm-inline-ad-track" tabindex="0" aria-label="${esc(title)} products">
+                  ${items.map(p=>`
+                    <article class="fm-inline-ad-item" data-ad-index="${campaignProducts.indexOf(p)}">
+                      <button type="button" class="fm-inline-ad-view" aria-label="View details for ${esc(p.name)}">
+                        <span class="fm-inline-ad-orbit">
+                          ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}
+                          <span class="fm-inline-ad-fallback" ${p.image ? "hidden" : ""}>${p.icon}</span>
+                        </span>
+                        <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>${esc(ad.group)}</em></span>
+                      </button>
+                      <button type="button" class="fm-inline-ad-add">Add to Bag</button>
+                    </article>`).join("")}
+                </div>
+              </div>`;
+          }).join("");
         }).join("")}
         </div>
-        <div class="fm-inline-ad-foot"><span>DAILY + PUBLIC-HOLIDAY SHOWCASE</span><span>Swipe or drag left and right to explore</span></div>
+        <div class="fm-inline-ad-foot"><span>MONDAY–SUNDAY DAILY SHOWCASE</span><span>Swipe or drag left and right to explore</span></div>
       </section>`;
   }
 
