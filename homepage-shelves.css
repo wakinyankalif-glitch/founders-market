@@ -1047,3 +1047,46 @@
 }
 /* The document itself remains vertically scrollable; each product row scrolls sideways. */
 html, body { overflow-x: clip; }
+
+
+/* ENLARGE PRODUCT CARDS AND IMAGE AREA BELOW BANNERS */
+.promo-section > .promo-products > .product-card {
+  grid-template-columns: 145px minmax(0, 1fr) !important;
+  flex-basis: 330px !important;
+  width: 330px !important;
+  min-width: 330px !important;
+  max-width: 330px !important;
+  min-height: 178px !important;
+}
+.promo-section > .promo-products > .product-card .product-image {
+  width: 145px !important;
+  min-width: 145px !important;
+  height: 178px !important;
+  min-height: 178px !important;
+  max-height: 178px !important;
+  padding: 7px !important;
+}
+.promo-section > .promo-products > .product-card .product-image img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+@media (max-width: 700px) {
+  .promo-section > .promo-products > .product-card {
+    grid-template-columns: 135px minmax(0, 1fr) !important;
+    flex-basis: 310px !important;
+    width: 310px !important;
+    min-width: 310px !important;
+    max-width: 310px !important;
+    min-height: 170px !important;
+  }
+  .promo-section > .promo-products > .product-card .product-image {
+    width: 135px !important;
+    min-width: 135px !important;
+    height: 170px !important;
+    min-height: 170px !important;
+    max-height: 170px !important;
+  }
+}
