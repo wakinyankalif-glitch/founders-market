@@ -273,16 +273,22 @@ marketplaceStyle.textContent = `
     margin:0 0 7px;
   }
 
-  .fm-related-view {
-    width:100%;
-    padding:7px;
-    font-size:12px;
-    border:1px solid #a47b2c;
-    border-radius:8px;
-    background:#fff;
-    color:#111827;
-    font-weight:700;
-    cursor:pointer;
+  .fm-related-intro { margin:0 0 12px; color:#687386; font-size:13px; line-height:1.5; }
+  .fm-related-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .fm-related-card { display:flex; flex-direction:column; min-width:0; border:1px solid #e5e7eb; border-radius:11px; padding:9px; background:#fff; }
+  .fm-related-card img { height:105px; flex:0 0 105px; }
+  .fm-related-card h4 { min-height:31px; margin:8px 0 5px; }
+  .fm-related-description { flex:1 1 auto; color:#687386 !important; font-size:11px !important; font-weight:400 !important; line-height:1.45; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .fm-related-card .fm-related-price { margin:5px 0 8px; color:#98702d; font-weight:800; }
+  .fm-related-actions { display:grid; grid-template-columns:1fr; gap:6px; margin-top:auto; }
+  .fm-related-view, .fm-related-add { width:100%; min-height:34px; padding:7px 6px; font-size:11px; border:1px solid #a47b2c; border-radius:8px; background:#fff; color:#111827; font-weight:700; cursor:pointer; }
+  .fm-related-add { background:#111d31; border-color:#111d31; color:#fff; }
+  .fm-related-add.is-added { background:#236344; border-color:#236344; }
+  @media(max-width:420px) {
+    .fm-related-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+    .fm-related-card { padding:7px; }
+    .fm-related-card img { height:88px; flex-basis:88px; }
+    .fm-related-description { font-size:10px !important; }
   }
   @media(max-width:650px) {
     #productDetailsViewer {
@@ -386,12 +392,18 @@ function openProductDetails(productId) {
   const name = product["Fashion"] || "Product";
   const description = product.description ||
     "Contact us for more information about this product.";
-const relatedProducts = allProducts
-  .filter(p =>
-    String(p.category_id) === String(product.category_id) &&
-    String(p["Founders Sample Products"]) !== String(productId)
-  )
-  .slice(0, 4);
+const eligibleRelated = allProducts.filter(p =>
+    String(p["Founders Sample Products"]) !== String(productId) &&
+    String(p.Active || "").toLowerCase() === "active" &&
+    p.image_url
+  );
+  const sameCategory = eligibleRelated.filter(p =>
+    String(p.category_id) === String(product.category_id)
+  );
+  const otherCategories = eligibleRelated.filter(p =>
+    String(p.category_id) !== String(product.category_id)
+  );
+  const relatedProducts = [...sameCategory, ...otherCategories].slice(0, 10);
 
   const price = supplierOrder
     ? "Price on request"
@@ -430,24 +442,28 @@ const relatedProducts = allProducts
 
 
 
-  <h3>You may also like</h3>
+  <h3>You May Also Like</h3>
+  <p class="fm-related-intro">Explore more finds from across THE FOUNDERS MARKET before you place your order.</p>
   <div class="fm-related-grid">
-    ${relatedProducts.map(item => `
-      <article class="fm-related-card">
-        <img
-          src="${escapeHTML(item.image_url || "")}"
-          alt="${escapeHTML(item["Fashion"] || "Product")}"
-        >
-        <h4>${escapeHTML(item["Fashion"] || "Product")}</h4>
-        <p>${formatUGX(item.price_ugx)}</p>
-        <button
-          class="view-details fm-related-view"
-          data-product-id="${escapeHTML(item["Founders Sample Products"])}"
-        >
-          View Product
-        </button>
-      </article>
-    `).join("")}
+    ${relatedProducts.map(item => {
+      const itemId = escapeHTML(item["Founders Sample Products"]);
+      const itemName = escapeHTML(item["Fashion"] || "Product");
+      const itemDescription = escapeHTML(item.description || "Contact us for more information about this product.");
+      const itemSupplier = item.fulfillment_type === "supplier_order";
+      return `
+        <article class="fm-related-card">
+          <img src="${escapeHTML(item.image_url || "")}" alt="${itemName}" loading="lazy">
+          <h4>${itemName}</h4>
+          <p class="fm-related-description">${itemDescription}</p>
+          <p class="fm-related-price">${itemSupplier ? "Price on request" : formatUGX(item.price_ugx)}</p>
+          <div class="fm-related-actions">
+            <button type="button" class="fm-related-view" data-product-id="${itemId}">View Product</button>
+            <button type="button" class="fm-related-add" data-product-id="${itemId}" data-supplier="${itemSupplier}">
+              ${itemSupplier ? "Request Quote" : "Add to Cart"}
+            </button>
+          </div>
+        </article>`;
+    }).join("")}
   </div>
 </div>
   
@@ -490,9 +506,22 @@ const relatedProducts = allProducts
 }
 detailsContent.addEventListener("click", event => {
   const relatedButton = event.target.closest(".fm-related-view");
+  const addButton = event.target.closest(".fm-related-add");
 
   if (relatedButton) {
     openProductDetails(relatedButton.dataset.productId);
+    return;
+  }
+
+  if (addButton) {
+    const relatedId = addButton.dataset.productId;
+    if (addButton.dataset.supplier === "true") {
+      requestSupplierQuote(relatedId);
+    } else {
+      addToCart(relatedId, false);
+      addButton.textContent = "Added to Bag ✓";
+      addButton.classList.add("is-added");
+    }
   }
 });
 function closeProductDetails() {
@@ -744,7 +773,7 @@ function saveCart() {
 // ADD PRODUCTS TO CART
 // ------------------------------------------------------
 
-function addToCart(productId) {
+function addToCart(productId, openCartPanel = true) {
   const product = allProducts.find(
     item => String(item["Founders Sample Products"]) === String(productId)
   );
@@ -764,7 +793,7 @@ function addToCart(productId) {
   saveCart();
   renderCart();
 
-  cartPanel?.classList.remove("hidden");
+  if (openCartPanel) cartPanel?.classList.remove("hidden");
 }
 
 // ------------------------------------------------------
