@@ -1530,3 +1530,19 @@ section.hero.founders-world{
 .hero.founders-world .hero-content h1{color:#172238!important}
 .hero.founders-world .hero-content .hero-description{color:#364152!important}
 .hero.founders-world .hero-content .hero-slogan{color:#9b742e!important}
+
+
+/* REMOVE THE BLACK HOLDER BEHIND THE HERO LOGO COMPLETELY */
+.hero.founders-world .hero-brand-lockup{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+.hero.founders-world .hero-brand-logo{
+  background:transparent!important;
+  box-shadow:none!important;
+}
