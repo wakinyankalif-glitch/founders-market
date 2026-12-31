@@ -353,12 +353,12 @@ const previews = [...previewProducts, ...previewProducts];
 
   // IN-FLOW ADVERTISING: independent products, filtered against the live catalogue.
   const campaignProducts = [
-    {name:"Mesh Office Chair", match:["mesh office chair","office chair"], price:189000, icon:"🪑", desc:"Adjustable-height seating with lumbar support for a more comfortable workspace."},
-    {name:"16-inch Oscillating Fan", match:["16 inch fan","16-inch fan","stand fan"], price:99000, icon:"🌀", desc:"Three-speed cooling with oscillation for everyday comfort."},
-    {name:"Portable Bluetooth Speaker", match:["portable bluetooth speaker","bluetooth speaker"], price:65000, icon:"🔊", desc:"Compact wireless sound for music at home or on the move."},
-    {name:"Wireless Over-Ear Headphones", match:["wireless over ear headphones","over ear headphones"], price:45000, icon:"🎧", desc:"Comfortable wireless listening with up to 30 hours of battery life."},
-    {name:"24-inch Travel Suitcase", match:["24 inch suitcase","24-inch suitcase","suitcase with wheels"], price:160000, icon:"🧳", desc:"A wheeled travel case for weekend trips and longer journeys."},
-    {name:"5-Piece Stainless Cookware Set", match:["stainless steel cookware set","cookware set"], price:145000, icon:"🍳", desc:"Five practical stainless-steel pots with lids for everyday cooking."}
+    {name:"Mesh Office Chair", image:"https://gracepalacefurniture.com/cdn/shop/products/VN-H03.webp?v=1673078646&width=1024", match:["mesh office chair","office chair"], price:189000, icon:"🪑", desc:"Adjustable-height seating with lumbar support for a more comfortable workspace."},
+    {name:"16-inch Oscillating Fan", image:"https://www.ramtons.com/media/catalog/product/r/m/rm-668-1-w.jpg", match:["16 inch fan","16-inch fan","stand fan"], price:99000, icon:"🌀", desc:"Three-speed cooling with oscillation for everyday comfort."},
+    {name:"Portable Bluetooth Speaker", image:"https://i5.walmartimages.com/seo/Portable-Bluetooth-Speakers-Bluetooth-5-0-IPX6-Waterproof-Speaker-Subwoofer-360-Stereo-Sound-TWS-Dual-Pairing-Speakers-Bluetooth-Wireless-iPhone-Sams_6c96813b-58be-4802-b3e8-b4a129ac5cc1.4b2a218863653a1745bf6f99bd782e36.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768", match:["portable bluetooth speaker","bluetooth speaker"], price:65000, icon:"🔊", desc:"Compact wireless sound for music at home or on the move."},
+    {name:"Wireless Over-Ear Headphones", image:"https://listiq.in/assets/white-bg-headphone-B5exBBAy.jpg", match:["wireless over ear headphones","over ear headphones"], price:45000, icon:"🎧", desc:"Comfortable wireless listening with up to 30 hours of battery life."},
+    {name:"24-inch Travel Suitcase", image:"https://i5.walmartimages.com/seo/24-Hardshell-Luggage-Lightweight-Expandable-Spinner-Suitcase-with-TSA-Lock-Travel-in-Style-and-Security-Black_b5cd0eb5-b9d5-42bd-b01a-f58c77cd676b.afd5150c189a9d2dfd2960962609d192.jpeg", match:["24 inch suitcase","24-inch suitcase","suitcase with wheels"], price:160000, icon:"🧳", desc:"A wheeled travel case for weekend trips and longer journeys."},
+    {name:"5-Piece Stainless Cookware Set", image:"https://www.lidl.nl/assets/gcp6abb474c7ed445e1bdc57dd1c416678e.jpg", match:["stainless steel cookware set","cookware set"], price:145000, icon:"🍳", desc:"Five practical stainless-steel pots with lids for everyday cooking."}
   ];
   const weekdayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const campaignDay = new Date().getDay();
@@ -390,7 +390,7 @@ const previews = [...previewProducts, ...previewProducts];
         <div class="fm-inline-ad-track" tabindex="0">
           ${repeated.map(p=>`
             <a class="fm-inline-ad-item" href="https://www.chinatownuganda.com/" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(p.name)} market reference">
-              <span class="fm-inline-ad-orbit"><span>${p.icon}</span></span>
+              <span class="fm-inline-ad-orbit"><img src="${esc(p.image)}" alt="" loading="lazy"><span class="fm-inline-ad-fallback">${p.icon}</span></span>
               <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>Market reference · Check availability ↗</em></span>
             </a>`).join("")}
         </div>
