@@ -1429,3 +1429,25 @@ body{background:#f5f6f8}
   clip-path:circle(50% at 50% 50%)!important;background:transparent!important;box-shadow:none!important;
 }
 @media(max-width:800px){.hero.founders-world .hero-brand-lockup{width:clamp(145px,46vw,195px)!important;height:clamp(145px,46vw,195px)!important}}
+
+
+/* REMOVE THE LARGE RECTANGULAR HERO PANEL; KEEP THE SMALL LOGO CIRCLE */
+.hero.founders-world{
+  background:transparent!important;
+  color:#172238!important;
+  box-shadow:none!important;
+}
+.hero.founders-world::before,
+.hero.founders-world::after{
+  content:none!important;
+  display:none!important;
+}
+.hero.founders-world .hero-content h1{
+  color:#172238!important;
+}
+.hero.founders-world .hero-content .hero-description{
+  color:#364152!important;
+}
+.hero.founders-world .hero-content .hero-slogan{
+  color:#9b742e!important;
+}
