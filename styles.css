@@ -757,3 +757,25 @@ select:focus-visible {
   outline-offset: 3px;
 }
 
+
+
+/* OFFICIAL FOUNDERS MARKET LOGO */
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 48px;
+  max-width: min(220px, 42vw);
+  object-fit: contain;
+}
+
+@media (max-width: 520px) {
+  .brand-logo {
+    height: 42px;
+    max-width: 48vw;
+  }
+}
+
+.site-footer .brand-logo {
+  height: 54px;
+  max-width: 240px;
+}
