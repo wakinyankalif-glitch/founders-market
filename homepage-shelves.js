@@ -192,27 +192,27 @@ const previews = [...previewProducts, ...previewProducts];
         </div>
       </div>
     ` : ""}
-    ${visible.map((shelf, i) => bannerStyles[shelf.title]
-      ? categoryBanner(shelf)
-      : `
-        <section class="product-shelf">
-          <div class="shelf-heading">
-            <div>
-              <span class="shelf-kicker">FOUNDERS COLLECTION</span>
-              <h3>${esc(shelf.title)}</h3>
-              <p>${esc(shelf.subtitle)}</p>
+    ${visible.map((shelf, i) => {
+      const shelfMarkup = bannerStyles[shelf.title]
+        ? categoryBanner(shelf)
+        : `
+          <section class="product-shelf">
+            <div class="shelf-heading">
+              <div>
+                <span class="shelf-kicker">FOUNDERS COLLECTION</span>
+                <h3>${esc(shelf.title)}</h3>
+                <p>${esc(shelf.subtitle)}</p>
+              </div>
+              <button class="shelf-explore" data-shelf-category="${esc(shelf.id)}">
+                Explore all <span>→</span>
+              </button>
             </div>
-            <button class="shelf-explore"
-              data-shelf-category="${esc(shelf.id)}">
-              Explore all <span>→</span>
-            </button>
-          </div>
-          <div class="shelf-track" id="fm-shelf-${i}">
-            ${shelf.products.map(card).join("")}
-          </div>
-        </section>
-      `
-    ).join("")}
+            <div class="shelf-track" id="fm-shelf-${i}">
+              ${shelf.products.map(card).join("")}
+            </div>
+          </section>`;
+      return shelfMarkup + ((i + 1) % 2 === 0 ? campaignStrip(i) : "");
+    }).join("")}
   `;
 
   // Auto-move product cards below each banner; customers can still swipe/drag horizontally.
@@ -351,102 +351,51 @@ const previews = [...previewProducts, ...previewProducts];
     }
   });
 
-  // DAILY + PUBLIC-HOLIDAY ADS: use live active catalogue products and prices.
-  const adRoot = document.createElement("section");
-  adRoot.id = "fmMarketAds";
-  adRoot.className = "fm-market-ads";
-  adRoot.setAttribute("aria-label", "Daily deals and public holiday offers");
-  shelvesEl.parentNode.insertBefore(adRoot, shelvesEl);
-  const adDays = [
-    {name:"Sunday",short:"SUN",note:"Sunday Specials"},
-    {name:"Monday",short:"MON",note:"Monday Market Finds"},
-    {name:"Tuesday",short:"TUE",note:"Tuesday Deals"},
-    {name:"Wednesday",short:"WED",note:"Midweek Offers"},
-    {name:"Thursday",short:"THU",note:"Thursday Picks"},
-    {name:"Friday",short:"FRI",note:"Friday Favourites"},
-    {name:"Saturday",short:"SAT",note:"Weekend Deals"}
+  // IN-FLOW ADVERTISING: independent products, filtered against the live catalogue.
+  const campaignProducts = [
+    {name:"Mesh Office Chair", match:["mesh office chair","office chair"], price:189000, icon:"🪑", desc:"Adjustable-height seating with lumbar support for a more comfortable workspace."},
+    {name:"16-inch Oscillating Fan", match:["16 inch fan","16-inch fan","stand fan"], price:99000, icon:"🌀", desc:"Three-speed cooling with oscillation for everyday comfort."},
+    {name:"Portable Bluetooth Speaker", match:["portable bluetooth speaker","bluetooth speaker"], price:65000, icon:"🔊", desc:"Compact wireless sound for music at home or on the move."},
+    {name:"Wireless Over-Ear Headphones", match:["wireless over ear headphones","over ear headphones"], price:45000, icon:"🎧", desc:"Comfortable wireless listening with up to 30 hours of battery life."},
+    {name:"24-inch Travel Suitcase", match:["24 inch suitcase","24-inch suitcase","suitcase with wheels"], price:160000, icon:"🧳", desc:"A wheeled travel case for weekend trips and longer journeys."},
+    {name:"5-Piece Stainless Cookware Set", match:["stainless steel cookware set","cookware set"], price:145000, icon:"🍳", desc:"Five practical stainless-steel pots with lids for everyday cooking."}
   ];
-  let selectedAdDay = new Date().getDay();
-
-  function adProductsForDay(dayIndex) {
-    const pool = allProducts.filter(p =>
-      String(p.Active || "").toLowerCase() === "active" && p.image_url &&
-      (activeCategory === "All" || String(p.category_id) === String(activeCategory))
-    );
-    if (!pool.length) return [];
-    const offset = (dayIndex * 7) % pool.length;
-    return pool.slice(offset).concat(pool.slice(0, offset)).slice(0, 8);
+  const weekdayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const campaignDay = new Date().getDay();
+  const campaignName = weekdayNames[campaignDay];
+  const normalizeAdName = value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  function campaignIsNew(item) {
+    const liveNames = allProducts.map(p => normalizeAdName(p["Fashion"]));
+    const adName = normalizeAdName(item.name);
+    return !liveNames.some(name => name && (
+      name === adName ||
+      item.match.some(term => name.includes(normalizeAdName(term)) || normalizeAdName(term).includes(name))
+    ));
   }
-
-  function adProductCard(p, holiday) {
-    const id = esc(p["Founders Sample Products"]);
-    const name = esc(p["Fashion"] || "Product");
-    const price = Number(p.price_ugx || 0);
-    const promo = Number(p.promo_price_ugx || p.sale_price_ugx || 0);
-    const discounted = holiday && price > 0 && promo > 0 && promo < price;
-    const supplier = p.fulfillment_type === "supplier_order";
+  function campaignStrip(seed) {
+    const available = campaignProducts.filter(campaignIsNew);
+    if (!available.length) return "";
+    const offset = (campaignDay + Math.floor(seed / 2)) % available.length;
+    const ordered = available.slice(offset).concat(available.slice(0,offset));
+    const featured = ordered.slice(0,4);
+    const repeated = [...featured,...featured];
     return `
-      <article class="fm-ad-card">
-        <button class="fm-ad-image" type="button" data-ad-details="${id}" aria-label="View ${name}">
-          <img src="${esc(p.image_url)}" alt="${name}" loading="lazy">
-        </button>
-        <div class="fm-ad-copy">
-          <span class="fm-ad-tag">${holiday ? "PUBLIC HOLIDAY OFFER" : "DAILY MARKET FIND"}</span>
-          <h4>${name}</h4>
-          <p>${esc(p.description || "Discover this product at THE FOUNDERS MARKET.")}</p>
-          <div class="fm-ad-prices">
-            ${supplier ? "<strong>Price on request</strong>" : discounted
-              ? `<del>UGX ${price.toLocaleString("en-US")}</del><strong>UGX ${promo.toLocaleString("en-US")}</strong><small>${Math.round((1-promo/price)*100)}% OFF</small>`
-              : `<strong>UGX ${price.toLocaleString("en-US")}</strong>`}
-          </div>
-          <div class="fm-ad-actions">
-            <button type="button" class="fm-ad-details" data-ad-details="${id}">View details</button>
-            <button type="button" class="fm-ad-add" data-ad-add="${id}">${supplier ? "Request quote" : "Add to cart"}</button>
-          </div>
+      <section class="fm-inline-ad" aria-label="Daily featured advertisements">
+        <div class="fm-inline-ad-head">
+          <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • ${campaignName.toUpperCase()}</span>
+          <strong>${campaignName} discoveries</strong>
+          <small>Fresh finds • Market reference prices</small></div>
+          <span class="fm-inline-ad-mark">✦</span>
         </div>
-      </article>`;
-  }
-
-  function renderAdCampaigns() {
-    const todayProducts = adProductsForDay(selectedAdDay);
-    const days = adDays.map((day,index) => {
-      const sample = adProductsForDay(index)[0];
-      return `<button type="button" class="fm-ad-day ${index===selectedAdDay?"is-active":""}" data-ad-day="${index}" aria-pressed="${index===selectedAdDay}">
-        <span class="fm-ad-day-image">${sample ? `<img src="${esc(sample.image_url)}" alt="" loading="lazy">` : "✦"}</span><strong>${day.short}</strong></button>`;
-    }).join("");
-    const holidayProducts = allProducts.filter(p => {
-      const price=Number(p.price_ugx||0), promo=Number(p.promo_price_ugx||p.sale_price_ugx||0);
-      return String(p.Active||"").toLowerCase()==="active" && p.image_url && price>0 && promo>0 && promo<price &&
-        (activeCategory==="All" || String(p.category_id)===String(activeCategory));
-    }).slice(0,8);
-    adRoot.innerHTML = `
-      <section class="fm-daily-panel">
-        <div class="fm-ad-heading"><div><span>THE FOUNDERS MARKET</span><h2>Daily Market Deals</h2><p>Fresh finds across the marketplace, every day.</p></div><span class="fm-ad-sparkle">✦</span></div>
-        <div class="fm-ad-days" aria-label="Choose a day">${days}</div>
-        <div class="fm-ad-heading fm-ad-subheading"><div><span>${adDays[selectedAdDay].name.toUpperCase()}</span><h3>${adDays[selectedAdDay].note}</h3></div></div>
-        <div class="fm-ad-products">${todayProducts.length ? todayProducts.map(p=>adProductCard(p,false)).join("") : '<p class="fm-ad-empty">No active products with images in this category yet.</p>'}</div>
-      </section>
-      ${holidayProducts.length ? `
-        <section class="fm-holiday-panel"><div class="fm-ad-heading"><div><span>LIMITED-TIME CELEBRATIONS</span><h2>Public Holiday Savings</h2><p>Reduced prices appear only when a lower Founders Market promotional price is set.</p></div><span class="fm-holiday-mark">SALE</span></div>
-        <div class="fm-ad-products">${holidayProducts.map(p=>adProductCard(p,true)).join("")}</div></section>`
-        : `<section class="fm-holiday-teaser"><span>✦ PUBLIC HOLIDAY CAMPAIGNS</span><strong>Special holiday savings are coming.</strong><p>Discounted products will appear here once their Founders Market sale prices are confirmed.</p></section>`}
-    `;
-    if (!adRoot.dataset.eventsReady) {
-      adRoot.addEventListener("click",event=>{
-        const day=event.target.closest("[data-ad-day]");
-        const details=event.target.closest("[data-ad-details]");
-        const add=event.target.closest("[data-ad-add]");
-        if(day){selectedAdDay=Number(day.dataset.adDay);renderAdCampaigns();return;}
-        if(details){openProductDetails(details.dataset.adDetails);return;}
-        if(add){
-          const id=add.dataset.adAdd;
-          const product=allProducts.find(p=>String(p["Founders Sample Products"])===String(id));
-          if(product?.fulfillment_type==="supplier_order") requestSupplierQuote(id);
-          else openProductDetails(id);
-        }
-      });
-      adRoot.dataset.eventsReady="true";
-    }
+        <div class="fm-inline-ad-track" tabindex="0">
+          ${repeated.map(p=>`
+            <a class="fm-inline-ad-item" href="https://www.chinatownuganda.com/" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(p.name)} market reference">
+              <span class="fm-inline-ad-orbit"><span>${p.icon}</span></span>
+              <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>Market reference · Check availability ↗</em></span>
+            </a>`).join("")}
+        </div>
+        <div class="fm-inline-ad-foot"><span>ADVERTISED MARKET REFERENCES</span><span>Swipe to explore →</span></div>
+      </section>`;
   }
 
   // Render once if product data arrived before this script initialized.
