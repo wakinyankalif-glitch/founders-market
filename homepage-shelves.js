@@ -352,24 +352,24 @@ const previews = [...previewProducts, ...previewProducts];
 
   // IN-FLOW ADVERTISING: independent products, filtered against the live catalogue.
   const campaignProducts = [
-    {id:"solar-lamp-pair",name:"Oraimo SmartLamp Solar (2 Pack)",image:"",match:["oraimo smartlamp solar"],price:35000,icon:"☀️",desc:"Two solar-powered lamps with two lighting modes for everyday home lighting.",group:"Electrical Appliances",source:"Oraimo Uganda"},
-    {id:"electric-hotplate",name:"Oraimo FlexiCooker Electric Hot Plate",image:"",match:["oraimo flexicooker"],price:130000,icon:"🍳",desc:"A 2200W electric ceramic hot plate for convenient everyday cooking.",group:"Electrical Appliances",source:"Oraimo Uganda"},
-    {id:"hair-trimmer",name:"Oraimo SmartTrimmer 2 Pro",image:"",match:["oraimo smarttrimmer"],price:48000,icon:"✂️",desc:"Rechargeable grooming trimmer with adjustable blade head and cordless use.",group:"Personal Care",source:"Oraimo Uganda"},
+    {id:"solar-lamp-pair",name:"Oraimo SmartLamp Solar (2 Pack)",image:"https://cdn-img.oraimo.com/fit-in/600x600/NG/product/2024/10/22/OSL-201A-A1.png",match:["oraimo smartlamp solar"],price:35000,icon:"☀️",desc:"Two solar-powered lamps with two lighting modes for everyday home lighting.",group:"Electrical Appliances",source:"Oraimo Uganda"},
+    {id:"electric-hotplate",name:"Oraimo FlexiCooker Electric Hot Plate",image:"https://cdn-img.oraimo.com/fit-in/600x600/KE/product/2025/05/07/oraimo-Flexi-Cooker-OCS-201A.png",match:["oraimo flexicooker"],price:130000,icon:"🍳",desc:"A 2200W electric ceramic hot plate for convenient everyday cooking.",group:"Electrical Appliances",source:"Oraimo Uganda"},
+    {id:"hair-trimmer",name:"Oraimo SmartTrimmer 2 Pro",image:"https://us.oraimo.com/cdn/shop/files/61BKrBXVxcL._SL1080_5aa884e9-16db-4195-8963-4cda95d71c68.jpg?v=1770782205",match:["oraimo smarttrimmer"],price:48000,icon:"✂️",desc:"Rechargeable grooming trimmer with adjustable blade head and cordless use.",group:"Personal Care",source:"Oraimo Uganda"},
     {id:"dry-iron",name:"Pixel 1000W Dry Flat Iron",image:"",match:["pixel dry flat iron"],price:26500,icon:"👔",desc:"A compact fast-heating dry iron for everyday clothes care.",group:"Electrical Appliances",source:"Jumia Uganda"},
     {id:"digital-food-scale",name:"CYFAZA Digital Kitchen Scale 10kg",image:"",match:["cyfaza digital food scale"],price:22299,icon:"⚖️",desc:"Digital kitchen scale for weighing ingredients while cooking and baking.",group:"Kitchen & Dining",source:"Jumia Uganda"},
-    {id:"blender-cup",name:"Oraimo SmartBlender Cup 1L",image:"",match:["oraimo smartblender cup"],price:99000,icon:"🥤",desc:"Portable 1-litre blender cup for smoothies and drinks on the go.",group:"Electrical Appliances",source:"Oraimo Uganda"},
-    {id:"roch-kettle",name:"Roch 2L Electric Kettle",image:"",match:["roch 2 litres fast boiling percolator"],price:15900,icon:"🫖",desc:"Two-litre electric kettle for boiling water at home or in the office.",group:"Electrical Appliances",source:"Jumia Uganda"},
-    {id:"pixel-blender",name:"Pixel 1.5L Blender with Grinder",image:"",match:["pixel 1.5 liters blender"],price:47700,icon:"🥤",desc:"Kitchen blender set with a 1.5-litre jar and grinder attachment.",group:"Electrical Appliances",source:"Jumia Uganda"},
-    {id:"hisense-microwave",name:"Hisense 20L Microwave Oven",image:"",match:["hisense 20 liters microwave"],price:226800,icon:"🍲",desc:"20-litre microwave oven for reheating and everyday kitchen use.",group:"Electrical Appliances",source:"Jumia Uganda"},
-    {id:"marado-kettle",name:"Marado 2.3L Electric Kettle",image:"",match:["marado electric kettle"],price:24400,icon:"🫖",desc:"Electric kettle with a 2.3-litre capacity for everyday hot drinks.",group:"Electrical Appliances",source:"Jumia Uganda"},
-    {id:"mosquito-net",name:"David Four-Stand Mosquito Net",image:"",match:["david ultimate protection cozy mosquito net"],price:34000,icon:"🛏️",desc:"Bed mosquito net supplied with four supporting stands.",group:"Home & Bedding",source:"Jumia Uganda"},
-    {id:"roch-smart-tv",name:"Roch 32-inch Smart Android TV",image:"",match:["roch 32 inch smart android"],price:349000,icon:"📺",desc:"32-inch smart television listing with Android smart-TV features.",group:"TVs & Electronics",source:"Jumia Uganda"},
+    {id:"blender-cup",name:"Oraimo SmartBlender Cup 1L",image:"https://cdn-img.oraimo.com/tinymce/images/392a4370e9c85bec9011ae088054c2c36745a621c5ca9.jpg",match:["oraimo smartblender cup"],price:99000,icon:"🥤",desc:"Portable 1-litre blender cup for smoothies and drinks on the go.",group:"Electrical Appliances",source:"Oraimo Uganda"},
+    {id:"roch-kettle",name:"Roch 2L Electric Kettle",image:"https://www.ourmarket24.com/images/detailed/7/3_d8q2-mb.jpg",match:["roch 2 litres fast boiling percolator"],price:15900,icon:"🫖",desc:"Two-litre electric kettle for boiling water at home or in the office.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"pixel-blender",name:"Pixel 1.5L Blender with Grinder",image:"https://m2.dantty.com/images/products/Dantty-67891ea0e3770.webp",match:["pixel 1.5 liters blender"],price:47700,icon:"🥤",desc:"Kitchen blender set with a 1.5-litre jar and grinder attachment.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"hisense-microwave",name:"Hisense 20L Microwave Oven",image:"https://newworld.co.za/cdn/shop/files/H20MOWS10.jpg?v=1715116892",match:["hisense 20 liters microwave"],price:226800,icon:"🍲",desc:"20-litre microwave oven for reheating and everyday kitchen use.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"marado-kettle",name:"Marado 2.3L Electric Kettle",image:"https://moonkuwait.com/cdn/shop/files/marado-electric-heat-jug-kettle-2-3l-ma-2323-pinoyhyper-1.jpg?v=1738867558",match:["marado electric kettle"],price:24400,icon:"🫖",desc:"Electric kettle with a 2.3-litre capacity for everyday hot drinks.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"mosquito-net",name:"David Four-Stand Mosquito Net",image:"https://img.kilimall.com/c/obs/seller/100012047/goods_image/260227213843_4ac16dcad25033e872c38b487b82467a.jpeg",match:["david ultimate protection cozy mosquito net"],price:34000,icon:"🛏️",desc:"Bed mosquito net supplied with four supporting stands.",group:"Home & Bedding",source:"Jumia Uganda"},
+    {id:"roch-smart-tv",name:"Roch 32-inch Smart Android TV",image:"https://noblesmartgh.com/wp-content/uploads/2022/07/3.jpg",match:["roch 32 inch smart android"],price:349000,icon:"📺",desc:"32-inch smart television listing with Android smart-TV features.",group:"TVs & Electronics",source:"Jumia Uganda"},
     {id:"water-jug-set",name:"Tankoo Water Jug Set with 4 Cups",image:"",match:["tankoo large melamine water jug set"],price:11200,icon:"🥛",desc:"Reusable serving jug set supplied with four matching cups.",group:"Kitchen & Dining",source:"Jumia Uganda"},
     {id:"coffee-cups",name:"Happy Home 6-Piece Coffee Cups",image:"",match:["happy home 6set modern colored coffee cups"],price:8800,icon:"☕",desc:"Six-piece coloured coffee cup set for home serving.",group:"Kitchen & Dining",source:"Jumia Uganda"},
-    {id:"couple-watches",name:"Couple Silicone-Band Watches Set",image:"",match:["couple watches casual silicone band"],price:21074,icon:"⌚",desc:"Matching casual quartz watches with silicone bands.",group:"Fashion & Accessories",source:"Jumia Uganda"},
+    {id:"couple-watches",name:"Couple Silicone-Band Watches Set",image:"https://i.ebayimg.com/images/g/43AAAeSwqNdpVByj/s-l1600.jpg",match:["couple watches casual silicone band"],price:21074,icon:"⌚",desc:"Matching casual quartz watches with silicone bands.",group:"Fashion & Accessories",source:"Jumia Uganda"},
     {id:"usb-flash",name:"128GB USB Flash Drive with OTG Adapter",image:"",match:["gueeton 128gb usb flash drive"],price:20700,icon:"💾",desc:"128GB USB storage listing with a three-in-one OTG adapter.",group:"TVs & Electronics",source:"Jumia Uganda"},
     {id:"bedsheets",name:"Grace Foam 5×6 Bedsheet Set",image:"",match:["grace foam 5 6 cotton urban design bedsheets"],price:25000,icon:"🛌",desc:"Cotton-look 5×6 bedsheet set supplied with two pillowcases.",group:"Home & Bedding",source:"Jumia Uganda"},
-    {id:"midea-steam-iron",name:"Midea 2000–2400W Steam Iron",image:"",match:["midea steam iron 2000"],price:89000,icon:"👕",desc:"Steam iron listed with a 2000–2400W power range.",group:"Electrical Appliances",source:"Jumia Uganda"},
+    {id:"midea-steam-iron",name:"Midea 2000–2400W Steam Iron",image:"https://sociam.ci/gestion/products/e8758cf0-63b0-4d8b-b042-bc17723c3661.jpg",match:["midea steam iron 2000"],price:89000,icon:"👕",desc:"Steam iron listed with a 2000–2400W power range.",group:"Electrical Appliances",source:"Jumia Uganda"},
     {id:"roch-digital-tv",name:"Roch 32-inch HD Digital TV",image:"",match:["roch 32 inch hd digital satellite"],price:265000,icon:"📺",desc:"32-inch HD digital television listing.",group:"TVs & Electronics",source:"Jumia Uganda"},
     {id:"tankoo-jug",name:"Tankoo 1.7L Jug with 4 Cups",image:"",match:["tankoo 1.7l clear melamine water jug"],price:11800,icon:"🍹",desc:"1.7-litre clear serving jug set with four cups.",group:"Kitchen & Dining",source:"Jumia Uganda"},
     {id:"stabex-gas-set",name:"Stabex 6kg Gas Full Set",image:"",match:["stabex gas full set 6 kg"],price:121600,icon:"🔥",desc:"6kg gas starter set listing; delivery coverage and included fittings require confirmation.",group:"Gas & Cooking",source:"Jumia Uganda"}
@@ -429,7 +429,7 @@ const previews = [...previewProducts, ...previewProducts];
       <div class="fm-campaign-detail-shell">
         <button type="button" class="fm-campaign-close" aria-label="Close details">×</button>
         <article class="fm-campaign-detail">
-          <div class="fm-campaign-detail-image"><div class="fm-campaign-detail-icon" role="img" aria-label="${esc(product.name)}">${product.icon}</div></div>
+          <div class="fm-campaign-detail-image">${product.image ? `<img src="${esc(product.image)}" alt="${esc(product.name)}" loading="lazy">` : `<div class="fm-campaign-detail-icon" role="img" aria-label="${esc(product.name)}">${product.icon}</div>`}</div>
           <div class="fm-campaign-detail-copy">
             <span class="fm-campaign-detail-kicker">THE FOUNDERS MARKET • ADVERTISED FIND</span>
             <h2>${esc(product.name)}</h2>
@@ -448,7 +448,7 @@ const previews = [...previewProducts, ...previewProducts];
               <div class="fm-campaign-more-grid">
                 ${items.map(({item,itemIndex}) => `
                   <article class="fm-campaign-more-card">
-                    <div class="fm-campaign-more-icon">${item.icon}</div>
+                    <div class="fm-campaign-more-icon">${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy">` : item.icon}</div>
                     <strong>${esc(item.name)}</strong>
                     <b>UGX ${Number(item.price).toLocaleString("en-US")}</b>
                     <button type="button" class="fm-campaign-more-view" data-view-ad-index="${itemIndex}">View product</button>
@@ -486,7 +486,7 @@ const previews = [...previewProducts, ...previewProducts];
                 ${shown.map(p=>`
                   <article class="fm-inline-ad-item" data-ad-index="${campaignProducts.indexOf(p)}">
                     <button type="button" class="fm-inline-ad-view" aria-label="View details for ${esc(p.name)}">
-                      <span class="fm-inline-ad-orbit"><span class="fm-inline-ad-fallback">${p.icon}</span></span>
+                      <span class="fm-inline-ad-orbit">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : `<span class="fm-inline-ad-fallback">${p.icon}</span>`}</span>
                       <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>${esc(group)}</em></span>
                     </button>
                     <button type="button" class="fm-inline-ad-add">Add to Bag</button>
