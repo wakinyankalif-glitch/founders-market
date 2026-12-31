@@ -439,7 +439,7 @@ const previews = [...previewProducts, ...previewProducts];
             <button type="button" class="fm-inline-ad-item" data-ad-index="${campaignProducts.indexOf(p)}" aria-label="View details for ${esc(p.name)}">
               <span class="fm-inline-ad-orbit"><img src="${esc(p.image)}" alt="" loading="lazy"><span class="fm-inline-ad-fallback">${p.icon}</span></span>
               <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>Market reference · Check availability ↗</em></span>
-            </a>`).join("")}
+            </button>`).join("")}
         </div>
         <div class="fm-inline-ad-foot"><span>DAILY + PUBLIC-HOLIDAY SHOWCASE</span><span>Tap a find for details →</span></div>
       </section>`;
