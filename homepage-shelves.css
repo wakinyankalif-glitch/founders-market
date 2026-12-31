@@ -1409,3 +1409,13 @@ html, body { overflow-x: clip; }
 .fm-campaign-more-card button{min-height:32px;padding:6px;border:0;border-radius:7px;background:#14223a;color:#fff;font-size:10px;font-weight:800}
 .fm-campaign-more-card .fm-campaign-more-view{background:#eee8dc;color:#172238}
 @media(max-width:650px){.fm-campaign-detail-shell{width:100%;height:100%;max-height:100vh;border-radius:0}.fm-campaign-detail-shell .fm-campaign-detail{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,25vh) auto;border-radius:0}.fm-campaign-detail-shell .fm-campaign-detail-image{min-height:0;padding:14px}.fm-campaign-detail-shell .fm-campaign-detail-copy{padding:18px 18px 22px;gap:9px}.fm-campaign-more{padding:15px 12px 22px}.fm-campaign-more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+
+
+/* Department grouping for campaign advertisements */
+.fm-inline-ad-department{margin-top:12px}
+.fm-inline-ad-department-title{display:inline-flex;align-items:center;margin:0 0 7px;padding:5px 11px;border-radius:999px;background:#f1e7d2;color:#26334a;font-size:10px;font-weight:900;letter-spacing:.5px}
+.fm-inline-ad-department .fm-inline-ad-track{padding-bottom:3px}
+.fm-campaign-group{margin-top:17px}
+.fm-campaign-group-title{margin:0 0 9px;padding:8px 11px;border-left:3px solid #b28a43;background:#f6f2e9;color:#172238;font-size:13px;font-weight:900}
+.fm-campaign-group .fm-campaign-more-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:650px){.fm-campaign-group .fm-campaign-more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
