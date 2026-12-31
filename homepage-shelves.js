@@ -144,7 +144,10 @@ const previews = [...previewProducts, ...previewProducts];
                    alt="${esc(p["Fashion"] || "Product")}"
                    loading="lazy">
               <span>${esc(p["Fashion"] || "Product")}</span>
-              <strong>UGX ${Number(p.price_ugx || 0).toLocaleString("en-US")}</strong>
+              <strong>${p.fulfillment_type === "supplier_order" ? "Price on request" : "UGX " + Number(p.price_ugx || 0).toLocaleString("en-US")}</strong>
+              <button class="add-to-cart banner-mini-add" data-product-id="${esc(p["Founders Sample Products"])}">
+                ${p.fulfillment_type === "supplier_order" ? "Request Quote" : "Add to Cart"}
+              </button>
             </div>
           `).join("")}
         </div>
@@ -175,7 +178,10 @@ const previews = [...previewProducts, ...previewProducts];
                      alt="${esc(p["Fashion"] || "Product")}"
                      loading="lazy">
                 <span>${esc(p["Fashion"] || "Product")}</span>
-                <strong>UGX ${Number(p.price_ugx || 0).toLocaleString("en-US")}</strong>
+                <strong>${p.fulfillment_type === "supplier_order" ? "Price on request" : "UGX " + Number(p.price_ugx || 0).toLocaleString("en-US")}</strong>
+                <button class="add-to-cart banner-mini-add" data-product-id="${esc(p["Founders Sample Products"])}">
+                  ${p.fulfillment_type === "supplier_order" ? "Request Quote" : "Add to Cart"}
+                </button>
               </div>
             `).join("")}
           </div>
