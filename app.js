@@ -432,7 +432,6 @@ const relatedProducts = allProducts
   font-weight:700;
   cursor:pointer;
 
-<div class="fm-related-products">
   <h3>You may also like</h3>
   <div class="fm-related-grid">
     ${relatedProducts.map(item => `
