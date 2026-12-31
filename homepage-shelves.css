@@ -1750,3 +1750,8 @@ html, body { overflow-x: clip; }
 @media(max-width:700px){
   .fm-inline-ad[class*="fm-ad-"]{background:linear-gradient(125deg,var(--ad-soft),var(--ad-mid) 58%,#fff 100%)!important}
 }
+
+
+/* JUMIA-STYLE PRODUCT-CARD AD LABELS — no large promotional panels */
+.product-image { position: relative; }
+.fm-product-ad-label { position:absolute; z-index:2; top:9px; left:9px; display:inline-flex; align-items:center; padding:5px 7px; border-radius:3px; background:#fff1cc; color:#624516; border:1px solid #e5c77f; font-size:8px; line-height:1; font-weight:900; letter-spacing:.06em; pointer-events:none; }
