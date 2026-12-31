@@ -1274,3 +1274,19 @@ body{background:#f5f6f8}
   .hero.founders-world .hero-content h1{font-size:clamp(17px,4.6vw,24px)!important}
   .hero.founders-world .hero-content .hero-slogan{font-size:18px!important}
 }
+
+
+.hero.founders-world .hero-content .hero-description{
+  margin:0 0 8px!important;
+  max-width:760px!important;
+  color:#fff!important;
+  font-size:clamp(14px,1.8vw,19px)!important;
+  line-height:1.45!important;
+  text-align:center!important;
+}
+@media(max-width:800px){
+  .hero.founders-world .hero-content .hero-description{
+    font-size:14px!important;
+    margin-bottom:7px!important;
+  }
+}
