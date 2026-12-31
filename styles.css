@@ -1518,3 +1518,15 @@ section.hero.founders-world,
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* MATCH THE WELCOME AREA TO THE MARKETPLACE PAGE BACKGROUND */
+.hero.founders-world,
+section.hero.founders-world{
+  background:#f5f6f8!important;
+  background-image:none!important;
+  color:#172238!important;
+}
+.hero.founders-world .hero-content h1{color:#172238!important}
+.hero.founders-world .hero-content .hero-description{color:#364152!important}
+.hero.founders-world .hero-content .hero-slogan{color:#9b742e!important}
