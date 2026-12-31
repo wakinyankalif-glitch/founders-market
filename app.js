@@ -206,7 +206,8 @@ marketplaceStyle.textContent = `
 
   #largeProductImage {
     max-width:100%;
-    max-height:85vh;
+    max-width:82vw;
+    max-height:72vh;
     object-fit:contain;
   }
 
@@ -1156,8 +1157,8 @@ marketplaceStyle.textContent += `
   }
 
   #productDetailsViewer .fm-details-image {
-    max-height:70vh;
-    max-height:70dvh;
+    max-height:46vh;
+    max-height:46dvh;
   }
 
   #productDetailsViewer .fm-details-info {
@@ -1196,8 +1197,8 @@ marketplaceStyle.textContent += `
     }
 
     #productDetailsViewer .fm-details-image {
-      max-height:34vh;
-      max-height:34dvh;
+      max-height:27vh;
+      max-height:27dvh;
     }
 
     #productDetailsViewer .fm-details-info {
