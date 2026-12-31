@@ -1000,3 +1000,20 @@ body{background:#f5f6f8}
  .hero-showcase-card img{padding:7px}
  .hero-showcase-card span{font-size:8px;bottom:6px;left:6px;right:6px;padding:5px}
 }
+
+
+/* TIGHTER HOMEPAGE GRID — bring product cards closer without changing their shape */
+.product-grid,#productGrid{
+  column-gap:9px!important;
+  row-gap:12px!important;
+}
+.product-grid .product-card .product-image,
+#productGrid .product-card .product-image{padding:4px!important}
+@media(max-width:800px){
+  .product-grid,#productGrid{column-gap:7px!important;row-gap:10px!important}
+}
+@media(max-width:520px){
+  .product-grid,#productGrid{column-gap:6px!important;row-gap:9px!important}
+  .product-grid .product-card .product-image,
+  #productGrid .product-card .product-image{padding:3px!important}
+}
