@@ -401,9 +401,16 @@ const previews = [...previewProducts, ...previewProducts];
       campaignDetailsModal.addEventListener("click", event => {
         if (event.target === campaignDetailsModal || event.target.closest(".fm-campaign-close")) {
           campaignDetailsModal.hidden = true;
+          return;
         }
-        if (event.target.closest(".fm-campaign-retailer")) {
-          window.open("https://www.chinatownuganda.com/", "_blank", "noopener");
+        const addButton = event.target.closest(".fm-campaign-add");
+        if (addButton) {
+          const item = campaignProducts[Number(addButton.dataset.addAdIndex)];
+          if (item && typeof window.fmAddCampaignProduct === "function") {
+            window.fmAddCampaignProduct(item);
+            addButton.textContent = "Added to Bag ✓";
+            addButton.disabled = true;
+          }
         }
       });
       document.addEventListener("keydown", event => {
@@ -415,7 +422,7 @@ const previews = [...previewProducts, ...previewProducts];
     campaignDetailsModal.innerHTML = `
       <article class="fm-campaign-detail">
         <button type="button" class="fm-campaign-close" aria-label="Close details">×</button>
-        <div class="fm-campaign-detail-image"><img src="${esc(product.image)}" alt="${esc(product.name)}"></div>
+        <div class="fm-campaign-detail-image"><div class="fm-campaign-detail-icon" role="img" aria-label="${esc(product.name)}">${product.icon}</div></div>
         <div class="fm-campaign-detail-copy">
           <span class="fm-campaign-detail-kicker">THE FOUNDERS MARKET • ADVERTISED FIND</span>
           <h2>${esc(product.name)}</h2>
