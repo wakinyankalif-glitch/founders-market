@@ -294,20 +294,12 @@ marketplaceStyle.textContent = `
       margin:auto 0;
     }
 
-    .fm-details-image-area {
-      min-height:240px;
-      max-height:300px;
+        .fm-details-image-area {
+      min-height:160px;
+      max-height:190px;
       border-radius:20px 20px 0 0;
       padding:15px;
     }
-
-    .
-
-    .fm-details-image-area {
-    min-height:160px;
-max-height:190px;
-      border-radius:20px 20px 0 0;
-      padding:15px;
 
     .fm-details-title {
       font-size:23px;
