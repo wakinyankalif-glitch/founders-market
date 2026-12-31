@@ -781,3 +781,61 @@
     height: 170px;
   }
 }
+/* THE FOUNDERS MARKET — PREMIUM BANNER IDENTITY */
+
+.promo-section .promo-banner {
+  background: linear-gradient(120deg, #071a35, #102f59, #173d67) !important;
+  color: #ffffff !important;
+  border: 1px solid #c99b3b;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 8px 25px rgba(7,26,53,.18);
+}
+
+.promo-heading {
+  margin-bottom: 12px;
+}
+
+.promo-heading h3 {
+  color: #ffffff !important;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: .3px;
+}
+
+.promo-heading p {
+  color: #f3d58c !important;
+  font-size: 12px;
+}
+
+.shelf-kicker {
+  color: #e9bd58 !important;
+  letter-spacing: 2px;
+  font-size: 9px;
+}
+
+.promo-decoration {
+  color: #e9bd58;
+}
+
+.banner-product-previews {
+  gap: 15px;
+  padding: 8px 3px 15px;
+}
+
+.banner-mini-product {
+  border: 1px solid #e5c477;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+}
+
+@media (max-width: 700px) {
+  .promo-section .promo-banner {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .promo-heading h3 {
+    font-size: 21px;
+  }
+}
