@@ -322,22 +322,6 @@ const previews = [...previewProducts, ...previewProducts];
   sortEl?.addEventListener("change", renderHomepage);
 
   shelvesEl.addEventListener("click", event => {
-    const campaignAd = event.target.closest(".fm-inline-ad-item");
-    if (campaignAd) {
-      const addButton = event.target.closest(".fm-inline-ad-add");
-      const index = Number(campaignAd.dataset.adIndex);
-      if (addButton) {
-        const item = campaignProducts[index];
-        if (item && typeof window.fmAddCampaignProduct === "function") {
-          window.fmAddCampaignProduct(item);
-          addButton.textContent = "Added ✓";
-          addButton.disabled = true;
-        }
-      } else {
-        openCampaignDetails(index);
-      }
-      return;
-    }
     const explore = event.target.closest(".shelf-explore");
     const details = event.target.closest(".view-details");
     const add = event.target.closest(".add-to-cart");
@@ -464,6 +448,31 @@ const previews = [...previewProducts, ...previewProducts];
         <div class="fm-inline-ad-foot"><span>DAILY + PUBLIC-HOLIDAY SHOWCASE</span><span>Tap a find for details →</span></div>
       </section>`;
   }
+
+  // Capture campaign taps at document level so other homepage handlers cannot swallow them.
+  // This also supports dynamically rendered campaign cards on mobile browsers.
+  document.addEventListener("click", event => {
+    const addButton = event.target.closest(".fm-inline-ad-add");
+    const viewButton = event.target.closest(".fm-inline-ad-view");
+    if (!addButton && !viewButton) return;
+    const card = event.target.closest(".fm-inline-ad-item");
+    if (!card) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const index = Number(card.dataset.adIndex);
+    if (addButton) {
+      const item = campaignProducts[index];
+      if (!item || typeof window.fmAddCampaignProduct !== "function") {
+        console.error("Campaign add-to-cart function is unavailable.");
+        return;
+      }
+      window.fmAddCampaignProduct(item);
+      addButton.textContent = "Added ✓";
+      addButton.disabled = true;
+    } else {
+      openCampaignDetails(index);
+    }
+  }, true);
 
   // Render once if product data arrived before this script initialized.
   if (Array.isArray(allProducts) && allProducts.length) renderHomepage();
