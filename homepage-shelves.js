@@ -244,6 +244,17 @@ const previews = [...previewProducts, ...previewProducts];
     requestAnimationFrame(moveCards);
   });
 
+  // Attach direct tap handlers to moving banner product images.
+  shelvesEl.querySelectorAll(".banner-product-previews img.product-preview").forEach(img => {
+    img.style.cursor = "zoom-in";
+    img.style.pointerEvents = "auto";
+    img.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      openProductImage(img.currentSrc || img.src, img.alt);
+    });
+  });
+
   // Auto-move banner product previews, while allowing customers to swipe/drag them.
   shelvesEl.querySelectorAll(".banner-product-previews").forEach(track => {
     if (track.dataset.autoScrollReady === "true") return;
