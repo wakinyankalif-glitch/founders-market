@@ -555,7 +555,8 @@ const previews = [...previewProducts, ...previewProducts];
     const viewButton = event.target.closest(".fm-inline-ad-view");
     if (!addButton && !viewButton) return;
     const card = event.target.closest(".fm-inline-ad-item");
-    if (!card) return;
+    // Daily catalogue ads use the normal product handlers; only legacy campaign cards carry data-ad-index.
+    if (!card || !card.hasAttribute("data-ad-index")) return;
     event.preventDefault();
     event.stopPropagation();
     const index = Number(card.dataset.adIndex);
