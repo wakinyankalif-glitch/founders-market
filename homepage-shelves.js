@@ -316,7 +316,15 @@ const previews = [...previewProducts, ...previewProducts];
         } else if (details) {
       openProductDetails(details.dataset.productId);
     } else if (add) {
-      openProductDetails(add.dataset.productId);
+      const productId = add.dataset.productId;
+      const product = allProducts.find(p =>
+        String(p["Founders Sample Products"]) === String(productId)
+      );
+      if (product?.fulfillment_type === "supplier_order") {
+        requestSupplierQuote(productId);
+      } else {
+        addToCart(productId);
+      }
     } else if (image) {
       openProductImage(image.src, image.alt);
     }
