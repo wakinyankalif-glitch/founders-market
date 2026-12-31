@@ -2129,3 +2129,32 @@ html, body { overflow-x: clip; }
   .fm-inline-ad .fm-inline-ad-copy strong{font-size:11px!important}
   .fm-inline-ad .fm-inline-ad-copy small{font-size:10px!important;min-height:42px!important}
 }
+
+
+/* LARGER INDIVIDUAL ADVERT BANNERS — roomier image, copy and tap target */
+.fm-inline-ad .fm-inline-ad-track{gap:13px!important;padding:5px 3px 12px!important}
+.fm-inline-ad .fm-inline-ad-item{
+  flex:0 0 238px!important;width:238px!important;min-width:238px!important;
+  min-height:310px!important;padding:12px!important;gap:9px!important;border-radius:14px!important;
+}
+.fm-inline-ad .fm-inline-ad-orbit{height:124px!important;min-height:124px!important;border-radius:10px!important}
+.fm-inline-ad .fm-inline-ad-view{gap:8px!important}
+.fm-inline-ad .fm-inline-ad-copy{gap:5px!important}
+.fm-inline-ad .fm-inline-ad-copy strong{font-size:13px!important;line-height:1.4!important;min-height:36px!important}
+.fm-inline-ad .fm-inline-ad-copy small{
+  font-size:11px!important;line-height:1.5!important;min-height:60px!important;
+  -webkit-line-clamp:4!important;
+}
+.fm-inline-ad .fm-inline-ad-copy b{font-size:14px!important}
+.fm-inline-ad .fm-inline-ad-add{min-height:40px!important;font-size:11px!important;border-radius:8px!important}
+@media(max-width:700px){
+  .fm-inline-ad .fm-inline-ad-item{
+    flex-basis:218px!important;width:218px!important;min-width:218px!important;
+    min-height:300px!important;padding:11px!important;
+  }
+  .fm-inline-ad .fm-inline-ad-orbit{height:112px!important;min-height:112px!important}
+  .fm-inline-ad .fm-inline-ad-copy strong{font-size:12px!important;min-height:34px!important}
+  .fm-inline-ad .fm-inline-ad-copy small{font-size:11px!important;min-height:58px!important}
+  .fm-inline-ad .fm-inline-ad-copy b{font-size:13px!important}
+  .fm-inline-ad .fm-inline-ad-add{min-height:39px!important;font-size:11px!important}
+}
