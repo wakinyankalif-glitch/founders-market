@@ -324,8 +324,18 @@ const previews = [...previewProducts, ...previewProducts];
   shelvesEl.addEventListener("click", event => {
     const campaignAd = event.target.closest(".fm-inline-ad-item");
     if (campaignAd) {
-      event.preventDefault();
-      openCampaignDetails(Number(campaignAd.dataset.adIndex));
+      const addButton = event.target.closest(".fm-inline-ad-add");
+      const index = Number(campaignAd.dataset.adIndex);
+      if (addButton) {
+        const item = campaignProducts[index];
+        if (item && typeof window.fmAddCampaignProduct === "function") {
+          window.fmAddCampaignProduct(item);
+          addButton.textContent = "Added ✓";
+          addButton.disabled = true;
+        }
+      } else {
+        openCampaignDetails(index);
+      }
       return;
     }
     const explore = event.target.closest(".shelf-explore");
@@ -358,12 +368,12 @@ const previews = [...previewProducts, ...previewProducts];
 
   // IN-FLOW ADVERTISING: independent products, filtered against the live catalogue.
   const campaignProducts = [
-    {name:"Mesh Office Chair", image:"https://gracepalacefurniture.com/cdn/shop/products/VN-H03.webp?v=1673078646&width=1024", match:["mesh office chair","office chair"], price:189000, icon:"🪑", desc:"Adjustable-height seating with lumbar support for a more comfortable workspace."},
-    {name:"16-inch Oscillating Fan", image:"https://www.ramtons.com/media/catalog/product/r/m/rm-668-1-w.jpg", match:["16 inch fan","16-inch fan","stand fan"], price:99000, icon:"🌀", desc:"Three-speed cooling with oscillation for everyday comfort."},
-    {name:"Portable Bluetooth Speaker", image:"https://i5.walmartimages.com/seo/Portable-Bluetooth-Speakers-Bluetooth-5-0-IPX6-Waterproof-Speaker-Subwoofer-360-Stereo-Sound-TWS-Dual-Pairing-Speakers-Bluetooth-Wireless-iPhone-Sams_6c96813b-58be-4802-b3e8-b4a129ac5cc1.4b2a218863653a1745bf6f99bd782e36.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768", match:["portable bluetooth speaker","bluetooth speaker"], price:65000, icon:"🔊", desc:"Compact wireless sound for music at home or on the move."},
-    {name:"Wireless Over-Ear Headphones", image:"https://listiq.in/assets/white-bg-headphone-B5exBBAy.jpg", match:["wireless over ear headphones","over ear headphones"], price:45000, icon:"🎧", desc:"Comfortable wireless listening with up to 30 hours of battery life."},
-    {name:"24-inch Travel Suitcase", image:"https://i5.walmartimages.com/seo/24-Hardshell-Luggage-Lightweight-Expandable-Spinner-Suitcase-with-TSA-Lock-Travel-in-Style-and-Security-Black_b5cd0eb5-b9d5-42bd-b01a-f58c77cd676b.afd5150c189a9d2dfd2960962609d192.jpeg", match:["24 inch suitcase","24-inch suitcase","suitcase with wheels"], price:160000, icon:"🧳", desc:"A wheeled travel case for weekend trips and longer journeys."},
-    {name:"5-Piece Stainless Cookware Set", image:"https://www.lidl.nl/assets/gcp6abb474c7ed445e1bdc57dd1c416678e.jpg", match:["stainless steel cookware set","cookware set"], price:145000, icon:"🍳", desc:"Five practical stainless-steel pots with lids for everyday cooking."}
+    {id:"solar-lamp-pair",name:"Oraimo SmartLamp Solar (2 Pack)",image:"",match:["oraimo smartlamp solar"],price:35000,icon:"☀️",desc:"Two solar-powered lamps with two lighting modes for everyday home lighting.",source:"Oraimo Uganda"},
+    {id:"electric-hotplate",name:"Oraimo FlexiCooker Electric Hot Plate",image:"",match:["oraimo flexicooker"],price:130000,icon:"🍳",desc:"A 2200W electric ceramic hot plate for convenient everyday cooking.",source:"Oraimo Uganda"},
+    {id:"hair-trimmer",name:"Oraimo SmartTrimmer 2 Pro",image:"",match:["oraimo smarttrimmer"],price:48000,icon:"✂️",desc:"Rechargeable grooming trimmer with adjustable blade head and cordless use.",source:"Oraimo Uganda"},
+    {id:"dry-iron",name:"Pixel 1000W Dry Flat Iron",image:"",match:["pixel dry flat iron"],price:26500,icon:"👔",desc:"A compact fast-heating dry iron for everyday clothes care.",source:"Jumia Uganda"},
+    {id:"digital-food-scale",name:"CYFAZA Digital Kitchen Scale 10kg",image:"",match:["cyfaza digital food scale"],price:22299,icon:"⚖️",desc:"Digital kitchen scale for weighing ingredients while cooking and baking.",source:"Jumia Uganda"},
+    {id:"blender-cup",name:"Oraimo SmartBlender Cup 1L",image:"",match:["oraimo smartblender cup"],price:99000,icon:"🥤",desc:"Portable 1-litre blender cup for smoothies and drinks on the go.",source:"Oraimo Uganda"}
   ];
   const weekdayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const campaignDay = new Date().getDay();
@@ -411,9 +421,9 @@ const previews = [...previewProducts, ...previewProducts];
           <h2>${esc(product.name)}</h2>
           <p>${esc(product.desc)}</p>
           <strong>UGX ${Number(product.price).toLocaleString("en-US")}</strong>
-          <small>Retailer reference price only. This is not a confirmed Founders Market selling price or catalogue item. Check the retailer for current price and availability.</small>
-          <button type="button" class="fm-campaign-retailer">Check retailer availability ↗</button>
-          <small class="fm-campaign-holiday-note">Holiday and celebration inspiration • No discount is being advertised.</small>
+          <small>Featured Founders Market campaign item. Price is shown as a retailer-based reference and availability is confirmed when the order is reviewed.</small>
+          <button type="button" class="fm-campaign-add" data-add-ad-index="${index}">Add to Founders Market Bag</button>
+          <small class="fm-campaign-holiday-note">Daily discoveries • Seasonal and public-holiday picks.</small>
         </div>
       </article>`;
     campaignDetailsModal.hidden = false;
@@ -431,15 +441,18 @@ const previews = [...previewProducts, ...previewProducts];
         <div class="fm-inline-ad-head">
           <div><span class="fm-inline-kicker">THE FOUNDERS MARKET • ${campaignName.toUpperCase()}</span>
           <strong>${campaignName} discoveries</strong>
-          <small>Daily discoveries • Holiday & celebration picks • Reference prices</small></div>
+          <small>Daily discoveries • Seasonal picks • Prices shown in UGX</small></div>
           <span class="fm-inline-ad-mark">✦</span>
         </div>
         <div class="fm-inline-ad-track" tabindex="0">
           ${repeated.map(p=>`
-            <button type="button" class="fm-inline-ad-item" data-ad-index="${campaignProducts.indexOf(p)}" aria-label="View details for ${esc(p.name)}">
-              <span class="fm-inline-ad-orbit"><img src="${esc(p.image)}" alt="" loading="lazy"><span class="fm-inline-ad-fallback">${p.icon}</span></span>
-              <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>Market reference · Check availability ↗</em></span>
-            </button>`).join("")}
+            <article class="fm-inline-ad-item" data-ad-index="${campaignProducts.indexOf(p)}">
+              <button type="button" class="fm-inline-ad-view" aria-label="View details for ${esc(p.name)}">
+                <span class="fm-inline-ad-orbit"><span class="fm-inline-ad-fallback">${p.icon}</span></span>
+                <span class="fm-inline-ad-copy"><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small><b>UGX ${p.price.toLocaleString("en-US")}</b><em>Founders Market featured find</em></span>
+              </button>
+              <button type="button" class="fm-inline-ad-add">Add to Bag</button>
+            </article>`).join("")}
         </div>
         <div class="fm-inline-ad-foot"><span>DAILY + PUBLIC-HOLIDAY SHOWCASE</span><span>Tap a find for details →</span></div>
       </section>`;
