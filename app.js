@@ -449,14 +449,6 @@ const relatedProducts = allProducts
     `).join("")}
   </div>
 </div>
-    
-      
-  ${supplierOrder
-    ? "Request Supplier Quote"
-    : "Add to Shopping Bag"
-  }
-</button>
-    </div>
   
       <div class="fm-details-stock">
   Available for order
