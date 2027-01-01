@@ -17,6 +17,7 @@
   ];
   const css = document.createElement("style");
   css.textContent = `
+    .fm-top-ad-slot{display:none!important}
     .fm-square-ad-strip{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 16px;margin:8px 0 20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
     .fm-square-ad{position:relative;display:flex;flex:0 0 clamp(112px,22vw,158px);aspect-ratio:1/1;min-width:0;flex-direction:column;justify-content:space-between;overflow:hidden;padding:12px;border:1px solid #d8b65e;border-radius:13px;background:linear-gradient(145deg,#07172f,#183d68 65%,#a7782b);color:#fff;text-align:left;box-shadow:0 5px 16px #07172f20;scroll-snap-align:start;cursor:pointer}
     .fm-square-ad:after{content:"";position:absolute;width:95px;height:95px;border:1px solid #f3d17c66;border-radius:50%;right:-28px;top:-25px;box-shadow:0 0 0 12px #f3d17c12,0 0 0 25px #f3d17c0b;pointer-events:none}
