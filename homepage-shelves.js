@@ -348,15 +348,16 @@ const previews = [...previewProducts, ...previewProducts];
     }, { passive: false });
   });
 
-  // Capture taps on banner product images before other shelf handlers.
-  // This remains reliable even when animated preview elements are nested or moved.
+  // Capture taps on banner product images and open the matching product page.
   if (!shelvesEl.dataset.imageTapCaptureReady) {
     shelvesEl.addEventListener("click", event => {
       const image = event.target.closest(".banner-product-previews img.product-preview");
       if (!image) return;
+      const productCard = image.closest("[data-product-id]");
+      if (!productCard) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      openProductImage(image.currentSrc || image.src, image.alt);
+      openProductDetails(productCard.dataset.productId);
     }, true);
     shelvesEl.dataset.imageTapCaptureReady = "true";
   }
