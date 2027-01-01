@@ -36,7 +36,7 @@ productLoadingIndicator.className = "fm-product-loading";
 productLoadingIndicator.setAttribute("role", "status");
 productLoadingIndicator.setAttribute("aria-live", "polite");
 productLoadingIndicator.hidden = true;
-productLoadingIndicator.innerHTML = '<span class="fm-loading-spinner" aria-hidden="true"></span>';
+productLoadingIndicator.textContent = "";\nconst productLoadingSpinner = document.createElement("span");\nproductLoadingSpinner.className = "fm-loading-spinner";\nproductLoadingSpinner.setAttribute("aria-hidden", "true");\nproductLoadingIndicator.appendChild(productLoadingSpinner);
 document.body.appendChild(productLoadingIndicator);
 
 const productLoadingStyle = document.createElement("style");
@@ -46,10 +46,10 @@ productLoadingStyle.textContent = `
     transform:translateX(-50%); z-index:99980; width:42px; height:42px;
     display:grid; place-items:center; padding:0; border:1px solid rgba(196,154,75,.65);
     border-radius:50%; background:#111d31; color:#fff;
-    box-shadow:0 5px 18px rgba(0,0,0,.22); pointer-events:none;
+    box-shadow:0 5px 18px rgba(0,0,0,.22); pointer-events:none;\n    font-size:0; line-height:0; text-indent:-9999px; overflow:hidden;
     animation:fmLoaderPop 1.15s ease-in-out infinite;
   }
-  .fm-product-loading[hidden] { display:none !important; }
+  .fm-product-loading[hidden] { display:none !important; }\n  .fm-product-loading::before,.fm-product-loading::after { content:none !important; display:none !important; }
   .fm-loading-spinner {
     width:19px; height:19px; border:2px solid rgba(255,255,255,.3);
     border-top-color:#e8c879; border-right-color:#e8c879; border-radius:50%;
