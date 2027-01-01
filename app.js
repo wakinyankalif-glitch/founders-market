@@ -36,25 +36,33 @@ productLoadingIndicator.className = "fm-product-loading";
 productLoadingIndicator.setAttribute("role", "status");
 productLoadingIndicator.setAttribute("aria-live", "polite");
 productLoadingIndicator.hidden = true;
-productLoadingIndicator.innerHTML = '<span class="fm-loading-spinner" aria-hidden="true"></span><span>Loading products…</span>';
+productLoadingIndicator.innerHTML = '<span class="fm-loading-spinner" aria-hidden="true"></span>';
 document.body.appendChild(productLoadingIndicator);
 
 const productLoadingStyle = document.createElement("style");
 productLoadingStyle.textContent = `
   .fm-product-loading {
-    position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom));
-    transform:translateX(-50%); z-index:99980; display:flex; align-items:center;
-    gap:9px; padding:10px 15px; border:1px solid rgba(196,154,75,.45);
-    border-radius:999px; background:#111d31; color:#fff; font:600 12px/1.2 Arial,sans-serif;
-    box-shadow:0 6px 22px rgba(0,0,0,.2); pointer-events:none;
+    position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translateX(-50%); z-index:99980; width:42px; height:42px;
+    display:grid; place-items:center; padding:0; border:1px solid rgba(196,154,75,.65);
+    border-radius:50%; background:#111d31; color:#fff;
+    box-shadow:0 5px 18px rgba(0,0,0,.22); pointer-events:none;
+    animation:fmLoaderPop 1.15s ease-in-out infinite;
   }
   .fm-product-loading[hidden] { display:none !important; }
   .fm-loading-spinner {
-    width:15px; height:15px; flex:0 0 15px; border:2px solid rgba(255,255,255,.35);
-    border-top-color:#e8c879; border-radius:50%; animation:fmProductSpin .75s linear infinite;
+    width:19px; height:19px; border:2px solid rgba(255,255,255,.3);
+    border-top-color:#e8c879; border-right-color:#e8c879; border-radius:50%;
+    animation:fmProductSpin .7s linear infinite;
   }
   @keyframes fmProductSpin { to { transform:rotate(360deg); } }
-  @media(prefers-reduced-motion:reduce) { .fm-loading-spinner { animation:none; } }
+  @keyframes fmLoaderPop {
+    0%,100% { opacity:.45; transform:translate(-50%,8px) scale(.82); }
+    50% { opacity:1; transform:translate(-50%,0) scale(1); }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .fm-loading-spinner,.fm-product-loading { animation:none; }
+  }
 `;
 document.head.appendChild(productLoadingStyle);
 
