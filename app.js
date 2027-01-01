@@ -408,37 +408,25 @@ function openProductDetails(productId) {
     : "Availability confirmed when you place your order";
   const category = categoryOptions.find(c => String(c.id) === String(product.category_id));
   const brand = product.brand || product.Brand || "THE FOUNDERS MARKET";
-  // Keep phone recommendations relevant to the phone brand being viewed.
-  // This prevents Samsung and iPhone pages from showing the same generic first
-  // eight electronics products in their "Customers also viewed" section.
-  const productName = String(name || "");
-  const phoneBrand = /iphone|apple/i.test(productName) ? "apple"
-    : /samsung|galaxy/i.test(productName) ? "samsung"
-    : /tecno/i.test(productName) ? "tecno"
-    : /itel/i.test(productName) ? "itel"
-    : /nokia/i.test(productName) ? "nokia"
-    : /infinix/i.test(productName) ? "infinix"
-    : /redmi|xiaomi/i.test(productName) ? "xiaomi"
-    : /oppo/i.test(productName) ? "oppo"
-    : /vivo/i.test(productName) ? "vivo"
-    : /honor/i.test(productName) ? "honor"
-    : /huawei/i.test(productName) ? "huawei"
-    : /motorola|moto/i.test(productName) ? "motorola"
-    : /oneplus/i.test(productName) ? "oneplus"
-    : "";
+  // Show different products from the same category for every product page.
+  // This applies across the entire marketplace, without filtering by brand.
   const sameCategoryProducts = allProducts.filter(p =>
     String(p["Founders Sample Products"]) !== String(productId) &&
     String(p.Active || "").toLowerCase() === "active" &&
     String(p.category_id) === String(product.category_id) &&
     p.image_url
   );
-  const brandProducts = phoneBrand ? sameCategoryProducts.filter(p =>
-    String(p["Fashion"] || "").toLowerCase().includes(phoneBrand)
-  ) : [];
-  const relatedProducts = (brandProducts.length ? brandProducts : sameCategoryProducts).slice(0,8);
-  const relatedHeading = phoneBrand && brandProducts.length
-    ? "More " + (phoneBrand === "apple" ? "iPhone" : phoneBrand.charAt(0).toUpperCase() + phoneBrand.slice(1)) + " phones"
-    : "Customers also viewed";
+  // Rotate the category list using this product's ID so each product page
+  // gets its own varied recommendations rather than the same first few cards.
+  const recommendationSeed = Array.from(String(productId))
+    .reduce((total, char) => (total * 31 + char.charCodeAt(0)) >>> 0, 7);
+  const recommendationStart = sameCategoryProducts.length
+    ? recommendationSeed % sameCategoryProducts.length
+    : 0;
+  const rotatedProducts = sameCategoryProducts.slice(recommendationStart)
+    .concat(sameCategoryProducts.slice(0, recommendationStart));
+  const relatedProducts = rotatedProducts.slice(0, 8);
+  const relatedHeading = "More from " + (category?.name || "this category");
 
   detailsContent.innerHTML = `
     <div class="fm-product-page">
