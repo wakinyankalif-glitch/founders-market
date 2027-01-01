@@ -2791,3 +2791,9 @@ html, body { overflow-x: clip; }
   right:auto!important;
   transform:translate3d(0,0,0)!important;
 }
+
+/* Hide the Shopping Bag control while the side menu is open */
+body.menu-open .topbar .cart-button{
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
