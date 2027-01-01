@@ -29,45 +29,42 @@ const checkoutButton = document.getElementById("checkoutButton");
 
 const refreshButton = document.getElementById("refreshProducts");
 
-// Small, non-blocking catalogue loading indicator.
+// Center-screen, logo-only loading popup. No visible loading words.
 const productLoadingIndicator = document.createElement("div");
 productLoadingIndicator.id = "fmProductLoading";
 productLoadingIndicator.className = "fm-product-loading";
-productLoadingIndicator.setAttribute("role", "status");
-productLoadingIndicator.setAttribute("aria-live", "polite");
+productLoadingIndicator.setAttribute("aria-hidden", "true");
 productLoadingIndicator.hidden = true;
-productLoadingIndicator.textContent = "";\nconst productLoadingSpinner = document.createElement("span");\nproductLoadingSpinner.className = "fm-loading-spinner";\nproductLoadingSpinner.setAttribute("aria-hidden", "true");\nproductLoadingIndicator.appendChild(productLoadingSpinner);
+const productLoadingLogo = document.createElement("img");
+productLoadingLogo.className = "fm-loading-logo";
+productLoadingLogo.src = "images/founders-market-logo-circle.webp?v=2";
+productLoadingLogo.alt = "";
+productLoadingIndicator.appendChild(productLoadingLogo);
 document.body.appendChild(productLoadingIndicator);
 
 const productLoadingStyle = document.createElement("style");
 productLoadingStyle.textContent = `
   .fm-product-loading {
-    position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom));
-    transform:translateX(-50%); z-index:99980; width:42px; height:42px;
-    display:grid; place-items:center; padding:0; border:1px solid rgba(196,154,75,.65);
-    border-radius:50%; background:#111d31; color:#fff;
-    box-shadow:0 5px 18px rgba(0,0,0,.22); pointer-events:none;\n    font-size:0; line-height:0; text-indent:-9999px; overflow:hidden;
-    animation:fmLoaderPop 1.15s ease-in-out infinite;
+    position:fixed; inset:0; z-index:999999; display:grid; place-items:center;
+    background:rgba(8,16,30,.12); pointer-events:none;
   }
-  .fm-product-loading[hidden] { display:none !important; }\n  .fm-product-loading::before,.fm-product-loading::after { content:none !important; display:none !important; }
-  .fm-loading-spinner {
-    width:19px; height:19px; border:2px solid rgba(255,255,255,.3);
-    border-top-color:#e8c879; border-right-color:#e8c879; border-radius:50%;
-    animation:fmProductSpin .7s linear infinite;
+  .fm-product-loading[hidden] { display:none !important; }
+  .fm-loading-logo {
+    display:block; width:76px; height:76px; object-fit:contain; border-radius:50%;
+    background:#101d32; border:2px solid #c49a4b; padding:5px;
+    box-shadow:0 8px 28px rgba(0,0,0,.25);
+    animation:fmLogoPop 1.05s ease-in-out infinite;
   }
-  @keyframes fmProductSpin { to { transform:rotate(360deg); } }
-  @keyframes fmLoaderPop {
-    0%,100% { opacity:.45; transform:translate(-50%,8px) scale(.82); }
-    50% { opacity:1; transform:translate(-50%,0) scale(1); }
+  @keyframes fmLogoPop {
+    0%,100% { opacity:.48; transform:scale(.78); }
+    50% { opacity:1; transform:scale(1.08); }
   }
-  @media(prefers-reduced-motion:reduce) {
-    .fm-loading-spinner,.fm-product-loading { animation:none; }
-  }
+  @media(prefers-reduced-motion:reduce) { .fm-loading-logo { animation:none; } }
 `;
 document.head.appendChild(productLoadingStyle);
 
 function setProductLoading(isLoading) {
-  if (productLoadingIndicator) productLoadingIndicator.hidden = !isLoading;
+  productLoadingIndicator.hidden = !isLoading;
 }
 
 
