@@ -408,13 +408,37 @@ function openProductDetails(productId) {
     : "Availability confirmed when you place your order";
   const category = categoryOptions.find(c => String(c.id) === String(product.category_id));
   const brand = product.brand || product.Brand || "THE FOUNDERS MARKET";
-  // Only show products from this exact category.
-  const relatedProducts = allProducts.filter(p =>
+  // Keep phone recommendations relevant to the phone brand being viewed.
+  // This prevents Samsung and iPhone pages from showing the same generic first
+  // eight electronics products in their "Customers also viewed" section.
+  const productName = String(name || "");
+  const phoneBrand = /iphone|apple/i.test(productName) ? "apple"
+    : /samsung|galaxy/i.test(productName) ? "samsung"
+    : /tecno/i.test(productName) ? "tecno"
+    : /itel/i.test(productName) ? "itel"
+    : /nokia/i.test(productName) ? "nokia"
+    : /infinix/i.test(productName) ? "infinix"
+    : /redmi|xiaomi/i.test(productName) ? "xiaomi"
+    : /oppo/i.test(productName) ? "oppo"
+    : /vivo/i.test(productName) ? "vivo"
+    : /honor/i.test(productName) ? "honor"
+    : /huawei/i.test(productName) ? "huawei"
+    : /motorola|moto/i.test(productName) ? "motorola"
+    : /oneplus/i.test(productName) ? "oneplus"
+    : "";
+  const sameCategoryProducts = allProducts.filter(p =>
     String(p["Founders Sample Products"]) !== String(productId) &&
     String(p.Active || "").toLowerCase() === "active" &&
     String(p.category_id) === String(product.category_id) &&
     p.image_url
-  ).slice(0,8);
+  );
+  const brandProducts = phoneBrand ? sameCategoryProducts.filter(p =>
+    String(p["Fashion"] || "").toLowerCase().includes(phoneBrand)
+  ) : [];
+  const relatedProducts = (brandProducts.length ? brandProducts : sameCategoryProducts).slice(0,8);
+  const relatedHeading = phoneBrand && brandProducts.length
+    ? "More " + (phoneBrand === "apple" ? "iPhone" : phoneBrand.charAt(0).toUpperCase() + phoneBrand.slice(1)) + " phones"
+    : "Customers also viewed";
 
   detailsContent.innerHTML = `
     <div class="fm-product-page">
@@ -455,7 +479,7 @@ function openProductDetails(productId) {
         <div class="fm-product-description">${escapeHTML(description)}</div>
       </section>
       <section class="fm-product-section">
-        <h3>Customers also viewed</h3>
+        <h3>${escapeHTML(relatedHeading)}</h3>
         <div class="fm-product-related">
           ${relatedProducts.map(item => {
             const itemId = escapeHTML(item["Founders Sample Products"]);
