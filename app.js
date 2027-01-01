@@ -1001,28 +1001,37 @@ closeCart?.addEventListener("click", () => {
 async function loadProducts() {
   if (!grid) { console.error("Product grid not found."); return; }
   setProductLoading(true);
+  let firstBatchShown = false;
   try {
-    // Show the first batch quickly, then complete the catalogue in the background.
-    const pageSize = 250;
+    // Render a small first batch quickly. The remaining catalogue loads in the background.
+    const pageSize = 100;
     const endpoint = `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active&order=%22Founders%20Sample%20Products%22.asc`;
     const firstResponse = await fetch(endpoint, {
       headers: { apikey: SUPABASE_KEY, Range: `0-${pageSize - 1}`, Prefer: "count=exact" }
     });
     if (!firstResponse.ok) throw new Error(await firstResponse.text());
+
     const firstPage = await firstResponse.json();
     allProducts = firstPage;
     renderCategories();
     renderProducts();
     renderCart();
 
+    // Do not keep the full-screen logo visible while the rest of the catalogue downloads.
+    setProductLoading(false);
+    firstBatchShown = true;
+
     const contentRange = firstResponse.headers.get("content-range") || "";
     const totalMatch = contentRange.match(/\/(\d+)$/);
     const totalCount = totalMatch ? Number(totalMatch[1]) : null;
+
     if (totalCount !== null && totalCount > firstPage.length) {
       const starts = [];
       for (let from = pageSize; from < totalCount; from += pageSize) starts.push(from);
       const pages = await Promise.all(starts.map(async from => {
-        const response = await fetch(endpoint, { headers: { apikey: SUPABASE_KEY, Range: `${from}-${from + pageSize - 1}` } });
+        const response = await fetch(endpoint, {
+          headers: { apikey: SUPABASE_KEY, Range: `${from}-${from + pageSize - 1}` }
+        });
         if (!response.ok) throw new Error(await response.text());
         return response.json();
       }));
@@ -1033,7 +1042,9 @@ async function loadProducts() {
       let from = pageSize;
       const pages = [];
       while (true) {
-        const response = await fetch(endpoint, { headers: { apikey: SUPABASE_KEY, Range: `${from}-${from + pageSize - 1}` } });
+        const response = await fetch(endpoint, {
+          headers: { apikey: SUPABASE_KEY, Range: `${from}-${from + pageSize - 1}` }
+        });
         if (!response.ok) throw new Error(await response.text());
         const page = await response.json();
         pages.push(...page);
@@ -1049,10 +1060,9 @@ async function loadProducts() {
     console.error("Product loading error:", error);
     if (!allProducts.length) grid.innerHTML = "<p>Products could not be loaded. Please try again.</p>";
   } finally {
-    setProductLoading(false);
+    if (!firstBatchShown) setProductLoading(false);
   }
 }
-
 // ------------------------------------------------------
 // REFRESH PRODUCTS
 // ------------------------------------------------------
