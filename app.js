@@ -46,7 +46,7 @@ const productLoadingStyle = document.createElement("style");
 productLoadingStyle.textContent = `
   .fm-product-loading {
     position:fixed; inset:0; z-index:999999; display:grid; place-items:center;
-    background:rgba(8,16,30,.12); pointer-events:none;
+    background:#08101e; pointer-events:all;
   }
   .fm-product-loading[hidden] { display:none !important; }
   .fm-loading-logo {
