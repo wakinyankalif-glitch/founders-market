@@ -661,7 +661,7 @@ function renderProducts() {
     
 
     return `
-      <div class="product-card">
+      <div class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
 
         <div class="product-image">
           ${image
@@ -720,20 +720,24 @@ function renderProducts() {
 grid?.addEventListener("click", event => {
   const detailsButton = event.target.closest(".view-details");
   const cartAction = event.target.closest(".add-to-cart");
-  const productImage = event.target.closest(".product-preview");
+  const productCard = event.target.closest(".product-card");
 
   if (detailsButton) {
     openProductDetails(detailsButton.dataset.productId);
     return;
   }
-
   if (cartAction) {
-  openProductDetails(cartAction.dataset.productId);
-  return;
+    openProductDetails(cartAction.dataset.productId);
+    return;
   }
+  // Tapping anywhere on a product card, including its photo, opens that exact product.
+  if (productCard) openProductDetails(productCard.dataset.productId);
+});
 
-  if (productImage) {
-    openProductImage(productImage.src, productImage.alt);
+grid?.addEventListener("keydown", event => {
+  if ((event.key === "Enter" || event.key === " ") && event.target.matches(".product-card")) {
+    event.preventDefault();
+    openProductDetails(event.target.dataset.productId);
   }
 });
 
