@@ -2770,3 +2770,24 @@ html, body { overflow-x: clip; }
     width:100%!important;
   }
 }
+
+
+/* CUSTOMER MENU DRAWER — open from the same (left) side as the hamburger */
+#marketMenu.market-menu{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:auto!important;
+  bottom:0!important;
+  width:min(370px,88vw)!important;
+  max-width:88vw!important;
+  margin:0!important;
+  transform:translate3d(-105%,0,0)!important;
+  transition:transform .25s ease!important;
+  z-index:1001!important;
+}
+#marketMenu.market-menu.is-open{
+  left:0!important;
+  right:auto!important;
+  transform:translate3d(0,0,0)!important;
+}
