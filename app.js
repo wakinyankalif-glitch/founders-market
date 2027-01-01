@@ -408,12 +408,13 @@ function openProductDetails(productId) {
     : "Availability confirmed when you place your order";
   const category = categoryOptions.find(c => String(c.id) === String(product.category_id));
   const brand = product.brand || product.Brand || "THE FOUNDERS MARKET";
+  // Only show products from this exact category.
   const relatedProducts = allProducts.filter(p =>
     String(p["Founders Sample Products"]) !== String(productId) &&
     String(p.Active || "").toLowerCase() === "active" &&
+    String(p.category_id) === String(product.category_id) &&
     p.image_url
-  ).sort((a,b) => Number(String(b.category_id) === String(product.category_id)) -
-                  Number(String(a.category_id) === String(product.category_id))).slice(0,8);
+  ).slice(0,8);
 
   detailsContent.innerHTML = `
     <div class="fm-product-page">
@@ -461,8 +462,8 @@ function openProductDetails(productId) {
             const itemName = escapeHTML(item["Fashion"] || "Product");
             const itemSupplier = item.fulfillment_type === "supplier_order";
             return `
-              <article class="fm-related-card">
-                <img src="${escapeHTML(item.image_url || "")}" alt="${itemName}" loading="lazy">
+              <article class="fm-related-card" data-product-id="${itemId}" role="button" tabindex="0" aria-label="Open ${itemName}">
+                <img src="${escapeHTML(item.image_url || "")}" alt="${itemName}" loading="lazy" decoding="async">
                 <h4>${itemName}</h4>
                 <p class="fm-related-price">${itemSupplier ? "Price on request" : formatUGX(item.price_ugx)}</p>
                 <div class="fm-related-actions">
@@ -502,6 +503,11 @@ function openProductDetails(productId) {
   }
 }
 detailsContent.addEventListener("click", event => {
+  const relatedCard = event.target.closest(".fm-related-card");
+  if (relatedCard && !event.target.closest("button")) {
+    openProductDetails(relatedCard.dataset.productId);
+    return;
+  }
   const thumb = event.target.closest(".fm-product-thumb");
   if (thumb) {
     const hero = document.getElementById("fmProductHeroImage");
@@ -1338,8 +1344,13 @@ marketplaceStyle.textContent += `
 .fm-product-breadcrumb span{color:#a17b39}
 .fm-product-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start}
 .fm-product-gallery{min-width:0}
-.fm-product-main-image{height:420px;background:#fff;border:1px solid #e8ebef;border-radius:8px;display:grid;place-items:center;padding:22px;cursor:zoom-in}
-.fm-product-main-image img{width:100%;height:100%;object-fit:contain}
+.fm-product-main-image{height:clamp(340px,52vw,560px);background:#fff;border:1px solid #e8ebef;border-radius:8px;display:grid;place-items:center;padding:16px;cursor:zoom-in;overflow:hidden}
+.fm-product-main-image img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+.fm-product-thumb img{width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
+.fm-related-card{cursor:pointer}
+.fm-related-card img{width:100%;height:170px;display:block;object-fit:contain;object-position:center;background:#fff;padding:8px;box-sizing:border-box}
+.fm-related-card:hover{outline:2px solid #b58a37;outline-offset:1px}
+.fm-related-card button{position:relative;z-index:1}
 .fm-product-thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px}
 .fm-product-thumb{width:68px;height:68px;flex:0 0 68px;border:1px solid #dfe3e8;border-radius:6px;background:#fff;padding:4px;cursor:pointer}
 .fm-product-thumb.active{border:2px solid #b58a37}
