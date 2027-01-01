@@ -2804,3 +2804,114 @@ html, body { overflow-x: clip; }
   position:relative!important;
   z-index:1103!important;
 }
+
+
+/* THE FOUNDERS MARKET — PROFESSIONAL MARKETPLACE GUIDE */
+.fm-market-guide{
+  width:min(1180px,92%);
+  margin:48px auto 56px;
+  color:#18243a;
+}
+.fm-guide-intro{
+  padding:clamp(24px,5vw,54px);
+  border:1px solid #e6d6b2;
+  background:linear-gradient(130deg,#0b1b33,#17385e);
+  color:#fff;
+  text-align:center;
+  box-shadow:0 14px 35px rgba(10,27,51,.12);
+}
+.fm-guide-eyebrow{
+  margin:0 0 10px;
+  color:#dcb85e;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.fm-guide-intro h2,.fm-why-shop h2,.fm-faq h2,.fm-contact-panel h2{
+  margin:0 0 13px;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,4vw,36px);
+  line-height:1.2;
+}
+.fm-guide-intro>p:last-child{
+  max-width:790px;
+  margin:0 auto;
+  color:#e5ebf3;
+  font-size:14px;
+  line-height:1.8;
+}
+.fm-guide-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin:24px 0 36px;
+}
+.fm-guide-card{
+  padding:22px;
+  background:#fff;
+  border:1px solid #e8eaf0;
+  border-top:3px solid #bd9444;
+  box-shadow:0 5px 18px rgba(16,29,50,.045);
+}
+.fm-guide-icon{
+  display:inline-grid;
+  place-items:center;
+  width:34px;height:34px;
+  margin-bottom:14px;
+  border-radius:50%;
+  background:#f5eddd;
+  color:#8b6729;
+  font-size:11px;
+  font-weight:900;
+}
+.fm-guide-card h3{margin:0 0 9px;font-size:16px;color:#14243c}
+.fm-guide-card p,.fm-why-shop p,.fm-contact-panel p{
+  margin:0;color:#667184;font-size:13px;line-height:1.75;
+}
+.fm-why-shop{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:30px;
+  align-items:start;
+  padding:clamp(22px,4vw,38px);
+  background:#f5f6f8;
+  border:1px solid #e7e9ed;
+}
+.fm-why-shop h2,.fm-faq h2,.fm-contact-panel h2{color:#14243c}
+.fm-why-shop ul{list-style:none;padding:0;margin:0;display:grid;gap:13px}
+.fm-why-shop li{display:grid;gap:3px;padding-bottom:12px;border-bottom:1px solid #e1e4e9}
+.fm-why-shop li strong{font-size:13px;color:#172943}
+.fm-why-shop li span{font-size:12px;color:#697587}
+.fm-faq{max-width:900px;margin:38px auto}
+.fm-faq details{padding:16px 18px;border-bottom:1px solid #e4e7ec;background:#fff}
+.fm-faq summary{cursor:pointer;color:#172943;font-size:14px;font-weight:800}
+.fm-faq details p{margin:10px 0 0;color:#667184;font-size:13px;line-height:1.7}
+.fm-contact-panel{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:24px;
+  padding:clamp(22px,4vw,38px);
+  background:#0e2039;
+  border:1px solid #c49a47;
+  color:#fff;
+}
+.fm-contact-panel h2{color:#fff}
+.fm-contact-panel p{color:#d9e0e9}
+.fm-contact-details{display:grid;gap:12px}
+.fm-contact-details p{display:grid;gap:4px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.15)}
+.fm-contact-details p span{color:#dcb85e;font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+.fm-contact-details p strong{color:#fff;font-size:13px;line-height:1.6}
+.fm-contact-details a{color:#fff;text-decoration:none;margin-right:12px}
+.fm-contact-details a:hover{text-decoration:underline}
+@media(max-width:760px){
+  .fm-market-guide{width:94%;margin:30px auto 38px}
+  .fm-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .fm-guide-card{padding:15px}
+  .fm-guide-card h3{font-size:14px}
+  .fm-guide-card p{font-size:12px}
+  .fm-why-shop,.fm-contact-panel{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:420px){
+  .fm-guide-grid{grid-template-columns:1fr}
+  .fm-guide-card{padding:18px}
+}
