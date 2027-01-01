@@ -318,6 +318,73 @@ marketplaceStyle.textContent = `
   }
 `;
 
+
+/* JUMIA-INSPIRED FULL PRODUCT PAGE — FOUNDERS MARKET */
+#productDetailsViewer{
+  display:none;position:fixed;inset:0;z-index:99990;background:#f4f5f7;
+  overflow-y:auto;padding:0;align-items:stretch;justify-content:flex-start;
+  backdrop-filter:none;
+}
+#productDetailsViewer .fm-details-card{
+  position:relative;width:min(1180px,100%);max-width:1180px;min-height:100vh;
+  max-height:none;overflow:visible;margin:0 auto;background:#fff;color:#202a3a;
+  border-radius:0;box-shadow:none;display:block;
+}
+#productDetailsContent{display:block}
+#closeProductDetails{
+  position:sticky;top:10px;float:right;margin:12px 14px -52px 0;z-index:15;
+  width:40px;height:40px;border:1px solid #e3e6eb;border-radius:50%;
+  background:#fff;color:#17243a;font-size:25px;cursor:pointer;box-shadow:0 2px 8px #00000012;
+}
+.fm-product-page{padding:18px 22px 44px;clear:both}
+.fm-product-breadcrumb{font-size:12px;color:#727b88;margin:4px 0 16px}
+.fm-product-breadcrumb span{color:#a17b39}
+.fm-product-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start}
+.fm-product-gallery{min-width:0}
+.fm-product-main-image{height:420px;background:#fff;border:1px solid #e8ebef;border-radius:8px;display:grid;place-items:center;padding:22px;cursor:zoom-in}
+.fm-product-main-image img{width:100%;height:100%;object-fit:contain}
+.fm-product-thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px}
+.fm-product-thumb{width:68px;height:68px;flex:0 0 68px;border:1px solid #dfe3e8;border-radius:6px;background:#fff;padding:4px;cursor:pointer}
+.fm-product-thumb.active{border:2px solid #b58a37}
+.fm-product-thumb img{width:100%;height:100%;object-fit:contain}
+.fm-product-info{padding:4px 2px}
+.fm-product-brand{font-size:12px;color:#8a6b32;font-weight:800;text-transform:uppercase;letter-spacing:1.1px;margin:0 0 8px}
+.fm-product-title{font-size:25px;line-height:1.35;color:#202a3a;margin:0 0 12px;font-weight:700}
+.fm-product-meta{font-size:12px;color:#727b88;border-bottom:1px solid #eceff2;padding:0 0 14px;margin-bottom:16px}
+.fm-product-pricebox{background:#faf9f6;border-radius:8px;padding:16px;margin:0 0 16px}
+.fm-product-price{font-size:29px;font-weight:800;color:#17243a}
+.fm-product-price-note{font-size:12px;color:#78808c;margin-top:5px}
+.fm-product-stock{font-size:13px;color:#247247;margin:12px 0}
+.fm-product-stock.is-request{color:#8a6428}
+.fm-product-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.fm-product-buy,.fm-product-cart{min-height:48px;border-radius:7px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
+.fm-product-buy{border:1px solid #10223b;background:#10223b;color:#fff}
+.fm-product-cart{border:1px solid #c49a4b;background:#fff;color:#17243a}
+.fm-product-delivery{border:1px solid #e6e9ee;border-radius:8px;padding:14px;margin:16px 0}
+.fm-product-delivery h3{font-size:14px;margin:0 0 10px;color:#263247}
+.fm-product-delivery p{font-size:12px;line-height:1.55;color:#687386;margin:7px 0}
+.fm-product-seller{border-top:1px solid #eceff2;padding:14px 0;font-size:12px;color:#667080}
+.fm-product-section{border-top:8px solid #f3f4f6;margin-top:28px;padding:22px 0 8px}
+.fm-product-section h3{font-size:19px;color:#17243a;margin:0 0 14px}
+.fm-product-description{font-size:14px;line-height:1.8;color:#4c5666;white-space:pre-line}
+.fm-product-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fm-product-related .fm-related-card{min-width:0}
+@media(max-width:720px){
+ #productDetailsViewer{padding:0}
+ #productDetailsViewer .fm-details-card{width:100%;min-height:100vh;margin:0}
+ .fm-product-page{padding:12px 13px 88px}
+ .fm-product-layout{grid-template-columns:1fr;gap:14px}
+ .fm-product-main-image{height:285px;padding:14px}
+ .fm-product-info{padding:0}
+ .fm-product-title{font-size:20px}
+ .fm-product-price{font-size:25px}
+ .fm-product-actions{grid-template-columns:1fr 1fr;position:sticky;bottom:0;background:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:12}
+ .fm-product-buy,.fm-product-cart{font-size:12px;min-height:46px;padding:10px 7px}
+ .fm-product-related{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .fm-product-section{margin-top:20px;padding-top:18px}
+ #closeProductDetails{margin:8px 9px -48px 0}
+}
+
 document.head.appendChild(marketplaceStyle);
 
 // ------------------------------------------------------
@@ -384,127 +451,120 @@ function openProductDetails(productId) {
   const product = allProducts.find(
     p => String(p["Founders Sample Products"]) === String(productId)
   );
-
   if (!product) return;
 
   const supplierOrder = product.fulfillment_type === "supplier_order";
-  const image = product.image_url || "";
   const name = product["Fashion"] || "Product";
-  const description = product.description ||
-    "Contact us for more information about this product.";
-const eligibleRelated = allProducts.filter(p =>
+  const description = product.description || "Contact us for more information about this product.";
+  let galleryImages = [];
+  if (product.image_url) galleryImages.push(product.image_url);
+  if (Array.isArray(product.property_images)) galleryImages.push(...product.property_images);
+  else if (typeof product.property_images === "string") {
+    try {
+      const parsed = JSON.parse(product.property_images);
+      if (Array.isArray(parsed)) galleryImages.push(...parsed);
+    } catch (_) {}
+  }
+  galleryImages = [...new Set(galleryImages.filter(Boolean))].slice(0, 8);
+  const mainImage = galleryImages[0] || "";
+  const price = supplierOrder ? "Price on request" : formatUGX(product.price_ugx);
+  const stockQty = Number(product.stock_quantity || 0);
+  const stockText = stockQty > 0
+    ? stockQty + " in stock"
+    : "Availability confirmed when you place your order";
+  const category = categoryOptions.find(c => String(c.id) === String(product.category_id));
+  const brand = product.brand || product.Brand || "THE FOUNDERS MARKET";
+  const relatedProducts = allProducts.filter(p =>
     String(p["Founders Sample Products"]) !== String(productId) &&
     String(p.Active || "").toLowerCase() === "active" &&
     p.image_url
-  );
-  const sameCategory = eligibleRelated.filter(p =>
-    String(p.category_id) === String(product.category_id)
-  );
-  const otherCategories = eligibleRelated.filter(p =>
-    String(p.category_id) !== String(product.category_id)
-  );
-  const relatedProducts = [...sameCategory, ...otherCategories].slice(0, 10);
-
-  const price = supplierOrder
-    ? "Price on request"
-    : formatUGX(product.price_ugx);
+  ).sort((a,b) => Number(String(b.category_id) === String(product.category_id)) -
+                  Number(String(a.category_id) === String(product.category_id))).slice(0,8);
 
   detailsContent.innerHTML = `
-    <div class="fm-details-image-area">
-      ${image
-        ? `<img
-             class="fm-details-image"
-             id="detailsProductImage"
-             src="${escapeHTML(image)}"
-             alt="${escapeHTML(name)}"
-           >`
-        : `<div class="fm-details-no-image">
-             <p>Product image unavailable</p>
-           </div>`
-      }
-    </div>
-
-    <div class="fm-details-info">
-      <div class="fm-details-label">THE FOUNDERS MARKET</div>
-
-      <h2 class="fm-details-title">
-        ${escapeHTML(name)}
-      </h2>
-
-      <div class="fm-details-price">
-        ${price}
-      </div>
-
-      <p class="fm-details-description">
-        ${escapeHTML(description)}
-      </p>
-            <div class="fm-related-products">
-
-
-
-  <h3>You May Also Like</h3>
-  <p class="fm-related-intro">Explore more finds from across THE FOUNDERS MARKET before you place your order.</p>
-  <div class="fm-related-grid">
-    ${relatedProducts.map(item => {
-      const itemId = escapeHTML(item["Founders Sample Products"]);
-      const itemName = escapeHTML(item["Fashion"] || "Product");
-      const itemDescription = escapeHTML(item.description || "Contact us for more information about this product.");
-      const itemSupplier = item.fulfillment_type === "supplier_order";
-      return `
-        <article class="fm-related-card">
-          <img src="${escapeHTML(item.image_url || "")}" alt="${itemName}" loading="lazy">
-          <h4>${itemName}</h4>
-          <p class="fm-related-description">${itemDescription}</p>
-          <p class="fm-related-price">${itemSupplier ? "Price on request" : formatUGX(item.price_ugx)}</p>
-          <div class="fm-related-actions">
-            <button type="button" class="fm-related-view" data-product-id="${itemId}">View Product</button>
-            <button type="button" class="fm-related-add" data-product-id="${itemId}" data-supplier="${itemSupplier}">
-              ${itemSupplier ? "Request Quote" : "Add to Cart"}
-            </button>
+    <div class="fm-product-page">
+      <div class="fm-product-breadcrumb">Home <span>›</span> ${escapeHTML(category?.name || "Shop")} <span>›</span> ${escapeHTML(name)}</div>
+      <div class="fm-product-layout">
+        <div class="fm-product-gallery">
+          <div class="fm-product-main-image" id="fmProductMainImage">
+            ${mainImage ? `<img id="fmProductHeroImage" src="${escapeHTML(mainImage)}" alt="${escapeHTML(name)}">` : '<div class="fm-details-no-image">Product image unavailable</div>'}
           </div>
-        </article>`;
-    }).join("")}
-  </div>
-</div>
-  
-      <div class="fm-details-stock">
-  Available for order
-</div>
-      <button
-  class="fm-details-action"
-  id="detailsActionButton"
->
-  ${supplierOrder
-    ? "Request Supplier Quote"
-    : "Add to Shopping Bag"
-  }
-</button>
+          ${galleryImages.length > 1 ? `<div class="fm-product-thumbs">${galleryImages.map((url,i) => `
+            <button class="fm-product-thumb ${i===0?'active':''}" type="button" data-gallery-image="${escapeHTML(url)}" aria-label="View product image ${i+1}">
+              <img src="${escapeHTML(url)}" alt="">
+            </button>`).join("")}</div>` : ""}
+        </div>
+        <div class="fm-product-info">
+          <p class="fm-product-brand">${escapeHTML(brand)}</p>
+          <h1 class="fm-product-title">${escapeHTML(name)}</h1>
+          <div class="fm-product-meta">${category ? "Category: " + escapeHTML(category.name) + " · " : ""}Sold through THE FOUNDERS MARKET</div>
+          <div class="fm-product-pricebox">
+            <div class="fm-product-price">${price}</div>
+            <div class="fm-product-price-note">Listed price in Uganda Shillings</div>
+          </div>
+          <div class="fm-product-stock ${stockQty > 0 ? "" : "is-request"}">${escapeHTML(stockText)}</div>
+          <div class="fm-product-actions">
+            <button type="button" class="fm-product-buy" id="fmProductBuy">${supplierOrder ? "Request a Quote" : "Add to Shopping Bag"}</button>
+            <button type="button" class="fm-product-cart" id="fmProductAdd">${supplierOrder ? "Contact Seller" : "Buy / Order"}</button>
+          </div>
+          <div class="fm-product-delivery">
+            <h3>Delivery & order information</h3>
+            <p>Delivery availability, fees and estimated timing depend on your location and the product.</p>
+            <p>Our team will contact you after your order to confirm availability, delivery and payment arrangements.</p>
+          </div>
+          <div class="fm-product-seller"><strong>Seller support</strong><br>Order follow-up and customer assistance through THE FOUNDERS MARKET.</div>
+        </div>
+      </div>
+      <section class="fm-product-section">
+        <h3>Product Description</h3>
+        <div class="fm-product-description">${escapeHTML(description)}</div>
+      </section>
+      <section class="fm-product-section">
+        <h3>Customers also viewed</h3>
+        <div class="fm-product-related">
+          ${relatedProducts.map(item => {
+            const itemId = escapeHTML(item["Founders Sample Products"]);
+            const itemName = escapeHTML(item["Fashion"] || "Product");
+            const itemSupplier = item.fulfillment_type === "supplier_order";
+            return `
+              <article class="fm-related-card">
+                <img src="${escapeHTML(item.image_url || "")}" alt="${itemName}" loading="lazy">
+                <h4>${itemName}</h4>
+                <p class="fm-related-price">${itemSupplier ? "Price on request" : formatUGX(item.price_ugx)}</p>
+                <div class="fm-related-actions">
+                  <button type="button" class="fm-related-view" data-product-id="${itemId}">View Product</button>
+                  <button type="button" class="fm-related-add" data-product-id="${itemId}" data-supplier="${itemSupplier}">${itemSupplier ? "Request Quote" : "Add to Bag"}</button>
+                </div>
+              </article>`;
+          }).join("")}
+        </div>
+      </section>
     </div>
   `;
 
-  detailsViewer.style.display = "flex";
+  detailsViewer.style.display = "block";
 
-  const actionButton = document.getElementById("detailsActionButton");
-
-  actionButton.addEventListener("click", () => {
+  const addProductToBag = () => {
     closeProductDetails();
+    if (supplierOrder) requestSupplierQuote(productId);
+    else addToCart(productId);
+  };
+  document.getElementById("fmProductBuy")?.addEventListener("click", addProductToBag);
+  document.getElementById("fmProductAdd")?.addEventListener("click", addProductToBag);
 
-    if (supplierOrder) {
-      requestSupplierQuote(productId);
-    } else {
-      addToCart(productId);
-    }
-  });
-
-  const detailsImage = document.getElementById("detailsProductImage");
-
-  if (detailsImage) {
-    detailsImage.addEventListener("click", () => {
-      openProductImage(image, name);
-    });
+  const heroImage = document.getElementById("fmProductHeroImage");
+  if (heroImage) {
+    document.getElementById("fmProductMainImage")?.addEventListener("click", () => openProductImage(heroImage.src, name));
   }
 }
 detailsContent.addEventListener("click", event => {
+  const thumb = event.target.closest(".fm-product-thumb");
+  if (thumb) {
+    const hero = document.getElementById("fmProductHeroImage");
+    if (hero) hero.src = thumb.dataset.galleryImage;
+    detailsContent.querySelectorAll(".fm-product-thumb").forEach(node => node.classList.toggle("active", node === thumb));
+    return;
+  }
   const relatedButton = event.target.closest(".fm-related-view");
   const addButton = event.target.closest(".fm-related-add");
 
