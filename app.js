@@ -29,6 +29,40 @@ const checkoutButton = document.getElementById("checkoutButton");
 
 const refreshButton = document.getElementById("refreshProducts");
 
+// Small, non-blocking catalogue loading indicator.
+const productLoadingIndicator = document.createElement("div");
+productLoadingIndicator.id = "fmProductLoading";
+productLoadingIndicator.className = "fm-product-loading";
+productLoadingIndicator.setAttribute("role", "status");
+productLoadingIndicator.setAttribute("aria-live", "polite");
+productLoadingIndicator.hidden = true;
+productLoadingIndicator.innerHTML = '<span class="fm-loading-spinner" aria-hidden="true"></span><span>Loading products…</span>';
+document.body.appendChild(productLoadingIndicator);
+
+const productLoadingStyle = document.createElement("style");
+productLoadingStyle.textContent = `
+  .fm-product-loading {
+    position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom));
+    transform:translateX(-50%); z-index:99980; display:flex; align-items:center;
+    gap:9px; padding:10px 15px; border:1px solid rgba(196,154,75,.45);
+    border-radius:999px; background:#111d31; color:#fff; font:600 12px/1.2 Arial,sans-serif;
+    box-shadow:0 6px 22px rgba(0,0,0,.2); pointer-events:none;
+  }
+  .fm-product-loading[hidden] { display:none !important; }
+  .fm-loading-spinner {
+    width:15px; height:15px; flex:0 0 15px; border:2px solid rgba(255,255,255,.35);
+    border-top-color:#e8c879; border-radius:50%; animation:fmProductSpin .75s linear infinite;
+  }
+  @keyframes fmProductSpin { to { transform:rotate(360deg); } }
+  @media(prefers-reduced-motion:reduce) { .fm-loading-spinner { animation:none; } }
+`;
+document.head.appendChild(productLoadingStyle);
+
+function setProductLoading(isLoading) {
+  if (productLoadingIndicator) productLoadingIndicator.hidden = !isLoading;
+}
+
+
 let activeCategory = "All";
 let allProducts = [];
 let cart = [];
@@ -961,6 +995,7 @@ closeCart?.addEventListener("click", () => {
 
 async function loadProducts() {
   if (!grid) { console.error("Product grid not found."); return; }
+  setProductLoading(true);
   try {
     // Show the first batch quickly, then complete the catalogue in the background.
     const pageSize = 250;
@@ -1008,6 +1043,8 @@ async function loadProducts() {
   } catch (error) {
     console.error("Product loading error:", error);
     if (!allProducts.length) grid.innerHTML = "<p>Products could not be loaded. Please try again.</p>";
+  } finally {
+    setProductLoading(false);
   }
 }
 
