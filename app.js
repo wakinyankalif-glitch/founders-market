@@ -1004,7 +1004,7 @@ async function loadProducts() {
   let firstBatchShown = false;
   try {
     // Render a small first batch quickly. The remaining catalogue loads in the background.
-    const pageSize = 100;
+    const pageSize = 40;
     const endpoint = `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active&order=%22Founders%20Sample%20Products%22.asc`;
     const firstResponse = await fetch(endpoint, {
       headers: { apikey: SUPABASE_KEY, Range: `0-${pageSize - 1}`, Prefer: "count=exact" }
