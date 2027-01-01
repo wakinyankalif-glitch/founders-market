@@ -638,10 +638,6 @@ function renderProducts() {
     );
   }
 
-  if (resultCount) {
-    resultCount.textContent = filtered.length + " products";
-  }
-
   if (filtered.length === 0) {
     grid.innerHTML = "<p>No matching products found.</p>";
     return;
