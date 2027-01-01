@@ -1700,3 +1700,24 @@ body.menu-open { overflow:hidden; }
   }
   .topbar .search-wrap{grid-column:1/-1!important;grid-row:2!important}
 }
+
+
+/* FORCE THE MARKETPLACE DRAWER TO ENTER FROM THE RIGHT EDGE */
+#marketMenu.market-menu{
+  position:fixed!important;
+  top:0!important;
+  right:0!important;
+  left:auto!important;
+  bottom:0!important;
+  margin:0!important;
+  width:min(370px,88vw)!important;
+  max-width:88vw!important;
+  transform:translate3d(105%,0,0)!important;
+  transition:transform .25s ease!important;
+  z-index:1001!important;
+}
+#marketMenu.market-menu.is-open{
+  right:0!important;
+  left:auto!important;
+  transform:translate3d(0,0,0)!important;
+}
