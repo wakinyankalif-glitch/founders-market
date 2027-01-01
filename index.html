@@ -34,11 +34,10 @@
       <input id="searchInput" type="search" placeholder="Search products, brands and categories..." aria-label="Search products or shops">
     </div>
 
-    <nav class="main-navigation" aria-label="Main navigation">
-      <a href="#shop">Discover</a>
-      <a href="#benefits">About</a>
-      <a href="track-order.html">Track Order</a>
-    </nav>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open marketplace menu" aria-expanded="false" aria-controls="marketMenu">
+      <span></span><span></span><span></span>
+      <b>Menu</b>
+    </button>
 
     <button id="cartButton" class="cart-button" aria-label="Open cart">
       <span>Shopping Bag</span>
@@ -46,7 +45,32 @@
     </button>
   </header>
 
-  <div class="category-nav-wrap"><div id="categories" class="category-list" aria-label="Shop categories"></div></div>
+  <div id="menuBackdrop" class="menu-backdrop" hidden></div>
+  <aside id="marketMenu" class="market-menu" aria-label="Marketplace menu" aria-hidden="true">
+    <div class="market-menu-head">
+      <strong>Explore THE FOUNDERS MARKET</strong>
+      <button id="menuClose" type="button" aria-label="Close menu">×</button>
+    </div>
+    <section class="menu-section">
+      <h2>My Account</h2>
+      <a href="account.html">My account</a>
+      <a href="my-orders.html">Orders</a>
+      <a href="account.html#reviews">Pending Reviews</a>
+      <a href="account.html#vouchers">Vouchers</a>
+      <a href="account.html#wishlist">Wishlist</a>
+    </section>
+    <section class="menu-section">
+      <h2>Our Categories</h2>
+      <a class="menu-all-categories" href="#shop" data-menu-close>See All Products</a>
+      <div id="categories" class="category-list menu-category-list" aria-label="Shop categories"></div>
+    </section>
+    <section class="menu-section">
+      <h2>Our Services</h2>
+      <a href="track-order.html">Track My Order</a>
+      <a href="#benefits" data-menu-close>Customer Support</a>
+      <a href="account.html">Sell on THE FOUNDERS MARKET</a>
+    </section>
+  </aside>
 
   <main id="main-content">
   <section class="hero founders-world">
@@ -209,6 +233,41 @@
 </div>
 
   <div id="toast" class="toast" role="status"></div>
+
+  <script>
+(() => {
+  const menu = document.getElementById("marketMenu");
+  const toggle = document.getElementById("menuToggle");
+  const close = document.getElementById("menuClose");
+  const backdrop = document.getElementById("menuBackdrop");
+  if (!menu || !toggle || !close || !backdrop) return;
+  const openMenu = () => {
+    menu.classList.add("is-open");
+    backdrop.hidden = false;
+    menu.setAttribute("aria-hidden", "false");
+    toggle.setAttribute("aria-expanded", "true");
+    document.body.classList.add("menu-open");
+  };
+  const closeMenu = () => {
+    menu.classList.remove("is-open");
+    backdrop.hidden = true;
+    menu.setAttribute("aria-hidden", "true");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open");
+  };
+  toggle.addEventListener("click", openMenu);
+  close.addEventListener("click", closeMenu);
+  backdrop.addEventListener("click", closeMenu);
+  menu.addEventListener("click", event => {
+    if (event.target.closest("[data-menu-close]")) closeMenu();
+    if (event.target.closest(".category-chip")) closeMenu();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+  });
+})();
+</script>
+
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=177"></script>
 <script src="homepage-shelves.js?v=44"></script>
