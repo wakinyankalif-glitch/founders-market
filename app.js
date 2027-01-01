@@ -505,7 +505,7 @@ function openProductDetails(productId) {
           <div class="fm-product-stock ${stockQty > 0 ? "" : "is-request"}">${escapeHTML(stockText)}</div>
           <div class="fm-product-actions">
             <button type="button" class="fm-product-buy" id="fmProductBuy">${supplierOrder ? "Request a Quote" : "Add to Shopping Bag"}</button>
-            <button type="button" class="fm-product-cart" id="fmProductAdd">${supplierOrder ? "Contact Seller" : "Buy / Order"}</button>
+            <button type="button" class="fm-product-cart" id="fmProductAdd">${supplierOrder ? "Contact Seller" : "Order Now"}</button>
           </div>
           <div class="fm-product-delivery">
             <h3>Delivery & order information</h3>
