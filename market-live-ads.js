@@ -10,8 +10,19 @@
     rail.className = "fm-live-ads " + extraClass;
     rail.setAttribute("aria-label","Live marketplace product advertisements");
     const valid = products.filter(p => p && p.image_url && p["Founders Sample Products"] && String(p.Active || "").toLowerCase()==="active");
-    const stride = Math.max(1, Math.floor(valid.length / 18));
-    const selected = valid.filter((product,index) => index % stride === 0).slice(0,18);
+    const groups = new Map();
+    valid.forEach(product => {
+      const key = String(product.category_id || "other");
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(product);
+    });
+    const queues = Array.from(groups.values());
+    const selected = [];
+    while (selected.length < 18 && queues.some(queue => queue.length)) {
+      queues.forEach(queue => {
+        if (queue.length && selected.length < 18) selected.push(queue.shift());
+      });
+    }
     const cards = selected.map((p,i) => {
       const name = p.Fashion || "Featured product";
       const price = p.fulfillment_type === "supplier_order" ? "Ask for price" : money(p.price_ugx);
