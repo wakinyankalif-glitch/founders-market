@@ -550,7 +550,17 @@ function openProductDetails(productId) {
     else addToCart(productId);
   };
   document.getElementById("fmProductBuy")?.addEventListener("click", addProductToBag);
-  document.getElementById("fmProductAdd")?.addEventListener("click", addProductToBag);
+  document.getElementById("fmProductAdd")?.addEventListener("click", () => {
+    closeProductDetails();
+    if (supplierOrder) {
+      requestSupplierQuote(productId);
+    } else {
+      const message = "Hello THE FOUNDERS MARKET, I would like to order: " +
+        name + " — " + formatUGX(product.price_ugx) +
+        ". Please confirm availability, delivery fee and payment arrangements.";
+      window.open("https://wa.me/256774189070?text=" + encodeURIComponent(message), "_blank");
+    }
+  });
 
   const heroImage = document.getElementById("fmProductHeroImage");
   if (heroImage) {
