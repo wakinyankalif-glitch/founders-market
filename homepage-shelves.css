@@ -2792,8 +2792,15 @@ html, body { overflow-x: clip; }
   transform:translate3d(0,0,0)!important;
 }
 
-/* Hide the Shopping Bag control while the side menu is open */
-body.menu-open .topbar .cart-button{
-  visibility:hidden!important;
-  pointer-events:none!important;
+
+
+/* SHOPPING BAG DRAWER: overlay the sticky header and search bar */
+#cartPanel.drawer{
+  position:fixed!important;
+  inset:0!important;
+  z-index:1102!important;
+}
+#cartPanel .drawer-card{
+  position:relative!important;
+  z-index:1103!important;
 }
