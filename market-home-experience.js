@@ -59,12 +59,6 @@
     renderHome(products);
     renderInsideProduct(products);
   }
-  document.addEventListener("click",event=>{
-    const card=event.target.closest("[data-fm-ad-product]");
-    if(!card)return;
-    event.preventDefault();event.stopPropagation();
-    if(typeof openProductDetails==="function")openProductDetails(card.dataset.fmAdProduct);
-  },true);
   const observer=new MutationObserver(refresh);
   observer.observe(document.body,{childList:true,subtree:true});
   let tries=0;
