@@ -140,7 +140,7 @@ function showShelves() {
     products: allProducts.filter(p =>
       String(p.category_id) === shelf.id &&
       (!shelf.test || shelf.test(String(p["Fashion"] || "")))
-    )
+    ).slice(0, 8)
   })).filter(shelf => shelf.products.length);
 
 const bannerStyles = {
