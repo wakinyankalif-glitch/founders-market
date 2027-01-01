@@ -70,7 +70,7 @@
     const description = esc(product.description || "Contact us for more product information.");
    
     return `
-      <article class="product-card">
+      <article class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
         <div class="product-image">
           ${advertisedProductIds.has(String(product["Founders Sample Products"])) ? '<span class="fm-product-ad-label">ADVERTISEMENT</span>' : ""}
           ${image
@@ -183,7 +183,7 @@ const previews = [...previewProducts, ...previewProducts];
 
         <div class="banner-product-previews">
           ${previews.map(p => `
-            <div class="banner-mini-product">
+            <div class="banner-mini-product" data-product-id="${esc(p["Founders Sample Products"])}" role="link" tabindex="0" aria-label="View ${esc(p["Fashion"] || "Product")}">
               <img class="product-preview" src="${esc(p.image_url)}"
                    alt="${esc(p["Fashion"] || "Product")}"
                    loading="lazy">
@@ -430,16 +430,20 @@ const previews = [...previewProducts, ...previewProducts];
     const explore = event.target.closest(".shelf-explore");
     const details = event.target.closest(".view-details");
     const add = event.target.closest(".add-to-cart");
-    const image = event.target.closest(".product-preview");
+    const productCard = event.target.closest("[data-product-id]");
 
     if (explore) {
       activeCategory = explore.dataset.shelfCategory;
       renderCategories();
       renderHomepage();
       document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
-        } else if (details) {
+    } else if (details) {
+      event.preventDefault();
+      event.stopPropagation();
       openProductDetails(details.dataset.productId);
     } else if (add) {
+      event.preventDefault();
+      event.stopPropagation();
       const productId = add.dataset.productId;
       const product = allProducts.find(p =>
         String(p["Founders Sample Products"]) === String(productId)
@@ -447,12 +451,18 @@ const previews = [...previewProducts, ...previewProducts];
       if (product?.fulfillment_type === "supplier_order") {
         requestSupplierQuote(productId);
       } else {
-        // Open product details first so shoppers can review recommendations before adding.
         openProductDetails(productId);
       }
-    } else if (image) {
-      openProductImage(image.src, image.alt);
+    } else if (productCard) {
+      // Every product image, title and card opens its own matching product page.
+      openProductDetails(productCard.dataset.productId);
     }
+  });
+
+  shelvesEl.addEventListener("keydown", event => {
+    if ((event.key !== "Enter" && event.key !== " ") || !event.target.matches("[data-product-id][role='link']")) return;
+    event.preventDefault();
+    openProductDetails(event.target.dataset.productId);
   });
 
   // IN-FLOW ADVERTISING: independent products, filtered against the live catalogue.
