@@ -2055,3 +2055,32 @@ body {
     font-size: 12px;
   }
 }
+
+
+/* Phase 4 — cart feedback animations; existing cart logic remains unchanged */
+@keyframes fmCartBadgeBounce {
+  0%, 100% { transform: scale(1); }
+  28% { transform: scale(1.38); }
+  52% { transform: scale(.88); }
+  72% { transform: scale(1.16); }
+}
+#cartButton.fm-cart-bounce #cartCount {
+  animation: fmCartBadgeBounce .55s ease;
+  transform-origin: center;
+}
+.add-to-cart.fm-cart-added {
+  background: #168548 !important;
+  color: #fff !important;
+  border-color: #168548 !important;
+}
+#toast.show {
+  opacity: 1;
+}
+#toast {
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 10050;
+  box-shadow: 0 5px 18px #0003;
+}
+@media (prefers-reduced-motion: reduce) {
+  #cartButton.fm-cart-bounce #cartCount { animation: none; }
+}
