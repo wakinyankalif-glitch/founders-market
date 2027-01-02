@@ -221,11 +221,13 @@ function renderFlashDeals() {
     })
     .slice(0, 4);
 
+  const flashSection = flashEl.closest(".fm-flash-section");
   if (!featured.length) {
-    flashEl.innerHTML = '<p class="fm-flash-empty">No genuine discounted products are available for Flash Sales yet.</p>';
+    flashEl.innerHTML = "";
+    if (flashSection) flashSection.hidden = true;
     return;
   }
-
+  if (flashSection) flashSection.hidden = false;
   flashEl.innerHTML = featured.map(card).join("");
 }
 
@@ -357,21 +359,105 @@ const previews = [...previewProducts, ...previewProducts];
       campaignSlot.dataset.adClickReady = "true";
     }
   }
-  shelvesEl.innerHTML = visible.map((shelf, i) => `
-    <section class="product-shelf">
-      <div class="shelf-heading">
-        <div>
-          <h3>${esc(shelf.title)}</h3>
+  const adProduct = (pattern, categoryId) => productPool.find(p =>
+    (!categoryId || String(p.category_id) === categoryId) &&
+    pattern.test(nameOf(p)) && p.image_url
+  ) || productPool.find(p => pattern.test(nameOf(p)) && p.image_url) || null;
+
+  const homepageAds = [
+    {
+      after: "Mobile Phones", key: "audio", theme: "navy",
+      title: "EARBUDS & AUDIO",
+      subtitle: "Oraimo, Sony, JBL from UGX 50,000",
+      action: "Shop Audio",
+      image: adProduct(/earbud|earphone|headphone|speaker|soundbar|audio|subwoofer/i, electronicsId)
+    },
+    {
+      after: "Televisions", key: "fridges", theme: "orange",
+      title: "FRIDGES & FREEZERS",
+      subtitle: "Hisense, LG, Samsung - Pay on Delivery",
+      action: "Shop Appliances",
+      image: adProduct(/fridge|refrigerator|freezer/i, electronicsId)
+    },
+    {
+      after: "Home & Living", key: "fashion", theme: "purple",
+      title: "FASHION SALE",
+      subtitle: "Shoes, Bags & Clothes from UGX 30,000",
+      action: "Shop Fashion",
+      image: adProduct(/shoe|sneaker|dress|shirt|bag|jean|trouser|clothing|fashion/i, "af0fd1b2-4071-43f2-bf71-5765167c3093")
+    },
+    {
+      after: "Fashion", key: "beauty", theme: "teal",
+      title: "BEAUTY ESSENTIALS",
+      subtitle: "Skincare & Personal Care from UGX 15,000",
+      action: "Shop Beauty",
+      image: adProduct(/skincare|skin care|lotion|beauty|cosmetic|makeup|perfume|hair care/i, "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2")
+    },
+    {
+      after: "Beauty", key: "computing", theme: "red",
+      title: "LAPTOPS & COMPUTING",
+      subtitle: "HP, Dell, Lenovo from UGX 850,000",
+      action: "Shop Computing",
+      image: adProduct(/laptop|notebook|macbook|chromebook|desktop|computer|monitor|printer/i, electronicsId)
+    },
+    {
+      after: "Beauty", key: "all", theme: "green",
+      title: "PAY ON DELIVERY",
+      subtitle: "Kampala, Wakiso, Mukono - Order on WhatsApp",
+      action: "Order Now",
+      image: adProduct(/fridge|refrigerator|freezer|washing machine|microwave|sofa|mattress/i) || productPool[0] || null
+    }
+  ];
+
+  const renderHomepageAd = ad => {
+    const image = ad.image && ad.image.image_url
+      ? `<img class="fm-category-ad-image" src="${esc(ad.image.image_url)}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true">`
+      : "";
+    return `
+      <a class="fm-category-ad fm-category-ad-${ad.theme}" href="#productGrid" data-fm-ad-filter="${ad.key}" aria-label="${esc(ad.title)}. ${esc(ad.subtitle)}. ${esc(ad.action)}">
+        <span class="fm-category-ad-copy">
+          <strong>${esc(ad.title)}</strong>
+          <small>${esc(ad.subtitle)}</small>
+          <span class="fm-category-ad-action">${esc(ad.action)} <b>→</b></span>
+        </span>
+        ${image}
+      </a>`;
+  };
+
+  const renderBrandStrip = () => `
+    <nav class="fm-brand-strip" aria-label="Shop by brand">
+      <strong>TOP BRANDS</strong>
+      ${["Samsung","Tecno","Infinix","LG","Hisense","Oraimo"].map(brand =>
+        `<button type="button" data-fm-brand="${brand}">${brand}</button>`
+      ).join("")}
+    </nav>`;
+
+  const renderedAdKeys = new Set();
+  const shelfMarkup = visible.map((shelf, i) => {
+    let markup = `
+      <section class="product-shelf">
+        <div class="shelf-heading">
+          <div><h3>${esc(shelf.title)}</h3></div>
+          <button class="shelf-explore" data-shelf-category="${esc(shelf.id)}">
+            Explore all <span>→</span>
+          </button>
         </div>
-        <button class="shelf-explore" data-shelf-category="${esc(shelf.id)}">
-          Explore all <span>→</span>
-        </button>
-      </div>
-      <div class="shelf-track" id="fm-shelf-${i}">
-        ${shelf.products.map(card).join("")}
-      </div>
-    </section>
-  `).join("");
+        <div class="shelf-track" id="fm-shelf-${i}">
+          ${shelf.products.map(card).join("")}
+        </div>
+      </section>`;
+    homepageAds.filter(ad => ad.after === shelf.title).forEach(ad => {
+      markup += renderHomepageAd(ad);
+      renderedAdKeys.add(ad.key + ":" + ad.title);
+      if (shelf.title === "Televisions") markup += renderBrandStrip();
+    });
+    return markup;
+  }).join("");
+
+  // Keep every campaign visible even when its related product shelf has no active items.
+  const remainingAds = homepageAds.filter(ad => !renderedAdKeys.has(ad.key + ":" + ad.title));
+  shelvesEl.innerHTML = shelfMarkup + remainingAds.map(renderHomepageAd).join("");
+
 
   // Auto-move the compact advert tiles continuously; pause while customers touch, drag or scroll.
   campaignSlot?.querySelectorAll(".fm-inline-ad-track").forEach(track => {
@@ -664,6 +750,26 @@ const previews = [...previewProducts, ...previewProducts];
       // Only product photos and titles open quick view; cart and wishlist actions stay separate.
       event.preventDefault();
       openProductQuickView(productCard.dataset.productId);
+    }
+  });
+
+  // Delegated handlers keep dynamically rendered ad banners and brand chips interactive.
+  document.addEventListener("click", event => {
+    const ad = event.target.closest(".fm-category-ad");
+    if (ad) {
+      event.preventDefault();
+      applyPromoFilter(ad.dataset.fmAdFilter || "all");
+      return;
+    }
+    const brand = event.target.closest("[data-fm-brand]");
+    if (brand) {
+      event.preventDefault();
+      promoFilter = "";
+      activeCategory = "All";
+      if (searchEl) searchEl.value = brand.dataset.fmBrand || "";
+      renderCategories();
+      renderHomepage();
+      document.getElementById("productGrid")?.scrollIntoView({behavior:"smooth",block:"start"});
     }
   });
 
