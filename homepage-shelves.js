@@ -327,7 +327,7 @@ function showShelves() {
   const electronicsProducts = categoryProducts(electronicsId);
   const fashionProducts = categoryProducts("af0fd1b2-4071-43f2-bf71-5765167c3093");
   const groceryProducts = categoryProducts(foodId);
-  const televisionProducts = electronicsProducts.filter(product => /television|\\btv\\b|smart tv|led tv|oled|qled/i.test(nameOf(product)));
+  const televisionProducts = electronicsProducts.filter(product => /television|\btv\b|smart tv|led tv|oled|qled/i.test(nameOf(product)));
   const phoneProducts = sortPhoneHomepageProducts(electronicsProducts.filter(product =>
     /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel/i.test(nameOf(product))
   ));
@@ -369,7 +369,7 @@ function showShelves() {
     {title:"Home",subtitle:"New Year Essentials • Make home feel better",categoryId:"d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a",items:uniqueSectionItems(homeCategoryProducts)},
     {title:"Beauty",subtitle:"New Year Essentials • Everyday self-care",categoryId:beautyId,items:uniqueSectionItems(beautyProducts)}
   ];
-  const shelfMarkup = rowData.map(row=>section(row.title,row.subtitle,row.categoryId,row.items)).join("");
+  const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.categoryId,row.items)+renderHomepageAd(homepageAds[index])).join("");
   shelvesEl.innerHTML = shelfMarkup;
 
 
