@@ -735,46 +735,62 @@ const previews = [...previewProducts, ...previewProducts];
 
 
 
-// Fill Flash Deals if empty - V4: preserve only real product discounts
-setTimeout(() => {
-  const flash = document.getElementById('flashDeals');
-  if (!flash || flash.querySelector('.product-card')) return;
+// LOGO + FLASH FIX — keep the existing logo and fill Flash Deals safely.
+(function(){
+  // Add a logo only on pages that do not already have one.
+  const header=document.querySelector('header,.market-header,.header');
+  if(header && !document.querySelector('.logo-text')){
+    const logo=document.createElement('a');
+    logo.className='logo-text';
+    logo.href='#';
+    logo.innerHTML='<span class="logo-icon">F</span><span><b>FOUNDERS</b><small>MARKET • Kampala</small></span>';
+    header.prepend(logo);
+    const style=document.createElement('style');
+    style.textContent=`.logo-text{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:#f68b1e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.logo-text b{color:#fff;display:block;font-size:15px;letter-spacing:.8px;line-height:1}
+.logo-text small{color:#ffb25e;display:block;font-size:9px;letter-spacing:1.5px;margin-top:3px}`;
+    document.head.appendChild(style);
+  }
 
-  const cards = [...document.querySelectorAll('#productShelves .product-card')].filter(card => {
-    const m = (card.innerText || '').match(/UGX\s*([\d,]+)/);
-    const price = m ? parseInt(m[1].replace(/,/g,''), 10) : 0;
-    return price > 50000;
-  });
+  // Fill Flash Deals only when the main homepage renderer has left it empty.
+  window.setTimeout(()=>{
+    const flash=document.getElementById('flashDeals');
+    if(!flash || flash.querySelector('.product-card')) return;
 
-  if (!cards.length) return;
-  flash.innerHTML = '';
-  flash.classList.add('product-grid');
+    const cards=[...document.querySelectorAll('#productShelves .product-card')].filter(card=>{
+      const priceMatch=(card.innerText||'').match(/UGX\\s*([\\d,]+)/);
+      const price=priceMatch ? parseInt(priceMatch[1].replace(/,/g,''),10) : 0;
+      // Only use products with a real stored discount, not an invented sale price.
+      return price>50000 && !!card.querySelector('.fm-discount-badge');
+    });
 
-  cards.slice(0, 4).forEach(card => {
-    const clone = card.cloneNode(true);
-    clone.style.position = 'relative';
+    if(!cards.length) return;
+    flash.innerHTML='';
+    flash.classList.add('product-grid');
 
-    // Preserve the source product image.
-    const originalImg = card.querySelector('img');
-    const clonedImg = clone.querySelector('img');
-    if (originalImg && clonedImg) {
-      clonedImg.src = originalImg.currentSrc || originalImg.src;
-      clonedImg.removeAttribute('loading');
-    }
+    cards.slice(0,4).forEach(card=>{
+      const clone=card.cloneNode(true);
+      clone.style.position='relative';
 
-    // The source card already calculates a real discount from original_price_ugx.
-    // Do not add made-up percentages or calculate a synthetic old price here.
+      const originalImage=card.querySelector('img');
+      const clonedImage=clone.querySelector('img');
+      if(originalImage && clonedImage){
+        clonedImage.src=originalImage.currentSrc || originalImage.src;
+        clonedImage.removeAttribute('loading');
+      }
 
-    const clonedButton = clone.querySelector('.add-to-cart') || clone.querySelector('button:last-of-type');
-    const originalButton = card.querySelector('.add-to-cart') || card.querySelector('button:last-of-type');
-    if (clonedButton && originalButton) {
-      clonedButton.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        originalButton.click();
-      });
-    }
-
-    flash.appendChild(clone);
-  });
-}, 800);
+      // Route cloned Add to Cart actions through the original live product button.
+      const clonedButton=clone.querySelector('.add-to-cart') || clone.querySelector('button:last-of-type');
+      const originalButton=card.querySelector('.add-to-cart') || card.querySelector('button:last-of-type');
+      if(clonedButton && originalButton){
+        clonedButton.addEventListener('click',event=>{
+          event.preventDefault();
+          event.stopPropagation();
+          originalButton.click();
+        });
+      }
+      flash.appendChild(clone);
+    });
+  },900);
+})();
