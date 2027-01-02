@@ -2971,3 +2971,13 @@ body.fm-quick-view-open .bottom-nav{visibility:hidden!important;pointer-events:n
   .topbar .topbar-main{min-height:64px}
   .topbar .search-wrap{max-width:720px!important;align-self:center!important}
 }
+
+
+/* Jan 2 2027 — official Founders Market wordmark and navy header */
+.topbar{background:#020617!important;color:#fff!important}
+.topbar .brand-logo-link{flex:1 1 auto!important;min-width:0!important;max-width:none!important;height:64px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important}
+.topbar .brand-logo{display:block!important;width:auto!important;height:52px!important;max-width:180px!important;object-fit:contain!important;object-position:center!important;border:0!important;background:transparent!important;mix-blend-mode:normal!important}
+.topbar .topbar-main{background:#020617!important}
+.topbar .cart-button .cart-count{border-color:#020617!important}
+@media(max-width:390px){.topbar .brand-logo-link{height:58px!important}.topbar .brand-logo{height:48px!important;max-width:160px!important}}
+@media(min-width:701px){.topbar .brand-logo-link{height:64px!important}.topbar .brand-logo{height:52px!important;max-width:180px!important}}
