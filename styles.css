@@ -2814,3 +2814,160 @@ body.fm-quick-view-open .bottom-nav{visibility:hidden!important;pointer-events:n
     padding:3px!important;
   }
 }
+
+
+/* Jan 2 2027 — corrected mobile header: Menu left, brand centre, Bag right */
+.topbar{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  min-height:0!important;
+  padding:0 12px 10px!important;
+  background:#0A1931!important;
+  position:sticky!important;
+  top:0!important;
+  z-index:10020!important;
+}
+.topbar .topbar-main{
+  width:100%;
+  min-height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.topbar .menu-toggle{
+  order:0!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  justify-self:auto!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  margin:0!important;
+  padding:3px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:1px!important;
+  border:1px solid rgba(255,255,255,.65)!important;
+  border-radius:10px!important;
+  background:transparent!important;
+  color:#fff!important;
+  cursor:pointer!important;
+}
+.topbar .menu-toggle .menu-hamburger{
+  display:block!important;
+  font-size:21px!important;
+  line-height:22px!important;
+  font-weight:800!important;
+}
+.topbar .menu-toggle b{
+  display:block!important;
+  color:#fff!important;
+  font-size:9px!important;
+  line-height:12px!important;
+  font-weight:800!important;
+}
+.topbar .brand.logo-text{
+  order:1!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  text-align:center!important;
+}
+.topbar .brand-mark.logo-icon{
+  flex:0 0 34px!important;
+  width:34px!important;
+  height:34px!important;
+  border-radius:8px!important;
+  font-size:18px!important;
+}
+.topbar .brand-name{min-width:0;text-align:left}
+.topbar .brand-name b{font-size:13px!important;white-space:nowrap!important}
+.topbar .brand-name small{font-size:7px!important;letter-spacing:1px!important;white-space:nowrap!important}
+.topbar .cart-button{
+  order:2!important;
+  position:relative!important;
+  flex:0 0 auto!important;
+  min-width:44px!important;
+  height:44px!important;
+  margin:0!important;
+  padding:0 10px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  border:1px solid rgba(255,255,255,.65)!important;
+  border-radius:10px!important;
+  background:transparent!important;
+  color:#fff!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+.topbar .cart-button .cart-icon{
+  display:inline-block!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  color:#fff!important;
+  font-size:19px!important;
+  line-height:1!important;
+}
+.topbar .cart-button .cart-label{
+  display:inline!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  color:#fff!important;
+  font-size:11px!important;
+  line-height:1!important;
+}
+.topbar .cart-button .cart-count{
+  position:absolute!important;
+  top:-6px!important;
+  right:-6px!important;
+  display:grid!important;
+  place-items:center!important;
+  min-width:20px!important;
+  height:20px!important;
+  margin:0!important;
+  padding:0 5px!important;
+  border:2px solid #0A1931!important;
+  border-radius:20px!important;
+  background:#f68b1e!important;
+  color:#fff!important;
+  font-size:10px!important;
+  line-height:1!important;
+  font-weight:900!important;
+}
+.topbar .search-wrap{
+  order:1!important;
+  width:100%!important;
+  min-height:40px!important;
+  margin:0!important;
+  display:flex!important;
+  align-items:center!important;
+}
+@media(max-width:390px){
+  .topbar .cart-button{width:44px!important;padding:0!important}
+  .topbar .cart-button .cart-label{display:none!important}
+  .topbar .cart-button .cart-icon{font-size:21px!important}
+  .topbar .brand-mark.logo-icon{display:none!important}
+  .topbar .brand-name b{font-size:12px!important}
+}
+@media(min-width:701px){
+  .topbar{padding:8px 5vw 12px!important}
+  .topbar .topbar-main{min-height:64px}
+  .topbar .search-wrap{max-width:720px!important;align-self:center!important}
+}
