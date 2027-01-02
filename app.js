@@ -591,6 +591,121 @@ detailsContent.addEventListener("click", event => {
 function closeProductDetails() {
   detailsViewer.style.display = "none";
 }
+ 
+// ------------------------------------------------------
+// JUMIA-STYLE QUICK VIEW BOTTOM SHEET
+// Uses the existing allProducts catalogue and existing cart functions.
+// ------------------------------------------------------
+const quickView = document.createElement("div");
+quickView.id = "fmQuickView";
+quickView.className = "fm-quick-view";
+quickView.setAttribute("aria-hidden", "true");
+quickView.innerHTML = '<section class="fm-quick-sheet" role="dialog" aria-modal="true" aria-label="Product quick view"><button type="button" class="fm-quick-close" aria-label="Close quick view">×</button><div class="fm-quick-content"></div></section>';
+document.body.appendChild(quickView);
+
+function closeProductQuickView() {
+  quickView.classList.remove("is-open");
+  quickView.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("fm-quick-view-open");
+}
+
+function openProductQuickView(productId) {
+  const product = allProducts.find(item =>
+    String(item["Founders Sample Products"]) === String(productId)
+  );
+  if (!product) return;
+
+  const supplier = product.fulfillment_type === "supplier_order";
+  const name = product["Fashion"] || "Product";
+  const image = product.image_url || "";
+  const priceValue = Number(product.price_ugx || 0);
+  const oldPrice = Number(product.original_price_ugx || product.oldPrice || 0);
+  const discount = oldPrice > priceValue
+    ? Math.round(((oldPrice - priceValue) / oldPrice) * 100)
+    : 0;
+  const description = String(product.description || "Contact us for more information about this product.");
+  const shortDescription = description.length > 220
+    ? description.slice(0, 217).trimEnd() + "…"
+    : description;
+  let quantity = 1;
+  const content = quickView.querySelector(".fm-quick-content");
+
+  content.innerHTML = `
+    <div class="fm-quick-image-wrap">
+      ${discount && !supplier ? `<span class="fm-quick-discount">-${discount}%</span>` : ""}
+      ${image ? `<img class="fm-quick-image" src="${escapeHTML(image)}" alt="${escapeHTML(name)}">` : '<div class="fm-quick-no-image">Image unavailable</div>'}
+    </div>
+    <div class="fm-quick-details">
+      <h2 class="fm-quick-title">${escapeHTML(name)}</h2>
+      <div class="fm-quick-rating" aria-label="Rated 4.5 out of 5">★★★★★ <span>4.5</span></div>
+      <div class="fm-quick-prices">
+        <strong>${supplier ? "Price on request" : formatUGX(priceValue)}</strong>
+        ${oldPrice > priceValue && !supplier ? `<del>${formatUGX(oldPrice)}</del>` : ""}
+      </div>
+      <p class="fm-quick-description">${escapeHTML(shortDescription)}</p>
+      <div class="fm-quick-quantity">
+        <span>Quantity</span>
+        <div class="fm-quick-quantity-control">
+          <button type="button" data-quantity-change="-1" aria-label="Decrease quantity">−</button>
+          <output aria-live="polite">1</output>
+          <button type="button" data-quantity-change="1" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="fm-quick-actions">
+        <button type="button" class="fm-quick-add">${supplier ? "Request Quote" : "Add to Cart"}</button>
+        <button type="button" class="fm-quick-buy">Buy Now</button>
+      </div>
+    </div>`;
+
+  const quantityOutput = content.querySelector(".fm-quick-quantity output");
+  content.querySelectorAll("[data-quantity-change]").forEach(button => {
+    button.addEventListener("click", () => {
+      quantity = Math.max(1, Math.min(99, quantity + Number(button.dataset.quantityChange)));
+      quantityOutput.textContent = String(quantity);
+    });
+  });
+
+  const addSelection = openCart => {
+    closeProductQuickView();
+    if (supplier) {
+      requestSupplierQuote(productId);
+      return;
+    }
+    addToCart(productId, false);
+    const cartItem = cart.find(item =>
+      String(item["Founders Sample Products"]) === String(productId)
+    );
+    if (cartItem) cartItem.quantity = quantity;
+    saveCart();
+    renderCart();
+    if (openCart) document.getElementById("cartPanel")?.classList.remove("hidden");
+    else {
+      const toast = document.getElementById("toast");
+      if (toast) {
+        toast.textContent = "Added to cart";
+        toast.classList.add("show");
+        window.clearTimeout(window.fmQuickViewToastTimer);
+        window.fmQuickViewToastTimer = window.setTimeout(() => toast.classList.remove("show"), 1700);
+      }
+    }
+  };
+
+  content.querySelector(".fm-quick-add").addEventListener("click", () => addSelection(false));
+  content.querySelector(".fm-quick-buy").addEventListener("click", () => addSelection(true));
+
+  quickView.classList.add("is-open");
+  quickView.setAttribute("aria-hidden", "false");
+  document.body.classList.add("fm-quick-view-open");
+}
+
+quickView.querySelector(".fm-quick-close").addEventListener("click", closeProductQuickView);
+quickView.addEventListener("click", event => {
+  if (event.target === quickView) closeProductQuickView();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && quickView.classList.contains("is-open")) closeProductQuickView();
+});
+
 
 document.getElementById("closeProductDetails")
   .addEventListener("click", closeProductDetails);
@@ -781,21 +896,32 @@ grid?.addEventListener("click", event => {
   const productCard = event.target.closest(".product-card");
 
   if (detailsButton) {
-    openProductDetails(detailsButton.dataset.productId);
+    event.preventDefault();
+    event.stopPropagation();
+    openProductQuickView(detailsButton.dataset.productId);
     return;
   }
   if (cartAction) {
-    openProductDetails(cartAction.dataset.productId);
+    event.preventDefault();
+    event.stopPropagation();
+    const productId = cartAction.dataset.productId;
+    if (cartAction.dataset.supplier === "true") requestSupplierQuote(productId);
+    else addToCart(productId, false);
     return;
   }
-  // Tapping anywhere on a product card, including its photo, opens that exact product.
-  if (productCard) openProductDetails(productCard.dataset.productId);
+  if (productCard && (
+    event.target.closest(".product-preview") ||
+    event.target.closest(".product-info h3")
+  )) {
+    event.preventDefault();
+    openProductQuickView(productCard.dataset.productId);
+  }
 });
 
 grid?.addEventListener("keydown", event => {
   if ((event.key === "Enter" || event.key === " ") && event.target.matches(".product-card")) {
     event.preventDefault();
-    openProductDetails(event.target.dataset.productId);
+    openProductQuickView(event.target.dataset.productId);
   }
 });
 
