@@ -2084,3 +2084,77 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #cartButton.fm-cart-bounce #cartCount { animation: none; }
 }
+
+
+/* Display fixes — wishlist heart and category shortcuts */
+.product-card {
+  position: relative !important;
+  overflow: hidden;
+}
+.fm-wishlist-button,
+.wishlist-btn,
+.heart-btn,
+.wishlist,
+.favorite-btn {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  left: auto !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  color: #111 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid #eee !important;
+  z-index: 5 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+.fm-wishlist-button.is-saved {
+  color: #e53935 !important;
+}
+.fm-category-shortcuts {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 12px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 14px 12px !important;
+  margin-top: 0 !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.fm-category-shortcuts::-webkit-scrollbar {
+  display: none;
+}
+.fm-category-shortcut {
+  flex: 0 0 auto !important;
+  min-width: 72px;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap;
+}
+.fm-category-shortcut span {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  object-fit: contain;
+}
+.fm-category-shortcut img {
+  width: 48px !important;
+  height: 48px !important;
+  object-fit: contain !important;
+}
