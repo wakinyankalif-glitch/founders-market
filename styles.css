@@ -2683,3 +2683,7 @@ body.fm-quick-view-open .bottom-nav{visibility:hidden!important;pointer-events:n
  .fm-promo-tile b{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.fm-hero-slide{transition:none}}
+
+/* Hero banner broken-image fallback: retain gradient, never show alt text */
+.fm-hero-image[hidden]{display:none!important}
+.fm-hero-image{height:100%;width:49%;object-fit:contain;object-position:center right}
