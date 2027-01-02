@@ -98,7 +98,7 @@ function normalize(raw){
   supplier:String(get("supplier","supplier_name")||""),
   supplierUrl:String(get("supplierUrl","supplier_url","url")||""),
   costPrice:Math.round(cost),sourceId:String(get("sourceId","source_id","sku")||"").trim(),
-  markupPercent:markup,fulfillment_type:"supplier_order"
+  markupPercent:markup,fulfillment_type:"ready_stock"
  };
 }
 function parseInput(){
