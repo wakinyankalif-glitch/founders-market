@@ -2379,3 +2379,28 @@ body{padding-bottom:72px !important}
 .footer-grid a{color:#cbd5e1;text-decoration:none;display:block;font-size:12px;margin:7px 0}
 .footer-pay{background:rgba(255,255,255,.08);padding:12px;border-radius:10px;font-size:12px;text-align:center;margin-bottom:14px}
 .site-footer small{color:#94a3b8}
+
+/* Footer fix */
+.site-footer .footer-grid{
+  display:grid !important;
+  grid-template-columns:1fr 1fr 1fr !important;
+  gap:18px !important;
+  margin:22px 0 !important;
+}
+.site-footer .footer-grid > div{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+}
+.site-footer .footer-grid b{
+  color:#fff !important;
+  font-size:14px !important;
+  margin-bottom:4px !important;
+}
+.site-footer .footer-grid a{
+  display:block !important;
+  color:#cbd5e1 !important;
+  text-decoration:none !important;
+  font-size:12px !important;
+  line-height:1.4 !important;
+}
