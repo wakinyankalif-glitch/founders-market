@@ -871,17 +871,6 @@ function renderProducts() {
             View Details
           </button>
 
-          <button
-  class="add-to-cart"
-  data-product-id="${id}"
-  data-supplier="${supplierOrder}"
->
-  ${supplierOrder
-    ? "Request Supplier Quote"
-    : "Add to Cart"
-  }
-</button>
-
         </div>
       </div>
     `;
@@ -900,7 +889,7 @@ grid?.addEventListener("click", event => {
   if (detailsButton) {
     event.preventDefault();
     event.stopPropagation();
-    openProductQuickView(detailsButton.dataset.productId);
+    openProductDetails(detailsButton.dataset.productId);
     return;
   }
   if (cartAction) {
@@ -911,19 +900,16 @@ grid?.addEventListener("click", event => {
     else addToCart(productId, false);
     return;
   }
-  if (productCard && (
-    event.target.closest(".product-preview") ||
-    event.target.closest(".product-info h3")
-  )) {
+  if (productCard) {
     event.preventDefault();
-    openProductQuickView(productCard.dataset.productId);
+    openProductDetails(productCard.dataset.productId);
   }
 });
 
 grid?.addEventListener("keydown", event => {
   if ((event.key === "Enter" || event.key === " ") && event.target.matches(".product-card")) {
     event.preventDefault();
-    openProductQuickView(event.target.dataset.productId);
+    openProductDetails(event.target.dataset.productId);
   }
 });
 
