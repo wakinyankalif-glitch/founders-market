@@ -353,7 +353,6 @@ let homepageRowConfigs = [];
     const phonePattern = /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel|tablet|ipad/i;
     const shoePattern = /shoe|sneaker|trainer|heel|sandal|boot/i;
     const womenPattern = /women|woman|ladies|lady|girls|girl|female|women's|ladies'/i;
-    const menPattern = /men|man|mens|men's|gentleman|boys|boy|male/i;
     const accessoryPattern = /car|auto|tyre|tire|vehicle|motor|hammer|reflective vest|vest|jack|jumper|wiper|seat cover|floor mat|car mat|dash|steering|headlight|tail light|brake|battery|tool kit|repair|compressor|pump|horn|mirror|roof rack|organizer|wheel|rim|spanner|socket|tow|warning triangle|first aid|puncture|inflator/i;
     const fashion = byCategory(ids.fashion);
     const rows = [
@@ -361,7 +360,7 @@ let homepageRowConfigs = [];
       {key:"food-essentials",title:"Food Essentials",subtitle:"Rice, cooking oil, sugar & everyday staples",categoryId:ids.food,items:foodEssentials},
       {key:"phones-tablets",title:"Phones & Tablets",subtitle:"Stay connected • Phones, tablets & accessories",categoryId:ids.electronics,items:electronics.filter(p => phonePattern.test(name(p)))},
       {key:"tvs-electronics",title:"TVs & Electronics",subtitle:"Entertainment, appliances & technology",categoryId:ids.electronics,items:electronics.filter(p => !phonePattern.test(name(p)))},
-      {key:"mens-fashion",title:"Men's Fashion",subtitle:"Everyday style, clothing & accessories",categoryId:ids.fashion,items:fashion.filter(p => !shoePattern.test(name(p)) && (menPattern.test(name(p)) || !womenPattern.test(name(p))))},
+      {key:"mens-fashion",title:"Men's Fashion",subtitle:"Everyday style, clothing & accessories",categoryId:ids.fashion,items:fashion.filter(p => !shoePattern.test(name(p)) && !womenPattern.test(name(p)))},
       {key:"womens-fashion",title:"Women's Fashion",subtitle:"New looks, clothing & accessories",categoryId:ids.fashion,items:fashion.filter(p => !shoePattern.test(name(p)) && womenPattern.test(name(p)))},
       {key:"shoes",title:"Shoes",subtitle:"Footwear for every occasion",categoryId:ids.fashion,items:fashion.filter(p => shoePattern.test(name(p)))},
       {key:"car-accessories",title:"Car Accessories",subtitle:"Vehicle care, safety & useful accessories",categoryId:ids.automotive,items:byCategory(ids.automotive,accessoryPattern)},
@@ -445,10 +444,11 @@ let homepageRowConfigs = [];
       if (resultLineEl) resultLineEl.hidden = true;
       return;
     }
-    const row = homepageRowConfigs.find(item => item.key === activeShelfPage);
-    if (!row) { closeShelfCategoryPage(); return; }
+    const isSearchPage = activeShelfPage === "__search";
+    const row = isSearchPage ? null : homepageRowConfigs.find(item => item.key === activeShelfPage);
+    if (!isSearchPage && !row) { closeShelfCategoryPage(); return; }
     const search = (searchEl?.value || "").toLowerCase().trim();
-    let list = [...row.items];
+    let list = isSearchPage ? [...allProducts].filter(p => String(p.Active || "").toLowerCase() === "active" && p.image_url && String(p.image_url).trim()) : [...row.items];
     if (search) list = list.filter(p =>
       String(p["Fashion"] || "").toLowerCase().includes(search) ||
       String(p.description || "").toLowerCase().includes(search)
@@ -464,7 +464,7 @@ let homepageRowConfigs = [];
     gridEl.innerHTML = `
       <div class="fm-category-page-head">
         <button type="button" class="fm-category-back" data-category-back>← Back to Homepage</button>
-        <div><h2>${esc(row.title)}</h2><p>${list.length} products</p></div>
+        <div><h2>${isSearchPage ? "Search Results" : esc(row.title)}</h2><p>${list.length} products</p></div>
       </div>
       ${list.length ? list.map(card).join("") : '<p class="fm-no-results">No products match your search.</p>'}`;
   }
@@ -477,8 +477,18 @@ let homepageRowConfigs = [];
 
   // Replace the global renderer used by category controls and product loading.
   renderProducts = renderHomepage;
-  searchEl?.addEventListener("input", renderHomepage);
-  sortEl?.addEventListener("change", renderHomepage);
+  searchEl?.addEventListener("input", () => {
+    if (searchEl.value.trim()) {
+      activeShelfPage = "__search";
+      showGrid();
+    } else if (activeShelfPage === "__search") {
+      activeShelfPage = null;
+      renderHomepage();
+    } else if (activeShelfPage) {
+      showGrid();
+    }
+  });
+  sortEl?.addEventListener("change", () => { if (activeShelfPage) showGrid(); });
   searchEl?.addEventListener("input", () => { if (activeShelfPage) showGrid(); });
   sortEl?.addEventListener("change", () => { if (activeShelfPage) showGrid(); });
   window.addEventListener("fm:products-loaded", () => {
