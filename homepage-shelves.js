@@ -264,6 +264,7 @@
   }
   const savedWishlist = readWishlist();
 
+  const FM_SHELF_CART_ICON = "<svg class=\"fm-cart-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"10\" cy=\"20\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"20\" r=\"1.5\" fill=\"currentColor\"/></svg>";
   function card(product) {
     const supplier = product.fulfillment_type === "supplier_order";
     const id = esc(product["Founders Sample Products"]);
@@ -286,7 +287,7 @@
           ${hasRating ? `<div class="fm-rating" aria-label="Rated ${rating.toFixed(1)} out of 5"><span>★</span> <small>${rating.toFixed(1)} (${reviewCount.toLocaleString("en-US")})</small></div>` : ""}
           <strong class="fm-card-price">${supplier ? "Price on request" : "UGX " + price.toLocaleString("en-US")}</strong>
           <div class="fm-card-price-meta">${oldPrice > price && !supplier ? `<del>UGX ${oldPrice.toLocaleString("en-US")}</del><span class="fm-card-discount">-${discount}%</span>` : ""}</div>
-          <button type="button" class="fm-card-add" data-card-add data-product-id="${id}" data-supplier="${supplier}">${supplier ? "Request Quote" : "Add to Cart"}</button>
+          <button type="button" class="fm-card-add add-to-cart-btn" data-card-add data-product-id="${id}" data-supplier="${supplier}">${supplier ? "Request Quote" : `${FM_SHELF_CART_ICON}<span>Add to Cart</span>`}</button>
         </div>
       </article>`;
   }
