@@ -84,7 +84,7 @@ function normalize(raw){
  const name=String(get("name","title","Fashion")).trim();
  const cost=Number(get("costPrice","cost_price_ugx","cost"));
  if(!name||!Number.isFinite(cost)||cost<0)throw new Error("Each product needs a name and a valid costPrice.");
- const markups=getMarkups(),markup=Number(get("markupPercent","markup_percent")||markups[cat.id]??20);
+ const markups=getMarkups(),markup=Number(get("markupPercent","markup_percent") || (markups[cat.id] ?? 20));
  const computed=Math.round((cost*(1+markup/100))/500)*500;
  const suppliedPrice=Number(get("price_ugx","sellingPrice","price"));
  const price=suppliedPrice>0?Math.round(suppliedPrice/500)*500:computed;
