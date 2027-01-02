@@ -444,7 +444,12 @@ function openProductDetails(productId) {
   const product = allProducts.find(
     p => String(p.id) === String(productId)
   );
-  if (!product) return;
+  if (!product) {
+    detailsContent.innerHTML = "<div class='fm-product-not-found'><h2>Product not found</h2><p>This product may no longer be available.</p><button type='button' id='fmProductBackFallback'>Back to Shop</button></div>";
+    detailsViewer.style.display = "block";
+    document.getElementById("fmProductBackFallback")?.addEventListener("click", closeProductDetails);
+    return;
+  }
 
   const supplierOrder = product.fulfillment_type === "supplier_order";
   const name = product["Fashion"] || "Product";
@@ -573,6 +578,18 @@ function openProductDetails(productId) {
   const heroImage = document.getElementById("fmProductHeroImage");
   if (heroImage) {
     document.getElementById("fmProductMainImage")?.addEventListener("click", () => openProductImage(heroImage.src, name));
+    if (galleryImages.length > 1) {
+      let touchStartX = 0;
+      heroImage.addEventListener("touchstart", event => { touchStartX = event.touches[0].clientX; }, {passive:true});
+      heroImage.addEventListener("touchend", event => {
+        const delta = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(delta) < 35) return;
+        let index = galleryImages.indexOf(heroImage.getAttribute("src"));
+        index = (index + (delta < 0 ? 1 : -1) + galleryImages.length) % galleryImages.length;
+        heroImage.src = galleryImages[index];
+        detailsContent.querySelectorAll(".fm-product-thumb").forEach((thumb, i) => thumb.classList.toggle("active", i === index));
+      }, {passive:true});
+    }
   }
 }
 detailsContent.addEventListener("click", event => {
