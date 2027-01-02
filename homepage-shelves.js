@@ -54,36 +54,47 @@
     });
   }
   const heroBanner = document.getElementById("fmPromoBanner");
+  const heroSlides = heroBanner ? Array.from(heroBanner.querySelectorAll(".fm-hero-slide")) : [];
   const heroDots = Array.from(document.querySelectorAll(".fm-hero-dot"));
-  if (heroBanner && heroDots.length === 3) {
-    const heroSlides = Array.from(heroBanner.querySelectorAll(".fm-hero-slide"));
-    let heroIndex = 0, heroTimer = 0, touchStartX = 0;
-    const showHero = index => {
+  if (heroBanner && heroSlides.length) {
+    let heroIndex = 0;
+    let heroTimer = 0;
+    const showHero = (index, smooth = true) => {
       heroIndex = (index + heroSlides.length) % heroSlides.length;
-      heroSlides.forEach((slide,i) => {
-        slide.classList.toggle("is-active",i===heroIndex);
-        slide.setAttribute("aria-hidden",String(i!==heroIndex));
-      });
+      const slide = heroSlides[heroIndex];
+      heroBanner.scrollTo({left: slide.offsetLeft, behavior: smooth ? "smooth" : "auto"});
       heroDots.forEach((dot,i) => {
-        dot.classList.toggle("is-active",i===heroIndex);
-        dot.setAttribute("aria-pressed",String(i===heroIndex));
+        dot.classList.toggle("is-active", i === heroIndex);
+        dot.setAttribute("aria-pressed", String(i === heroIndex));
+      });
+    };
+    const syncHero = () => {
+      const center = heroBanner.scrollLeft + heroBanner.clientWidth * .41;
+      let nearest = 0, distance = Infinity;
+      heroSlides.forEach((slide,i) => {
+        const d = Math.abs(slide.offsetLeft + slide.clientWidth / 2 - center);
+        if (d < distance) { distance = d; nearest = i; }
+      });
+      heroIndex = nearest;
+      heroDots.forEach((dot,i) => {
+        dot.classList.toggle("is-active", i === heroIndex);
+        dot.setAttribute("aria-pressed", String(i === heroIndex));
       });
     };
     const startHero = () => {
       window.clearInterval(heroTimer);
-      heroTimer = window.setInterval(() => showHero(heroIndex+1),4000);
+      heroTimer = window.setInterval(() => showHero(heroIndex + 1), 4800);
     };
     heroDots.forEach((dot,i) => dot.addEventListener("click",()=>{showHero(i);startHero();}));
-    heroBanner.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].clientX;},{passive:true});
-    heroBanner.addEventListener("touchend",e=>{
-      const dx=e.changedTouches[0].clientX-touchStartX;
-      if(Math.abs(dx)>35){showHero(heroIndex+(dx<0?1:-1));startHero();}
-    },{passive:true});
+    heroBanner.addEventListener("scroll",syncHero,{passive:true});
+    heroBanner.addEventListener("touchstart",()=>window.clearInterval(heroTimer),{passive:true});
+    heroBanner.addEventListener("touchend",startHero,{passive:true});
     heroBanner.addEventListener("mouseenter",()=>window.clearInterval(heroTimer));
     heroBanner.addEventListener("mouseleave",startHero);
     heroBanner.addEventListener("focusin",()=>window.clearInterval(heroTimer));
     heroBanner.addEventListener("focusout",e=>{if(!heroBanner.contains(e.relatedTarget))startHero();});
-    showHero(0); startHero();
+    syncHero();
+    startHero();
   }
   document.querySelectorAll("[data-fm-filter]").forEach(button=>{
     button.addEventListener("click",()=>applyPromoFilter(button.dataset.fmFilter));
@@ -157,53 +168,31 @@
   const savedWishlist = readWishlist();
 
   function card(product) {
-  const supplier = product.fulfillment_type === "supplier_order";
-  const id = esc(product["Founders Sample Products"]);
-  const name = esc(product["Fashion"] || "Product");
-  const image = esc(product.image_url || "");
-  const price = Number(product.price_ugx || 0);
-  const oldPrice = Number(product.original_price_ugx || product.oldPrice || 0);
-  const discount = oldPrice > price
-    ? Math.round(((oldPrice - price) / oldPrice) * 100)
-    : 0;
-  const isSaved = savedWishlist.has(String(product["Founders Sample Products"]));
-
-  return `
-    <article class="product-card" data-product-id="${id}" role="link"
-      tabindex="0" aria-label="View ${name}">
-      <div class="product-image">
-
-        ${discount && !supplier ? `<span class="fm-discount-badge">-${discount}%</span>` : ""}
-
-        ${image
-          ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy">`
-          : `<div class="fm-image-placeholder"><span>IMAGE TODO</span><strong>${name}</strong></div>`}
-
-        <button class="fm-wishlist-button${isSaved ? " is-saved" : ""}"
-          type="button" data-wishlist-id="${id}"
-          aria-label="Add to wishlist">${isSaved ? "♥" : "♡"}</button>
-      </div>
-
-      <div class="product-info">
-        <h3>${name}</h3>
-
-        <strong>${supplier ? "Price on request" : "UGX " + price.toLocaleString("en-US")}</strong>
-
-        ${oldPrice > price && !supplier
-          ? `<del>UGX ${oldPrice.toLocaleString("en-US")}</del>`
-          : ""}
-
-        <div class="fm-rating" aria-label="Rated 4.5 out of 5">
-          ★★★★<span>★</span> <small>4.5</small>
+    const supplier = product.fulfillment_type === "supplier_order";
+    const id = esc(product["Founders Sample Products"]);
+    const name = esc(product["Fashion"] || "Product");
+    const image = esc(product.image_url || "");
+    const price = Number(product.price_ugx || 0);
+    const oldPrice = Number(product.original_price_ugx || product.oldPrice || 0);
+    const discount = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
+    return `
+      <article class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
+        <div class="product-image">
+          ${discount && !supplier ? `<span class="fm-discount-badge">-${discount}%</span>` : ""}
+          ${image
+            ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy" onerror="this.hidden=true">`
+            : `<div class="fm-image-placeholder"><span>IMAGE</span></div>`}
+          <button class="add-to-cart fm-card-add" type="button" data-product-id="${id}" data-supplier="${supplier}" aria-label="${supplier ? "Request supplier quote" : "Add to cart"}">${supplier ? "↗" : "+"}</button>
         </div>
-
-        <button class="add-to-cart"
-          data-product-id="${id}"
-          data-supplier="${supplier}">
-          ${supplier ? "Request Supplier Quote" : "Add to Cart"}
-        </button>
-      </div>
-    </article>`;
+        <div class="product-info">
+          <h3>${name}</h3>
+          <div class="fm-rating" aria-label="Rated 4.5 out of 5"><span>★★★★★</span> <small>(4.5)</small></div>
+          <strong class="fm-card-price">${supplier ? "Price on request" : "UGX " + price.toLocaleString("en-US")}</strong>
+          <div class="fm-card-price-meta">
+            ${oldPrice > price && !supplier ? `<del>UGX ${oldPrice.toLocaleString("en-US")}</del><span class="fm-card-discount">-${discount}%</span>` : ""}
+          </div>
+        </div>
+      </article>`;
   }
   
 function renderFlashDeals() {
@@ -270,6 +259,30 @@ function showShelves() {
     day.products.map(p => String(p["Founders Sample Products"]))
   ));
 
+  const activePool = allProducts.filter(p =>
+    String(p.Active || "").toLowerCase() === "active" && Number(p.price_ugx || 0) > 0
+  );
+  const pickRandom = (items, count) => {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, count);
+  };
+  const currentQuery = (searchEl?.value || "").trim().toLowerCase();
+  const basedOnSearch = currentQuery
+    ? activePool.filter(p => (String(p["Fashion"] || "") + " " + String(p.description || "")).toLowerCase().includes(currentQuery)).slice(0, 12)
+    : pickRandom(activePool, 12);
+  const topSellingPicks = pickRandom(activePool.filter(p => p.image_url), 12);
+  const recommendationShelf = (title, items, key) => items.length ? `
+    <section class="product-shelf fm-recommendation-shelf">
+      <div class="shelf-heading">
+        <h3>${title}</h3>
+        <button class="shelf-explore" type="button" data-recommendation="${key}">See All <span>→</span></button>
+      </div>
+      <div class="shelf-track fm-recommendation-track">${items.map(card).join("")}</div>
+    </section>` : "";
   const visible = shelves.map(shelf => ({
     ...shelf,
     products: allProducts.filter(p =>
@@ -433,7 +446,10 @@ const previews = [...previewProducts, ...previewProducts];
     </nav>`;
 
   const renderedAdKeys = new Set();
-  const shelfMarkup = visible.map((shelf, i) => {
+  const shelfMarkup = [
+    recommendationShelf("Based on your search", basedOnSearch, "based"),
+    recommendationShelf("Top selling items", topSellingPicks, "top")
+  ].join("") + visible.map((shelf, i) => {
     let markup = `
       <section class="product-shelf">
         <div class="shelf-heading">
@@ -573,6 +589,15 @@ const previews = [...previewProducts, ...previewProducts];
   // Capture taps on banner product images and open the matching product page.
   if (!shelvesEl.dataset.imageTapCaptureReady) {
     shelvesEl.addEventListener("click", event => {
+    const recommendation = event.target.closest("[data-recommendation]");
+    if (recommendation) {
+      activeCategory = "All";
+      promoFilter = "";
+      if (searchEl) searchEl.value = "";
+      showGrid();
+      document.getElementById("shop")?.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
       const image = event.target.closest(".banner-product-previews img.product-preview");
       if (!image) return;
       const productCard = image.closest("[data-product-id]");
