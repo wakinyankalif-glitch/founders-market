@@ -1721,3 +1721,129 @@ body.menu-open { overflow:hidden; }
   right:auto!important;
   transform:translate3d(0,0,0)!important;
 }
+/* ===== FOUNDERS MARKET - PHASE 1 ===== */
+:root {
+  --fm-orange: #f68b1e;
+  --fm-navy: #0b1220;
+  --fm-page: #f1f1f2;
+}
+
+body {
+  background: var(--fm-page) !important;
+}
+
+#shop,
+#productShelves {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+#productShelves {
+  padding: 0 12px;
+}
+
+#productShelves .product-shelf {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 12px 0;
+}
+
+#productShelves .shelf-track,
+#productGrid,
+.product-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  justify-content: stretch !important;
+  padding: 0 12px;
+}
+
+#productShelves .shelf-track > .product-card,
+#productGrid > .product-card,
+.product-grid > .product-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  background: #fff !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,.05);
+  overflow: hidden;
+}
+
+#productShelves .product-image,
+#productGrid .product-image {
+  width: 100% !important;
+  height: 150px !important;
+  min-height: 150px !important;
+  padding: 5px !important;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+#productShelves .product-image img,
+#productGrid .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#productShelves .product-info,
+#productGrid .product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px !important;
+  min-width: 0;
+}
+
+#productShelves .product-info h3,
+#productGrid .product-info h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 2.8em;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+#productShelves .product-info strong,
+#productGrid .product-info strong {
+  color: var(--fm-orange) !important;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+#productShelves .add-to-cart,
+#productGrid .add-to-cart {
+  width: 100%;
+  margin-top: auto;
+  background: var(--fm-orange) !important;
+  color: #fff !important;
+  border: 0;
+  border-radius: 5px;
+  padding: 10px 5px;
+  font-weight: 800;
+}
+
+@media (min-width: 768px) {
+  #productShelves .shelf-track,
+  #productGrid,
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
