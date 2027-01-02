@@ -3194,3 +3194,42 @@ body{position:relative!important}
   .topbar .brand-logo-link{max-width:150px!important}
   .topbar .brand-logo{max-width:150px!important;height:48px!important}
 }
+
+
+/* FOUNDERS MARKET LOGO — keep the complete wordmark visible on every screen */
+.topbar .brand.logo-text,
+.topbar .brand-logo-link {
+  width: 170px !important;
+  min-width: 0 !important;
+  max-width: 170px !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.topbar .brand-logo,
+.brand-logo {
+  display: block !important;
+  width: 170px !important;
+  max-width: min(170px, 48vw) !important;
+  height: auto !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  flex: 0 1 170px !important;
+}
+@media (max-width: 520px) {
+  .topbar .brand.logo-text,
+  .topbar .brand-logo-link {
+    width: 170px !important;
+    max-width: 48vw !important;
+  }
+  .topbar .brand-logo,
+  .brand-logo {
+    width: 170px !important;
+    max-width: 48vw !important;
+    max-height: 46px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}
