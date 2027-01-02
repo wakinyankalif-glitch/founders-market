@@ -1279,11 +1279,12 @@ async function loadProducts() {
   setProductLoading(true);
   let firstBatchShown = false;
   try {
-    // Use the Supabase client so API-key handling, headers and pagination
-    // follow the supported SDK path instead of a hand-built REST request.
+    // Fetch the complete active catalogue in moderate pages. The old loader
+    // launched 70+ requests at once for 2,800+ products; one failed request
+    // silently left only the first 40 products in memory.
     if (!window.supabase?.createClient) throw new Error("Supabase client library did not load.");
     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const pageSize = 40;
+    const pageSize = 500;
     const { data: firstPage, error: firstError, count: totalCount } = await client
       .from("products")
       .select("*", { count: "exact" })
@@ -1292,30 +1293,32 @@ async function loadProducts() {
     if (firstError) throw firstError;
     if (!Array.isArray(firstPage)) throw new Error("Supabase returned an unexpected products response.");
 
-    allProducts = firstPage;
+    const total = Number.isFinite(totalCount) ? totalCount : firstPage.length;
+    const loadedProducts = [...firstPage];
+
+    // Sequential pages avoid request bursts and guarantee every range is
+    // appended before category filters are enabled against the full catalogue.
+    for (let from = pageSize; from < total; from += pageSize) {
+      const { data, error } = await client
+        .from("products")
+        .select("*")
+        .eq("Active", "active")
+        .range(from, Math.min(from + pageSize - 1, total - 1));
+      if (error) throw error;
+      if (!Array.isArray(data)) throw new Error("Supabase returned an invalid product page.");
+      loadedProducts.push(...data);
+    }
+
+    if (loadedProducts.length < total) {
+      throw new Error("Only " + loadedProducts.length + " of " + total + " active products loaded. Please retry.");
+    }
+
+    allProducts = loadedProducts;
     renderCategories();
     renderProducts();
     renderCart();
     setProductLoading(false);
     firstBatchShown = true;
-
-    const total = Number.isFinite(totalCount) ? totalCount : firstPage.length;
-    if (total > firstPage.length) {
-      const starts = [];
-      for (let from = pageSize; from < total; from += pageSize) starts.push(from);
-      const pages = await Promise.all(starts.map(async from => {
-        const { data, error } = await client
-          .from("products")
-          .select("*")
-          .eq("Active", "active")
-          .range(from, from + pageSize - 1);
-        if (error) throw error;
-        return Array.isArray(data) ? data : [];
-      }));
-      allProducts = [...firstPage, ...pages.flat()];
-      renderProducts();
-      renderCart();
-    }
 
     const directId = new URLSearchParams(location.search).get("product");
     if (directId) openProductDetails(directId);
@@ -1323,10 +1326,8 @@ async function loadProducts() {
   } catch (error) {
     console.error("Product loading error:", error);
     const detail = String(error?.message || error || "Unknown loading error");
-    if (!allProducts.length) {
-      grid.innerHTML = `<div class="fm-products-load-error"><p>Products could not be loaded.</p><small>${escapeHTML(detail)}</small><button type="button" id="fmRetryProducts">Try Again</button></div>`;
-      document.getElementById("fmRetryProducts")?.addEventListener("click", loadProducts);
-    }
+    grid.innerHTML = `<div class="fm-products-load-error"><p>Products could not be loaded completely.</p><small>${escapeHTML(detail)}</small><button type="button" id="fmRetryProducts">Try Again</button></div>`;
+    document.getElementById("fmRetryProducts")?.addEventListener("click", loadProducts);
   } finally {
     if (!firstBatchShown) setProductLoading(false);
   }
