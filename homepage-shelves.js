@@ -246,6 +246,7 @@
           ${hasRating ? `<div class="fm-rating" aria-label="Rated ${rating.toFixed(1)} out of 5"><span>★</span> <small>${rating.toFixed(1)} (${reviewCount.toLocaleString("en-US")})</small></div>` : ""}
           <strong class="fm-card-price">${supplier ? "Price on request" : "UGX " + price.toLocaleString("en-US")}</strong>
           <div class="fm-card-price-meta">${oldPrice > price && !supplier ? `<del>UGX ${oldPrice.toLocaleString("en-US")}</del><span class="fm-card-discount">-${discount}%</span>` : ""}</div>
+          <button type="button" class="fm-card-add" data-card-add data-product-id="${id}" data-supplier="${supplier}">${supplier ? "Request Quote" : "Add to Cart"}</button>
         </div>
       </article>`;
   }
@@ -339,18 +340,19 @@ function showShelves() {
         <button class="shelf-explore fm-home-arrow" type="button" data-shelf-category="${categoryId}" aria-label="See all ${title}">→</button>
       </div><div class="shelf-track">${items.slice(0,10).map(card).join("")}</div>
     </section>` : "";
+  const firstNamedProduct = pattern => activePool.find(p => pattern.test(nameOf(p)) && p.image_url);
   const homepageAds = [
-    {key:"audio",theme:"navy",title:"EARBUDS & AUDIO",subtitle:"Oraimo, Sony, JBL from UGX 50,000",action:"Shop Audio",image:activePool.find(p=>/earbud|earphone/i.test(nameOf(p))) || activePool.find(p=>/headphone|speaker|soundbar|audio/i.test(nameOf(p)))},
-    {key:"fridges",theme:"orange",title:"FRIDGES & FREEZERS",subtitle:"Hisense, LG, Samsung - Pay on Delivery",action:"Shop Appliances",image:activePool.find(p=>/fridge|refrigerator|freezer/i.test(nameOf(p)))},
-    {key:"fashion",theme:"purple",title:"FASHION SALE",subtitle:"Shoes, Bags & Clothes from UGX 30,000",action:"Shop Fashion",image:fashionProducts.find(p=>p.image_url)},
-    {key:"beauty",theme:"teal",title:"BEAUTY ESSENTIALS",subtitle:"Skincare & Personal Care from UGX 15,000",action:"Shop Beauty",image:beautyProducts.find(p=>p.image_url)},
-    {key:"computing",theme:"red",title:"LAPTOPS & COMPUTING",subtitle:"HP, Dell, Lenovo from UGX 850,000",action:"Shop Computing",image:activePool.find(p=>/laptop|notebook|macbook|chromebook/i.test(nameOf(p)))},
-    {key:"all",theme:"green",title:"PAY ON DELIVERY",subtitle:"Kampala, Wakiso, Mukono - Order on WhatsApp",action:"Order Now",image:activePool.find(p=>p.image_url)}
+    {key:"audio",theme:"navy",title:"EARBUDS & AUDIO",category:"AUDIO",subtitle:"Oraimo, Sony, JBL from UGX 50,000",action:"Shop Now",image:firstNamedProduct(/earbuds?|earphones?/i) || firstNamedProduct(/headphones?/i)},
+    {key:"fridges",theme:"orange",title:"FRIDGES & FREEZERS",category:"APPLIANCES",subtitle:"Hisense, LG, Samsung - Pay on Delivery",action:"Shop Now",image:firstNamedProduct(/fridge|refrigerator/i) || activePool.find(p=>/freezer/i.test(nameOf(p)) && !/chest/i.test(nameOf(p)) && p.image_url)},
+    {key:"fashion",theme:"purple",title:"FASHION SALE",category:"FASHION",subtitle:"Shoes, Bags & Clothes from UGX 30,000",action:"Shop Now",image:fashionProducts.find(p=>p.image_url)},
+    {key:"beauty",theme:"teal",title:"BEAUTY ESSENTIALS",category:"BEAUTY",subtitle:"Skincare & Personal Care from UGX 15,000",action:"Shop Now",image:beautyProducts.find(p=>p.image_url)},
+    {key:"computing",theme:"red",title:"LAPTOPS & COMPUTING",category:"COMPUTING",subtitle:"HP, Dell, Lenovo from UGX 850,000",action:"Shop Now",image:firstNamedProduct(/laptop|notebook|macbook|chromebook/i)},
+    {key:"all",theme:"green",title:"PAY ON DELIVERY",category:"DELIVERY",subtitle:"Kampala, Wakiso, Mukono - Order on WhatsApp",action:"Order Now",image:activePool.find(p=>p.image_url)}
   ];
   const renderHomepageAd = ad => {
     const image = ad.image?.image_url ? `<img class="fm-category-ad-image" src="${esc(ad.image.image_url)}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true">` : "";
     return `<a class="fm-category-ad fm-category-ad-${ad.theme}" href="#productGrid" data-fm-ad-filter="${ad.key}" aria-label="${esc(ad.title)}. ${esc(ad.subtitle)}. ${esc(ad.action)}">
-      <span class="fm-category-ad-copy"><strong>${esc(ad.title)}</strong><small>${esc(ad.subtitle)}</small><span class="fm-category-ad-action">${esc(ad.action)} <b>→</b></span></span>${image}</a>`;
+      <span class="fm-category-ad-copy"><span class="fm-category-ad-label">AD · ${esc(ad.category)}</span><strong>${esc(ad.title)}</strong><small>${esc(ad.subtitle)}</small><span class="fm-category-ad-action">${esc(ad.action)} <b>→</b></span></span>${image}</a>`;
   };
   // Assign each catalogue product to the first matching homepage section only.
   // Priority follows the visible section order; no product can repeat in a later row.
@@ -563,6 +565,19 @@ function showShelves() {
   renderProducts = renderHomepage;
   searchEl?.addEventListener("input", renderHomepage);
   sortEl?.addEventListener("change", renderHomepage);
+
+  // Full-width product-card Add to Cart action.
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".fm-card-add[data-card-add]");
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (button.dataset.supplier === "true") {
+      window.open("https://wa.me/256774189070?text=" + encodeURIComponent("Hello FOUNDERS MARKET, I need a supplier quote for this product."), "_blank");
+      return;
+    }
+    window.fmSetAddedButton?.(button, button.dataset.productId, "Add to Cart");
+  }, true);
 
   // Quick-add works on homepage shelves, filtered product grid and Flash Sales.
   document.addEventListener("click", event => {
