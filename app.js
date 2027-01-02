@@ -442,7 +442,7 @@ const detailsContent = document.getElementById("productDetailsContent");
 
 function openProductDetails(productId) {
   const product = allProducts.find(
-    p => String(p.id) === String(productId)
+    p => String(p["Founders Sample Products"]) === String(productId)
   );
   if (!product) {
     detailsContent.innerHTML = "<div class='fm-product-not-found'><h2>Product not found</h2><p>This product may no longer be available.</p><button type='button' id='fmProductBackFallback'>Back to Shop</button></div>";
@@ -477,7 +477,7 @@ function openProductDetails(productId) {
   // Show different products from the same category for every product page.
   // This applies across the entire marketplace, without filtering by brand.
   const sameCategoryProducts = allProducts.filter(p =>
-    String(p.id) !== String(productId) &&
+    String(p["Founders Sample Products"]) !== String(productId) &&
     String(p.Active || "").toLowerCase() === "active" &&
     String(p.category_id) === String(product.category_id) &&
     p.image_url
@@ -541,7 +541,7 @@ function openProductDetails(productId) {
         <h3>${escapeHTML(relatedHeading)}</h3>
         <div class="fm-product-related">
           ${relatedProducts.map(item => {
-            const itemId = escapeHTML((item.id ?? item["Founders Sample Products"]));
+            const itemId = escapeHTML((item["Founders Sample Products"] ?? item.id));
             const itemName = escapeHTML(item["Fashion"] || "Product");
             const itemSupplier = item.fulfillment_type === "supplier_order";
             return `
@@ -647,7 +647,7 @@ function closeProductQuickView() {
 
 function openProductQuickView(productId) {
   const product = allProducts.find(item =>
-    String((item.id ?? item["Founders Sample Products"])) === String(productId)
+    String((item["Founders Sample Products"] ?? item.id)) === String(productId)
   );
   if (!product) return;
 
@@ -708,12 +708,12 @@ function openProductQuickView(productId) {
       return;
     }
     const existingItem = cart.find(item =>
-      String((item.id ?? item["Founders Sample Products"])) === String(productId)
+      String((item["Founders Sample Products"] ?? item.id)) === String(productId)
     );
     const previousQuantity = Number(existingItem?.quantity || 0);
     addToCart(productId, false);
     const cartItem = cart.find(item =>
-      String((item.id ?? item["Founders Sample Products"])) === String(productId)
+      String((item["Founders Sample Products"] ?? item.id)) === String(productId)
     );
     if (cartItem) cartItem.quantity = previousQuantity + quantity;
     saveCart();
@@ -773,7 +773,7 @@ try {
   cart = Array.isArray(savedCart)
     ? savedCart.filter(item =>
         item &&
-        (item.id ?? item["Founders Sample Products"]) != null &&
+        (item["Founders Sample Products"] ?? item.id) != null &&
         Number(item.quantity) > 0
       )
     : [];
@@ -864,7 +864,7 @@ function renderProducts() {
 
   grid.innerHTML = filtered.map(product => {
     const supplierOrder = product.fulfillment_type === "supplier_order";
-    const id = escapeHTML(product.id);
+    const id = escapeHTML(product["Founders Sample Products"]);
     const name = escapeHTML(product["Fashion"] || "Product");
     const image = escapeHTML(product.image_url || "");
     const originalPrice = Number(product.original_price_ugx || 0);
@@ -976,7 +976,7 @@ grid?.addEventListener("keydown", event => {
 
 function requestSupplierQuote(productId) {
   const product = allProducts.find(
-    p => String(p.id) === String(productId)
+    p => String(p["Founders Sample Products"]) === String(productId)
   );
 
   if (!product) {
@@ -1015,7 +1015,7 @@ function saveCart() {
 window.fmAddCampaignProduct = function(product) {
   if (!product || !product.id || !Number.isFinite(Number(product.price)) || Number(product.price) <= 0) return;
   const productId = "AD-" + String(product.id);
-  const existing = cart.find(item => String((item.id ?? item["Founders Sample Products"])) === productId);
+  const existing = cart.find(item => String((item["Founders Sample Products"] ?? item.id)) === productId);
   if (existing) {
     existing.quantity = Number(existing.quantity || 0) + 1;
   } else {
@@ -1037,13 +1037,13 @@ window.fmAddCampaignProduct = function(product) {
 
 function addToCart(productId, openCartPanel = true, quantity = 1) {
   const product = allProducts.find(
-    item => String((item.id ?? item["Founders Sample Products"])) === String(productId)
+    item => String((item["Founders Sample Products"] ?? item.id)) === String(productId)
   );
   
   if (!product) return;
 
   const existing = cart.find(
-    item => String((item.id ?? item["Founders Sample Products"])) === String(productId)
+    item => String((item["Founders Sample Products"] ?? item.id)) === String(productId)
   );
 
   if (existing) {
@@ -1061,7 +1061,7 @@ function addToCart(productId, openCartPanel = true, quantity = 1) {
 // Shared homepage/grid quick-add action. Keep the customer on the product list.
 window.fmQuickAddProduct = function(productId) {
   const product = allProducts.find(
-    item => String((item.id ?? item["Founders Sample Products"])) === String(productId)
+    item => String((item["Founders Sample Products"] ?? item.id)) === String(productId)
   );
   if (!product) return false;
   addToCart(productId, false);
@@ -1108,7 +1108,7 @@ function renderCart() {
   cartCount.textContent = totalItems;
 
   cartItems.innerHTML = cart.map(item => {
-    const id = escapeHTML((item.id ?? item["Founders Sample Products"]));
+    const id = escapeHTML((item["Founders Sample Products"] ?? item.id));
     const name = escapeHTML(item["Fashion"] || "Product");
     const image = escapeHTML(item.image_url || "");
     const description = escapeHTML(item.description || "Contact us for more product information.");
@@ -1152,7 +1152,7 @@ function renderCart() {
 
 function changeCartQuantity(productId, amount) {
   const item = cart.find(
-    product => String(product.id) === String(productId)
+    product => String(product["Founders Sample Products"]) === String(productId)
   );
 
   if (!item) return;
@@ -1172,7 +1172,7 @@ function changeCartQuantity(productId, amount) {
 
 function removeFromCart(productId) {
   cart = cart.filter(
-    item => String((item.id ?? item["Founders Sample Products"])) !== String(productId)
+    item => String((item["Founders Sample Products"] ?? item.id)) !== String(productId)
   );
 
   saveCart();
@@ -1372,7 +1372,7 @@ customer_id: customerSession
   ? customerSession.user.id
   : null,
       items: cart.map(item => ({
-        product_id: String((item.id ?? item["Founders Sample Products"])).startsWith("AD-") ? null : (item.id ?? item["Founders Sample Products"]),
+        product_id: String((item["Founders Sample Products"] ?? item.id)).startsWith("AD-") ? null : (item["Founders Sample Products"] ?? item.id),
         name: item["Fashion"],
         quantity: item.quantity,
         unit_price_ugx: Number(item.price_ugx)
