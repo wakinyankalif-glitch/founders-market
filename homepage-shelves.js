@@ -67,21 +67,17 @@
     const id = esc(product["Founders Sample Products"]);
     const name = esc(product["Fashion"] || "Product");
     const image = esc(product.image_url || "");
-    const description = esc(product.description || "Contact us for more product information.");
-   
+
     return `
       <article class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
         <div class="product-image">
-          ${advertisedProductIds.has(String(product["Founders Sample Products"])) ? '<span class="fm-product-ad-label">ADVERTISEMENT</span>' : ""}
           ${image
             ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy">`
             : `<div class="product-no-image">Image unavailable</div>`}
         </div>
         <div class="product-info">
           <h3>${name}</h3>
-          <p class="product-card-description">${description}</p>
           <strong>${supplier ? "Price on request" : "UGX " + Number(product.price_ugx || 0).toLocaleString("en-US")}</strong>
-          <button class="view-details" data-product-id="${id}">View Details</button>
           <button
   class="add-to-cart"
   data-product-id="${id}"
@@ -140,7 +136,7 @@ function showShelves() {
     products: allProducts.filter(p =>
       String(p.category_id) === shelf.id &&
       (!shelf.test || shelf.test(String(p["Fashion"] || "")))
-    ).slice(0, 8)
+    ).slice(0, 4)
   })).filter(shelf => shelf.products.length);
 
 const bannerStyles = {
@@ -205,8 +201,8 @@ const previews = [...previewProducts, ...previewProducts];
   // Place six live catalogue advert cards directly under "Shop by category".
   campaignStripIndex = (new Date().getDay() + 6) % 7;
   if (campaignSlot) {
-    campaignSlot.hidden = false;
-    campaignSlot.innerHTML = campaignStrip(0);
+    campaignSlot.hidden = true;
+    campaignSlot.innerHTML = "";
     if (!campaignSlot.dataset.adClickReady) {
       campaignSlot.addEventListener("click", event => {
         const view = event.target.closest(".fm-inline-ad-view");
@@ -228,9 +224,7 @@ const previews = [...previewProducts, ...previewProducts];
     <section class="product-shelf">
       <div class="shelf-heading">
         <div>
-          <span class="shelf-kicker">FOUNDERS COLLECTION</span>
           <h3>${esc(shelf.title)}</h3>
-          <p>${esc(shelf.subtitle)}</p>
         </div>
         <button class="shelf-explore" data-shelf-category="${esc(shelf.id)}">
           Explore all <span>→</span>
@@ -452,12 +446,22 @@ const previews = [...previewProducts, ...previewProducts];
       if (product?.fulfillment_type === "supplier_order") {
         requestSupplierQuote(productId);
       } else {
-        openProductDetails(productId);
+        addToCart(productId, false);
+        add.textContent = "Added to Cart ✓";
       }
     } else if (productCard) {
       // Every product image, title and card opens its own matching product page.
       openProductDetails(productCard.dataset.productId);
     }
+  });
+
+  document.querySelectorAll(".fm-category-shortcut").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+      renderCategories();
+      renderHomepage();
+      document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
+    });
   });
 
   shelvesEl.addEventListener("keydown", event => {
