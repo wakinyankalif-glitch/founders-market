@@ -4269,3 +4269,26 @@ body{background:#F2F2F2!important}
   min-height:34px!important;
   max-height:34px!important;
 }
+
+
+/* Jan 2 2027 — slightly larger, tighter homepage product cards */
+@media (max-width: 700px) {
+  #productShelves .fm-home-row .shelf-track {
+    gap: 6px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  #productShelves .fm-home-row .shelf-track > .product-card {
+    flex: 0 0 34% !important;
+    width: 34% !important;
+    min-width: 126px !important;
+    max-width: 150px !important;
+  }
+  #productShelves .fm-home-row .shelf-track > .product-card > .product-image {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 4 / 5 !important;
+  }
+}
