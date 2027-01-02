@@ -1382,7 +1382,7 @@ async function loadProducts() {
     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const pageSize = 500;
     const { data: firstPage, error: firstError, count: totalCount } = await client
-      .from("products").select("Founders Sample Products,Founders store,Founders sample products,category_id,The Founders sample products,Fashion,price_ugx,stock_quantity,image_url,Active,created_at,Electronics,description,fulfillment_type,property_type,listing_type,property_location,land_size,land_size_unit,bedrooms,bathrooms,property_tenure,furnished,parking_spaces,property_price_ugx,property_contact,property_description,property_status,property_rent_period,property_year_built,property_images,original_price_ugx,original_property_price_ugx", { count: "exact" }).eq("Active", "active")
+      .from("products").select(""Founders Sample Products","Founders store","Founders sample products",category_id,"The Founders sample products","Fashion",price_ugx,stock_quantity,image_url,"Active",created_at,"Electronics",description,fulfillment_type,property_type,listing_type,property_location,land_size,land_size_unit,bedrooms,bathrooms,property_tenure,furnished,parking_spaces,property_price_ugx,property_contact,property_description,property_status,property_rent_period,property_year_built,property_images,original_price_ugx,original_property_price_ugx", { count: "exact" }).eq("Active", "active")
       .order("created_at", { ascending: false })
       .order("Founders Sample Products", { ascending: true })
       .range(0, pageSize - 1);
@@ -1418,7 +1418,7 @@ async function loadProducts() {
     for (let from = pageSize; from < total; from += pageSize) {
       const to = Math.min(from + pageSize - 1, total - 1);
       const { data, error } = await client
-        .from("products").select("Founders Sample Products,Founders store,Founders sample products,category_id,The Founders sample products,Fashion,price_ugx,stock_quantity,image_url,Active,created_at,Electronics,description,fulfillment_type,property_type,listing_type,property_location,land_size,land_size_unit,bedrooms,bathrooms,property_tenure,furnished,parking_spaces,property_price_ugx,property_contact,property_description,property_status,property_rent_period,property_year_built,property_images,original_price_ugx,original_property_price_ugx").eq("Active", "active")
+        .from("products").select(""Founders Sample Products","Founders store","Founders sample products",category_id,"The Founders sample products","Fashion",price_ugx,stock_quantity,image_url,"Active",created_at,"Electronics",description,fulfillment_type,property_type,listing_type,property_location,land_size,land_size_unit,bedrooms,bathrooms,property_tenure,furnished,parking_spaces,property_price_ugx,property_contact,property_description,property_status,property_rent_period,property_year_built,property_images,original_price_ugx,original_property_price_ugx").eq("Active", "active")
         .order("created_at", { ascending: false })
         .order("Founders Sample Products", { ascending: true })
         .range(from, to);
