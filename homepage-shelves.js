@@ -403,7 +403,7 @@ const previews = [...previewProducts, ...previewProducts];
       if (!productCard) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      openProductDetails(productCard.dataset.productId);
+      openProductQuickView(productCard.dataset.productId);
     }, true);
     shelvesEl.dataset.imageTapCaptureReady = "true";
   }
@@ -530,8 +530,12 @@ const previews = [...previewProducts, ...previewProducts];
         addToCart(productId, false);
         add.textContent = "Added to Cart ✓";
       }
-    } else if (productCard) {
-      openProductDetails(productCard.dataset.productId);
+    } else if (productCard && (
+      event.target.closest(".product-preview") ||
+      event.target.closest(".product-info h3")
+    )) {
+      event.preventDefault();
+      openProductQuickView(productCard.dataset.productId);
     }
   });
 
@@ -564,9 +568,14 @@ const previews = [...previewProducts, ...previewProducts];
         addToCart(productId, false);
         add.textContent = "Added to Cart ✓";
       }
-    } else if (productCard) {
-      // Every product image, title and card opens its own matching product page.
-      openProductDetails(productCard.dataset.productId);
+    } else if (productCard && (
+      event.target.closest(".product-preview") ||
+      event.target.closest(".product-info h3") ||
+      event.target.closest(".banner-mini-product > span")
+    )) {
+      // Only product photos and titles open quick view; cart and wishlist actions stay separate.
+      event.preventDefault();
+      openProductQuickView(productCard.dataset.productId);
     }
   });
 
@@ -587,7 +596,7 @@ const previews = [...previewProducts, ...previewProducts];
   shelvesEl.addEventListener("keydown", event => {
     if ((event.key !== "Enter" && event.key !== " ") || !event.target.matches("[data-product-id][role='link']")) return;
     event.preventDefault();
-    openProductDetails(event.target.dataset.productId);
+    openProductQuickView(event.target.dataset.productId);
   });
 
   // IN-FLOW ADVERTISING: independent products, filtered against the live catalogue.
