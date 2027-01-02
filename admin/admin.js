@@ -1,7 +1,11 @@
 (() => {
 "use strict";
 const DEMO_PASSWORD = "founders123";
-const KEYS = {orders:"fm-admin-orders",products:"fm-demo-imported-products",markup:"fm-category-markups"};
+const KEYS = {orders:"fm-admin-orders",products:"fm-demo-imported-products",markup:"fm-category-markups",suppliers:"fm-supplier-directory"};
+const initialSuppliers = [
+ {id:"translink-uganda",name:"Translink Uganda Ltd",website:"https://translink.co.ug/",categories:"Electronics, mobile phones, computers, televisions and home appliances",outreach:"Not contacted",connection:"Not connected",notes:"Company partnership and reseller permission not yet confirmed."},
+ {id:"kiboko-enterprises",name:"Kiboko Enterprises Ltd",website:"https://www.kibokoenterprises.com/",categories:"FMCG, personal care, home care, baby care and consumer durables",outreach:"Not contacted",connection:"Not connected",notes:"Company partnership and reseller permission not yet confirmed."}
+];
 const categories = [
 {name:"Food",id:"feb7d243-6646-4acf-bb4d-b587f24e1799"},
 {name:"Electronics",id:"2b948692-2365-416c-92a6-8546983e0942"},
@@ -31,7 +35,19 @@ $("adminLoginForm").addEventListener("submit",e=>{
  sessionStorage.setItem("fm-admin-demo-session","1");showAdmin();
 });
 $("adminLogout").addEventListener("click",()=>{sessionStorage.removeItem("fm-admin-demo-session");$("adminApp").hidden=true;$("adminLogin").hidden=false;$("adminPassword").value="";});
-function showAdmin(){$("adminLogin").hidden=true;$("adminApp").hidden=false;renderOrders();renderMarkup();renderStaged();}
+function showAdmin(){$("adminLogin").hidden=true;$("adminApp").hidden=false;seedSuppliers();renderSuppliers();renderOrders();renderMarkup();renderStaged();}
+function seedSuppliers(){
+ const saved=read(KEYS.suppliers,null);
+ if(!Array.isArray(saved)||!saved.length)write(KEYS.suppliers,initialSuppliers);
+}
+function renderSuppliers(){
+ const list=read(KEYS.suppliers,initialSuppliers);
+ $("supplierDirectory").innerHTML=list.map(s=>'<article class="supplier-card"><div class="supplier-card-head"><div><strong>'+esc(s.name)+'</strong><small>'+esc(s.categories)+'</small></div><span class="supplier-state">'+esc(s.connection)+'</span></div><p>'+esc(s.notes||"")+'</p><div class="supplier-meta"><span>Outreach: <b>'+esc(s.outreach)+'</b></span><a href="'+esc(s.website)+'" target="_blank" rel="noopener noreferrer">Official website ↗</a></div><label class="supplier-status-label">Outreach progress<select data-supplier-id="'+esc(s.id)+'" class="supplier-outreach"><option '+(s.outreach==="Not contacted"?"selected":"")+'>Not contacted</option><option '+(s.outreach==="Contacted"?"selected":"")+'>Contacted</option><option '+(s.outreach==="Reply received"?"selected":"")+'>Reply received</option><option '+(s.outreach==="Partnership approved"?"selected":"")+'>Partnership approved</option></select></label></article>').join("");
+ $("supplierDirectory").querySelectorAll(".supplier-outreach").forEach(sel=>sel.addEventListener("change",()=>{
+  const all=read(KEYS.suppliers,initialSuppliers),supplier=all.find(x=>x.id===sel.dataset.supplierId);
+  if(supplier){supplier.outreach=sel.value;if(sel.value==="Partnership approved")supplier.notes="Supplier says partnership is approved; verify the signed terms and fulfilment process before enabling any live integration.";write(KEYS.suppliers,all);renderSuppliers();}
+ }));
+}
 if(sessionStorage.getItem("fm-admin-demo-session")==="1")showAdmin();
 
 function renderOrders(){
