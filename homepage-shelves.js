@@ -19,6 +19,11 @@
     beauty: /beauty|makeup|cosmetic|skincare|lotion|perfume|hair|skin care/i,
     home: /sink|cabinet|sofa|chair|table|bed|mattress|kitchen|home|furniture|curtain/i,
     computing: /laptop|notebook|macbook|chromebook|computer|desktop|monitor|keyboard|mouse|tablet|printer/i,
+    laptops: /laptop|macbook|chromebook|elitebook|thinkpad|ideapad|thinkbook|yoga|latitude|vostro|xps|pavilion|probook|rog strix|katana|hp 250/i,
+    laptopBags: /laptop bag|laptop backpack/i,
+    laptopMouse: /mouse|mice/i,
+    laptopChargers: /laptop charger|notebook charger|usb-c laptop charger/i,
+    laptopHeadphones: /headphone|headset|over-ear|on-ear/i,
     freshHome: /sofa|chair|table|bed|mattress|cabinet|kitchen|sink|cookware|pot|pan|blender|kettle|curtain|wardrobe|shelf|furniture|dining|dresser|vanity|laundry|shoe storage/i,
     phonesAudio: /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel|earbud|earphone|headphone|speaker|soundbar|audio|subwoofer|stereo|airpods|buds|microphone/i,
     savings: /television|smart tv|led tv|oled|qled|\btv\b|fridge|refrigerator|freezer|cooker|microwave|oven|stove/i,
@@ -67,6 +72,11 @@
     if (String(p.Active || "").toLowerCase() !== "active" || !p.image_url ||
         !String(p.image_url).trim() || !Number.isFinite(price) ||
         price < 10000 || price > 5000000 || !name || excludedHomepageTerms.test(name)) return false;
+    if (key === "laptops") return String(p.category_id) === electronicsCategoryId && promoMatchers.laptops.test(name) && !/desktop|monitor|printer|scanner|server|backpack|tablet|tower/i.test(name);
+    if (key === "laptopBags") return String(p.category_id) === electronicsCategoryId && promoMatchers.laptopBags.test(name);
+    if (key === "laptopMouse") return String(p.category_id) === electronicsCategoryId && promoMatchers.laptopMouse.test(name);
+    if (key === "laptopChargers") return String(p.category_id) === electronicsCategoryId && promoMatchers.laptopChargers.test(name);
+    if (key === "laptopHeadphones") return String(p.category_id) === electronicsCategoryId && promoMatchers.laptopHeadphones.test(name);
     if (key === "freshHome") return String(p.category_id) === homeCategoryId && promoMatchers.freshHome.test(name) && !/boardroom|conference|executive|office|commercial|bed frame|sofa|double-bowl stainless steel kitchen sink cabinet/i.test(name);
     if (key === "phonesAudio") return String(p.category_id) === electronicsCategoryId && promoMatchers.phonesAudio.test(name);
     if (key === "savings") return String(p.category_id) === electronicsCategoryId && promoMatchers.savings.test(name) && !promoMatchers.phones.test(name);
@@ -369,18 +379,23 @@ function showShelves() {
   const televisionProducts = sortHomepageProducts(electronicsProducts.filter(product => !isPhoneProduct(product)));
   const homeCategoryProducts = categoryProducts("d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a");
   const beautyProducts = categoryProducts(beautyId);
-  const viewAllCard = categoryId => `
-    <article class="product-card fm-view-all-card" data-view-all-category="${categoryId}" role="button" tabindex="0" aria-label="View all products">
+  const laptopNamePattern = /laptop|macbook|chromebook|elitebook|thinkpad|ideapad|thinkbook|yoga|latitude|vostro|xps|pavilion|probook|rog strix|katana|hp 250/i;
+  const laptopProducts = sortHomepageProducts(electronicsProducts.filter(product =>
+    laptopNamePattern.test(nameOf(product)) &&
+    !/desktop|monitor|printer|scanner|server|backpack|tablet|tower/i.test(nameOf(product))
+  ));
+  const viewAllCard = (categoryId, filterKey = "") => `
+    <article class="product-card fm-view-all-card" data-view-all-category="${categoryId}" ${filterKey ? `data-view-all-filter="${filterKey}"` : ""} role="button" tabindex="0" aria-label="View all products">
       <div class="product-image fm-view-all-image" style="display:flex;align-items:center;justify-content:center;background:#fff7ed">
         <span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#F68B1E;color:#fff;font-size:36px;font-weight:700">→</span>
       </div>
       <div class="product-info"><h3>View All</h3><strong class="fm-card-price">Explore all products</strong></div>
     </article>`;
-  const section = (title, subtitle, categoryId, items) => items.length ? `
+  const section = (title, subtitle, categoryId, items, filterKey = "") => items.length ? `
     <section class="product-shelf fm-home-row">
       <div class="fm-home-row-heading"><div class="fm-home-row-copy"><h3 class="fm-home-row-title">${title}</h3>${subtitle ? `<p class="fm-home-row-subtitle">${subtitle}</p>` : ""}</div>
-        <button class="shelf-explore fm-home-arrow" type="button" data-shelf-category="${categoryId}" aria-label="See all ${title}">→</button>
-      </div><div class="shelf-track">${items.slice(0,20).map(card).join("")}${viewAllCard(categoryId)}</div>
+        <button class="shelf-explore fm-home-arrow" type="button" data-shelf-category="${categoryId}" ${filterKey ? `data-shelf-filter="${filterKey}"` : ""} aria-label="See all ${title}">→</button>
+      </div><div class="shelf-track">${items.slice(0,20).map(card).join("")}${filterKey ? viewAllCard(categoryId,filterKey) : viewAllCard(categoryId)}</div>
     </section>` : "";
   const firstNamedProduct = pattern => activePool.find(p => pattern.test(nameOf(p)) && p.image_url);
   const adDefinitions = {
@@ -419,6 +434,12 @@ function showShelves() {
       ["Perfume","perfume","perfume|fragrance|body spray"],
       ["Hair","hair","hair|shampoo|conditioner|wig|braid|curler"],
       ["Makeup","makeup","makeup|cosmetic|lipstick|foundation|mascara"]
+    ],
+    laptops: [
+      ["Laptop Bags","laptopBags","laptop bag|laptop backpack"],
+      ["Mouse","laptopMouse","mouse|mice"],
+      ["Laptop Chargers","laptopChargers","laptop charger|notebook charger|usb-c laptop charger"],
+      ["Headphones","laptopHeadphones","headphone|headset|over-ear|on-ear"]
     ]
   };
   const adRows = {
@@ -427,7 +448,8 @@ function showShelves() {
     phones: adDefinitions.phones,
     tvs: adDefinitions.tvs,
     home: adDefinitions.home,
-    beauty: adDefinitions.beauty
+    beauty: adDefinitions.beauty,
+    laptops: adDefinitions.laptops
   };
   const findSquareAdProduct = (key, pattern) => {
     const matcher = new RegExp(pattern, "i");
@@ -438,7 +460,8 @@ function showShelves() {
       phones:electronicsId,
       tvs:electronicsId,
       home:"d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a",
-      beauty:beautyId
+      beauty:beautyId,
+      laptops:electronicsId
     };
     return candidates.find(p => String(p.category_id) === categoryByKey[key]) || candidates[0] || null;
   };
@@ -449,7 +472,7 @@ function showShelves() {
     return `<a class="fm-square-ad" href="#productGrid" data-fm-ad-filter="${filterKey}" aria-label="Shop ${esc(ad[0])}">
       <img class="fm-square-ad-image" src="${esc(product.image_url)}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.closest('.fm-square-ad').hidden=true">
       <span class="fm-square-ad-ad">AD</span>
-      <span class="fm-square-ad-copy"><strong>${esc(ad[0])}</strong><small>from UGX 50,000</small><b>Shop</b></span>
+      <span class="fm-square-ad-copy"><strong>${esc(ad[0])}</strong><small>from UGX ${Number(product.price_ugx || 0).toLocaleString("en-US")}</small><b>Shop</b></span>
     </a>`;
   };
   const renderSquareAdRow = (key) => {
@@ -471,9 +494,10 @@ function showShelves() {
     {title:"Phones",subtitle:"New Year Essentials • Stay connected",categoryId:electronicsId,items:uniqueSectionItems(phoneProducts)},
     {title:"TVs & Electronics",subtitle:"New Year Essentials • Upgrade your technology",categoryId:electronicsId,items:uniqueSectionItems(televisionProducts)},
     {title:"Home",subtitle:"New Year Essentials • Make home feel better",categoryId:"d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a",items:uniqueSectionItems(homeCategoryProducts)},
-    {title:"Beauty",subtitle:"New Year Essentials • Everyday self-care",categoryId:beautyId,items:uniqueSectionItems(beautyProducts)}
+    {title:"Beauty",subtitle:"New Year Essentials • Everyday self-care",categoryId:beautyId,items:uniqueSectionItems(beautyProducts)},
+    {title:"Laptops & Computers",subtitle:"New Year Essentials • HP, Dell, Lenovo & Apple",categoryId:electronicsId,items:uniqueSectionItems(laptopProducts),filterKey:"laptops"}
   ];
-  const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.categoryId,row.items)+renderSquareAdRow(["fashion","grocery","tvs","phones","home","beauty"][index])).join("");
+  const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.categoryId,row.items,row.filterKey || "")+renderSquareAdRow(["fashion","grocery","tvs","phones","home","beauty","laptops"][index])).join("");
   shelvesEl.innerHTML = shelfMarkup;
 
   // Square ads only: duplicated track gives a seamless, constant-speed loop.
@@ -852,7 +876,7 @@ function showShelves() {
       event.preventDefault();
       event.stopPropagation();
       activeCategory = viewAll.dataset.viewAllCategory;
-      promoFilter = "";
+      promoFilter = viewAll.dataset.viewAllFilter || "";
       if (searchEl) searchEl.value = "";
       renderCategories();
       renderHomepage();
@@ -864,6 +888,10 @@ function showShelves() {
     const productCard = event.target.closest("[data-product-id]");
 
     if (explore) {
+      if (explore.dataset.shelfFilter) {
+        applyPromoFilter(explore.dataset.shelfFilter);
+        return;
+      }
       activeCategory = explore.dataset.shelfCategory;
       renderCategories();
       renderHomepage();
