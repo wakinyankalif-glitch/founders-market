@@ -9,6 +9,77 @@
   const resultLineEl = document.querySelector(".result-line");
   const searchEl = document.getElementById("searchInput");
   const sortEl = document.getElementById("sortSelect");
+  let promoFilter = "";
+  const promoMatchers = {
+    phones: /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel/i,
+    tvs: /television|\\btv\\b|smart tv|led tv|oled|qled/i,
+    audio: /speaker|headphone|earbud|earphone|soundbar|audio|subwoofer|stereo/i,
+    fridges: /fridge|refrigerator|freezer/i,
+    fashion: /shirt|dress|shoe|sneaker|jean|trouser|fashion|bag|watch|clothing/i,
+    beauty: /beauty|makeup|cosmetic|skincare|lotion|perfume|hair|skin care/i,
+    home: /sink|cabinet|sofa|chair|table|bed|mattress|kitchen|home|furniture|curtain/i,
+    computing: /laptop|notebook|macbook|chromebook|computer|desktop|monitor|keyboard|mouse|tablet|printer/i
+  };
+  function applyPromoFilter(key) {
+    promoFilter = key === "all" ? "" : key;
+    activeCategory = "All";
+    if (searchEl) searchEl.value = "";
+    renderCategories();
+    renderHomepage();
+    document.getElementById("productGrid")?.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function setHeroProductImages() {
+    if (!Array.isArray(allProducts) || !allProducts.length) return;
+    const findImage = key => {
+      const matcher = promoMatchers[key];
+      const product = allProducts.find(p => p.image_url && matcher?.test(String(p["Fashion"] || "")));
+      return product?.image_url || "";
+    };
+    document.querySelectorAll("[data-fm-banner-image]").forEach(img => {
+      if (img.dataset.loaded === "true") return;
+      const src = findImage(img.dataset.fmBannerImage);
+      if (!src) return;
+      img.src = src;
+      img.dataset.loaded = "true";
+    });
+  }
+  const heroBanner = document.getElementById("fmPromoBanner");
+  const heroDots = Array.from(document.querySelectorAll(".fm-hero-dot"));
+  if (heroBanner && heroDots.length === 3) {
+    const heroSlides = Array.from(heroBanner.querySelectorAll(".fm-hero-slide"));
+    let heroIndex = 0, heroTimer = 0, touchStartX = 0;
+    const showHero = index => {
+      heroIndex = (index + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide,i) => {
+        slide.classList.toggle("is-active",i===heroIndex);
+        slide.setAttribute("aria-hidden",String(i!==heroIndex));
+      });
+      heroDots.forEach((dot,i) => {
+        dot.classList.toggle("is-active",i===heroIndex);
+        dot.setAttribute("aria-pressed",String(i===heroIndex));
+      });
+    };
+    const startHero = () => {
+      window.clearInterval(heroTimer);
+      heroTimer = window.setInterval(() => showHero(heroIndex+1),4000);
+    };
+    heroDots.forEach((dot,i) => dot.addEventListener("click",()=>{showHero(i);startHero();}));
+    heroBanner.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].clientX;},{passive:true});
+    heroBanner.addEventListener("touchend",e=>{
+      const dx=e.changedTouches[0].clientX-touchStartX;
+      if(Math.abs(dx)>35){showHero(heroIndex+(dx<0?1:-1));startHero();}
+    },{passive:true});
+    heroBanner.addEventListener("mouseenter",()=>window.clearInterval(heroTimer));
+    heroBanner.addEventListener("mouseleave",startHero);
+    heroBanner.addEventListener("focusin",()=>window.clearInterval(heroTimer));
+    heroBanner.addEventListener("focusout",e=>{if(!heroBanner.contains(e.relatedTarget))startHero();});
+    showHero(0); startHero();
+  }
+  document.querySelectorAll("[data-fm-filter]").forEach(button=>{
+    button.addEventListener("click",()=>applyPromoFilter(button.dataset.fmFilter));
+  });
+  setHeroProductImages();
+
   let campaignSlot = document.getElementById("fm-top-ad-slot");
   if (!campaignSlot) {
     campaignSlot = document.createElement("div");
@@ -445,6 +516,9 @@ const previews = [...previewProducts, ...previewProducts];
     if (activeCategory !== "All") {
       list = list.filter(p => String(p.category_id) === String(activeCategory));
     }
+    if (promoFilter && promoMatchers[promoFilter]) {
+      list = list.filter(p => promoMatchers[promoFilter].test(String(p["Fashion"] || "") + " " + String(p.description || "")));
+    }
     if (search) {
       list = list.filter(p =>
         String(p["Fashion"] || "").toLowerCase().includes(search) ||
@@ -465,7 +539,7 @@ const previews = [...previewProducts, ...previewProducts];
 
   function renderHomepage() {
     renderFlashDeals();
-    if (activeCategory === "All" && !(searchEl?.value || "").trim()) showShelves();
+    if (activeCategory === "All" && !promoFilter && !(searchEl?.value || "").trim()) showShelves();
     else showGrid();
   }
 
