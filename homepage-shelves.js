@@ -593,7 +593,7 @@ function showShelves() {
       button._fmCheckTimer = window.setTimeout(() => {
         button.textContent = "+";
         button.classList.remove("is-added");
-      }, 1000);
+      }, 1500);
     }
   }, true);
 
