@@ -499,7 +499,7 @@ let homepageRowConfigs = [];
           removedWidth += item.getBoundingClientRect().width + (parseFloat(style.marginRight)||0);
         }
         const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
-        removedWidth += Math.max(0,removeCount-1)*gap;
+        removedWidth += removeCount*gap;
         for (let i=0;i<removeCount;i++) track.firstElementChild?.remove();
         track.scrollLeft = Math.max(0,track.scrollLeft-removedWidth);
       }
