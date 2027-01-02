@@ -311,8 +311,9 @@
 
   const flashSection = flashEl.closest(".fm-flash-section");
   if (!featured.length) {
-    flashEl.innerHTML = "";
-    if (flashSection) flashSection.hidden = true;
+    // Keep the Flash Sales section present on first load without inventing discounts.
+    flashEl.innerHTML = '<p class="fm-flash-empty">No active flash sales right now. Check back soon.</p>';
+    if (flashSection) flashSection.hidden = false;
     return;
   }
   if (flashSection) flashSection.hidden = false;
