@@ -55,8 +55,26 @@
     const name = homepageName(p);
     return /(apple|samsung|nokia|jbl|hisense|lg|tcl|ramtons|nike|adidas|airpods)/i.test(name) ? 10 : 0;
   };
+  const isKeypadPhone = p => /nokia\s*(105|110|150|225)|itel\s*(it2165|it5626)|samsung guru|guru music|keypad|feature phone/i.test(homepageName(p));
+  const phoneBrandPriority = p => {
+    const name = homepageName(p);
+    if (isKeypadPhone(p)) return -1;
+    if (/samsung/i.test(name)) return 5;
+    if (/tecno/i.test(name)) return 4;
+    if (/infinix/i.test(name)) return 3;
+    if (/vivo/i.test(name)) return 2;
+    if (/iphone|apple|oppo|honor|huawei|motorola|oneplus|xiaomi|redmi|realme|pixel|galaxy/i.test(name)) return 1;
+    if (/earbud|earphone|headphone|speaker|soundbar|audio|subwoofer|stereo|airpods|buds|microphone/i.test(name)) return 0;
+    return 0;
+  };
   const sortHomepageProducts = items => [...items].sort((a,b) =>
     popularityScore(b)-popularityScore(a) || Number(a.price_ugx||0)-Number(b.price_ugx||0) || homepageName(a).localeCompare(homepageName(b))
+  );
+  const sortPhoneHomepageProducts = items => [...items].sort((a,b) =>
+    phoneBrandPriority(b)-phoneBrandPriority(a) ||
+    Number(b.price_ugx||0)-Number(a.price_ugx||0) ||
+    popularityScore(b)-popularityScore(a) ||
+    homepageName(a).localeCompare(homepageName(b))
   );
   function applyPromoFilter(key) {
     promoFilter = key === "all" ? "" : key;
@@ -221,7 +239,7 @@
       <article class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
         <div class="product-image">
           ${image ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy" onerror="this.hidden=true">` : `<div class="fm-image-placeholder"><span>IMAGE</span></div>`}
-          <button class="add-to-cart fm-card-add" type="button" data-product-id="${id}" data-supplier="${supplier}" aria-label="${supplier ? "Request supplier quote" : "Add to cart"}">${supplier ? "↗" : "+"}</button>
+          <button class="quick-add-btn" type="button" data-product-id="${id}" data-supplier="${supplier}" aria-label="${supplier ? "Request supplier quote" : "Add to cart"}">${supplier ? "↗" : "+"}</button>
         </div>
         <div class="product-info">
           <h3>${name}</h3>
@@ -304,14 +322,14 @@ function showShelves() {
   });
   const sectionProducts = key => sortHomepageProducts(activePool.filter(p => isEligibleHomepageProduct(p,key)));
   const homeProducts = sectionProducts("freshHome");
-  const phoneAudioProducts = sectionProducts("phonesAudio");
+  const phoneAudioProducts = sortPhoneHomepageProducts(sectionProducts("phonesAudio"));
   const savingsProducts = sectionProducts("savings");
   const topSellingPicks = sectionProducts("top");
   const beautyProducts = sectionProducts("beauty");
   const fashionProducts = sectionProducts("fashion");
   const section = (title, subtitle, key, items) => items.length ? `
     <section class="product-shelf fm-home-row">
-      <div class="shelf-heading"><div class="fm-home-row-copy"><h3>${title}</h3>${subtitle ? `<p>${subtitle}</p>` : ""}</div>
+      <div class="fm-home-row-heading"><div class="fm-home-row-copy"><h3 class="fm-home-row-title">${title}</h3>${subtitle ? `<p class="fm-home-row-subtitle">${subtitle}</p>` : ""}</div>
         <button class="shelf-explore fm-home-arrow" type="button" data-home-filter="${key}" aria-label="See all ${title}">→</button>
       </div><div class="shelf-track">${items.slice(0,10).map(card).join("")}</div>
     </section>` : "";
@@ -576,7 +594,7 @@ function showShelves() {
     if (handleWishlistClick(event)) return;
 
     const details = event.target.closest(".view-details");
-    const add = event.target.closest(".add-to-cart");
+    const add = event.target.closest(".quick-add-btn, .add-to-cart");
     const productCard = event.target.closest(".product-card");
 
     if (details) {
