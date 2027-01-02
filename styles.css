@@ -2473,23 +2473,23 @@ body:has(#cartPanel:not(.hidden)) .whatsapp-float {
 }
 
 
-/* Header controls: logo left, Shopping Bag then menu on the right */
+/* Header controls: Shopping Bag far left, menu far right */
 .topbar {
-  grid-template-columns:minmax(0,220px) minmax(180px,1fr) auto auto !important;
+  grid-template-columns:auto minmax(145px,220px) minmax(180px,1fr) auto !important;
 }
-.topbar .brand {
+.topbar .cart-button {
   grid-column:1 !important;
   grid-row:1 !important;
   justify-self:start !important;
 }
-.topbar .search-wrap {
+.topbar .brand {
   grid-column:2 !important;
   grid-row:1 !important;
+  justify-self:start !important;
 }
-.topbar .cart-button {
+.topbar .search-wrap {
   grid-column:3 !important;
   grid-row:1 !important;
-  justify-self:end !important;
 }
 .topbar .menu-toggle {
   grid-column:4 !important;
@@ -2500,19 +2500,19 @@ body:has(#cartPanel:not(.hidden)) .whatsapp-float {
 
 @media (max-width:800px) {
   .topbar {
-    grid-template-columns:minmax(0,1fr) auto auto !important;
+    grid-template-columns:auto minmax(0,1fr) auto !important;
     column-gap:10px !important;
   }
-  .topbar .brand {
+  .topbar .cart-button {
     grid-column:1 !important;
     grid-row:1 !important;
-    min-width:0 !important;
     justify-self:start !important;
   }
-  .topbar .cart-button {
+  .topbar .brand {
     grid-column:2 !important;
     grid-row:1 !important;
-    justify-self:end !important;
+    min-width:0 !important;
+    justify-self:center !important;
   }
   .topbar .menu-toggle {
     grid-column:3 !important;
