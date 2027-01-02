@@ -76,6 +76,7 @@
         if (d < distance) { distance = d; nearest = i; }
       });
       heroIndex = nearest;
+      heroSlides.forEach(slide => slide.setAttribute("aria-hidden", "false"));
       heroDots.forEach((dot,i) => {
         dot.classList.toggle("is-active", i === heroIndex);
         dot.setAttribute("aria-pressed", String(i === heroIndex));
