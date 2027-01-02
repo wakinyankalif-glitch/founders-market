@@ -640,6 +640,7 @@ document.addEventListener("click", event => {
   if (!target) return;
   const cartControl = target.closest(".quick-add-btn,[data-quick-add],.add-to-cart,.add-to-cart-btn,.fm-card-add,.fm-related-add");
   if (cartControl) {
+    if (cartControl.id === "fmProductBuy") return;
     event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
     const id = cartControl.dataset.productId;
     if (cartControl.matches(".quick-add-btn,[data-quick-add]")) {
