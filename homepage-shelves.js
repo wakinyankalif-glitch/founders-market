@@ -19,9 +19,45 @@
     beauty: /beauty|makeup|cosmetic|skincare|lotion|perfume|hair|skin care/i,
     home: /sink|cabinet|sofa|chair|table|bed|mattress|kitchen|home|furniture|curtain/i,
     computing: /laptop|notebook|macbook|chromebook|computer|desktop|monitor|keyboard|mouse|tablet|printer/i,
-    freshHome:/./i, phonesAudio:/phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel|speaker|headphone|earbud|earphone|soundbar|audio|subwoofer|stereo/i,
-    savings:/television|\\btv\\b|smart tv|led tv|oled|qled|microwave|fridge|refrigerator|freezer|cooker|oven|stove/i, top:/./i
+    freshHome: /sofa|chair|table|bed|mattress|cabinet|kitchen|sink|cookware|pot|pan|blender|kettle|curtain|wardrobe|shelf|furniture|dining|dresser|vanity|laundry|shoe storage/i,
+    phonesAudio: /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel|earbud|earphone|headphone|speaker|soundbar|audio|subwoofer|stereo|airpods|buds|microphone/i,
+    savings: /television|smart tv|led tv|oled|qled|\\btv\\b|fridge|refrigerator|freezer|cooker|microwave|oven|stove/i,
+    top: /./i
   };
+  const homeCategoryId = "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a";
+  const fashionCategoryId = "af0fd1b2-4071-43f2-bf71-5765167c3093";
+  const beautyCategoryId = "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2";
+  const electronicsCategoryId = "2b948692-2365-416c-92a6-8546983e0942";
+  const excludedHomepageTerms = /aquaculture|beeswax|oxygen generator|industrial|test kit|laboratory|bulk|boardroom|conference|executive|office|commercial|factory|generator|testing|machine/i;
+  const topSellingMatchers = [
+    /apple iphone 16 pro max/i, /samsung galaxy a16/i, /samsung galaxy a07/i,
+    /nokia 105 4g/i, /nokia 110 4g/i, /jbl charge 5/i, /jbl flip 6/i,
+    /apple airpods pro/i, /hisense 55-inch qled/i, /ramtons 4-burner gas cooker/i,
+    /lg neochef microwave/i, /nike air force 1/i, /adidas samba og/i,
+    /double-bowl stainless steel kitchen sink/i, /automatic hair curler/i
+  ];
+  const homepageName = p => String(p["Fashion"] || "").trim();
+  const isEligibleHomepageProduct = (p, key) => {
+    const name = homepageName(p);
+    const price = Number(p.price_ugx || 0);
+    if (String(p.Active || "").toLowerCase() !== "active" || !p.image_url ||
+        !String(p.image_url).trim() || !Number.isFinite(price) ||
+        price < 10000 || price > 5000000 || !name || excludedHomepageTerms.test(name)) return false;
+    if (key === "freshHome") return String(p.category_id) === homeCategoryId && promoMatchers.freshHome.test(name) && !/boardroom|conference|executive|office|commercial/i.test(name);
+    if (key === "phonesAudio") return String(p.category_id) === electronicsCategoryId && promoMatchers.phonesAudio.test(name);
+    if (key === "savings") return String(p.category_id) === electronicsCategoryId && promoMatchers.savings.test(name);
+    if (key === "beauty") return String(p.category_id) === beautyCategoryId && /beauty|makeup|cosmetic|skincare|lotion|perfume|hair|skin care|cream|serum|shampoo/i.test(name);
+    if (key === "fashion") return String(p.category_id) === fashionCategoryId && /shirt|dress|shoe|sneaker|jean|trouser|fashion|bag|clothing|handbag|heels|sandal/i.test(name);
+    if (key === "top") return topSellingMatchers.some(rule => rule.test(name));
+    return false;
+  };
+  const popularityScore = p => {
+    const name = homepageName(p);
+    return /(apple|samsung|nokia|jbl|hisense|lg|tcl|ramtons|nike|adidas|airpods)/i.test(name) ? 10 : 0;
+  };
+  const sortHomepageProducts = items => [...items].sort((a,b) =>
+    popularityScore(b)-popularityScore(a) || Number(a.price_ugx||0)-Number(b.price_ugx||0) || homepageName(a).localeCompare(homepageName(b))
+  );
   function applyPromoFilter(key) {
     promoFilter = key === "all" ? "" : key;
     activeCategory = "All";
@@ -260,44 +296,24 @@ function showShelves() {
     day.products.map(p => String(p["Founders Sample Products"]))
   ));
 
-  const activePool = allProducts.filter(p =>
-    String(p.Active || "").toLowerCase() === "active" && Number(p.price_ugx || 0) > 0
-  );
-  const pickRandom = (items, count) => {
-    const copy = [...items];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy.slice(0, count);
-  };
-  const currentQuery = (searchEl?.value || "").trim().toLowerCase();
-  const basedOnSearch = currentQuery
-    ? activePool.filter(p => (String(p["Fashion"] || "") + " " + String(p.description || "")).toLowerCase().includes(currentQuery)).slice(0, 12)
-    : pickRandom(activePool, 12);
-  const topSellingPicks = pickRandom(activePool.filter(p => p.image_url), 12);
-  const recommendationShelf = (title, items, key) => items.length ? `
-    <section class="product-shelf fm-recommendation-shelf">
-      <div class="shelf-heading">
-        <h3>${title}</h3>
-        <button class="shelf-explore" type="button" data-recommendation="${key}">See All <span>→</span></button>
-      </div>
-      <div class="shelf-track fm-recommendation-track">${items.map(card).join("")}</div>
-    </section>` : "";
-  const homeCategoryId = "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a";
-  const fashionCategoryId = "af0fd1b2-4071-43f2-bf71-5765167c3093";
-  const beautyCategoryId = "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2";
-  const electronicsCategoryId = "2b948692-2365-416c-92a6-8546983e0942";
-  const homeProducts = activePool.filter(p => String(p.category_id) === homeCategoryId);
-  const phoneAudioProducts = activePool.filter(p => String(p.category_id) === electronicsCategoryId && promoMatchers.phonesAudio.test(nameOf(p) + " " + String(p.description || "")));
-  const savingsProducts = activePool.filter(p => String(p.category_id) === electronicsCategoryId && promoMatchers.savings.test(nameOf(p) + " " + String(p.description || "")));
-  const beautyProducts = activePool.filter(p => String(p.category_id) === beautyCategoryId);
-  const fashionProducts = activePool.filter(p => String(p.category_id) === fashionCategoryId);
+  const activePool = allProducts.filter(p => {
+    const price = Number(p.price_ugx || 0);
+    return String(p.Active || "").toLowerCase() === "active" && p.image_url &&
+      String(p.image_url).trim() && price >= 10000 && price <= 5000000 &&
+      !excludedHomepageTerms.test(nameOf(p));
+  });
+  const sectionProducts = key => sortHomepageProducts(activePool.filter(p => isEligibleHomepageProduct(p,key)));
+  const homeProducts = sectionProducts("freshHome");
+  const phoneAudioProducts = sectionProducts("phonesAudio");
+  const savingsProducts = sectionProducts("savings");
+  const topSellingPicks = sectionProducts("top");
+  const beautyProducts = sectionProducts("beauty");
+  const fashionProducts = sectionProducts("fashion");
   const section = (title, subtitle, key, items) => items.length ? `
     <section class="product-shelf fm-home-row">
       <div class="shelf-heading"><div class="fm-home-row-copy"><h3>${title}</h3>${subtitle ? `<p>${subtitle}</p>` : ""}</div>
         <button class="shelf-explore fm-home-arrow" type="button" data-home-filter="${key}" aria-label="See all ${title}">→</button>
-      </div><div class="shelf-track">${items.slice(0,12).map(card).join("")}</div>
+      </div><div class="shelf-track">${items.slice(0,10).map(card).join("")}</div>
     </section>` : "";
   const homepageAds = [
     {key:"audio",theme:"navy",title:"EARBUDS & AUDIO",subtitle:"Oraimo, Sony, JBL from UGX 50,000",action:"Shop Audio",image:activePool.find(p=>promoMatchers.audio.test(nameOf(p)))},
@@ -482,14 +498,9 @@ function showShelves() {
     if (activeCategory !== "All") {
       list = list.filter(p => String(p.category_id) === String(activeCategory));
     }
-    if (promoFilter && promoFilter !== "top" && promoMatchers[promoFilter]) {
-      const textOf = p => String(p["Fashion"] || "") + " " + String(p.description || "");
-      if (promoFilter === "freshHome") list = list.filter(p => String(p.category_id) === "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a");
-      else if (promoFilter === "beauty") list = list.filter(p => String(p.category_id) === "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2");
-      else if (promoFilter === "fashion") list = list.filter(p => String(p.category_id) === "af0fd1b2-4071-43f2-bf71-5765167c3093");
-      else if (promoFilter === "phonesAudio") list = list.filter(p => String(p.category_id) === "2b948692-2365-416c-92a6-8546983e0942" && promoMatchers.phonesAudio.test(textOf(p)));
-      else if (promoFilter === "savings") list = list.filter(p => String(p.category_id) === "2b948692-2365-416c-92a6-8546983e0942" && promoMatchers.savings.test(textOf(p)));
-      else list = list.filter(p => promoMatchers[promoFilter].test(textOf(p)));
+    if (promoFilter && ["freshHome","phonesAudio","savings","top","beauty","fashion"].includes(promoFilter)) {
+      list = list.filter(p => isEligibleHomepageProduct(p,promoFilter));
+      list = sortHomepageProducts(list);
     }
     if (search) {
       list = list.filter(p =>
