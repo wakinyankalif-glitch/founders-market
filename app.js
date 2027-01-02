@@ -441,8 +441,9 @@ document.body.appendChild(detailsViewer);
 const detailsContent = document.getElementById("productDetailsContent");
 
 let fmPreviousGridDisplay = "";
+let fmPreviousShelvesHidden = true;
 let fmPreviousWindowScroll = 0;
-function openProductDetails(productId) {
+function openProductDetail(productId) {
   const product = allProducts.find(
     p => String(p["Founders Sample Products"] ?? p.id) === String(productId)
   );
@@ -563,11 +564,10 @@ function openProductDetails(productId) {
   `;
 
   fmPreviousWindowScroll = window.scrollY;
-  if (grid) {
-    if (fmPreviousGridDisplay === "") fmPreviousGridDisplay = grid.style.display || "";
-    grid.style.display = "none";
-  }
-  detailsViewer.style.display = "block";
+  if (grid) { fmPreviousGridDisplay = grid.style.display || ""; grid.style.display = "none"; }
+  const shelves = document.getElementById("productShelves");
+  if (shelves) { fmPreviousShelvesHidden = shelves.hidden; shelves.hidden = true; shelves.style.display = "none"; }
+  detailsViewer.style.display = "block"; detailsViewer.hidden = false;
   detailsViewer.scrollTop = 0;
   detailsContent.scrollTop = 0;
   detailsViewer.setAttribute("aria-hidden","false");
@@ -634,22 +634,30 @@ detailsContent.addEventListener("click", event => {
     }
   }
 });
-// Product navigation capture: product taps must open one exact product detail,
-// never a category/all-products renderer or campaign collection overlay.
+// Product controls: cart clicks add only; product image/card/View Product opens detail.
 document.addEventListener("click", event => {
   const target = event.target instanceof Element ? event.target : event.target?.parentElement;
   if (!target) return;
-  if (target.closest(".quick-add-btn,[data-quick-add],.add-to-cart,.add-to-cart-btn,.fm-card-add,.fm-related-add")) return;
-  if (target.closest("[data-view-all-category],[data-shelf-category]")) return;
-  const viewButton = target.closest(".view-details,.fm-inline-ad-view,.fm-related-view,[data-view-product]");
+  const cartControl = target.closest(".quick-add-btn,[data-quick-add],.add-to-cart,.add-to-cart-btn,.fm-card-add,.fm-related-add");
+  if (cartControl) {
+    event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+    const id = cartControl.dataset.productId;
+    if (cartControl.matches(".quick-add-btn,[data-quick-add]")) {
+      const added = window.fmQuickAddProduct?.(id);
+      if (added) { cartControl.textContent = "✓"; cartControl.classList.add("is-added"); }
+    } else if (cartControl.dataset.supplier === "true") requestSupplierQuote(id);
+    else window.fmSetAddedButton?.(cartControl, id, "Add to Cart");
+    return;
+  }
+  if (target.closest("[data-view-all-category],[data-shelf-category],.shelf-explore")) return;
+  const viewButton = target.closest(".view-details,.view-product,.fm-inline-ad-view,.fm-related-view,[data-view-product]");
   const productCard = target.closest(".product-card[data-product-id],.fm-related-card[data-product-id],.banner-product-previews [data-product-id]");
   const productId = viewButton?.dataset.productId || productCard?.dataset.productId;
-  if (!productId) return;
-  if (!allProducts.some(p => String(p["Founders Sample Products"] ?? p.id) === String(productId))) return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  openProductDetails(productId);
+  if (!productId || !allProducts.some(p => String(p["Founders Sample Products"] ?? p.id) === String(productId))) return;
+  event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+  openProductDetail(productId);
 }, true);
+const openProductDetails = openProductDetail;
 
 function closeProductDetails() {
   const q = new URLSearchParams(location.search).get("product");
@@ -659,6 +667,9 @@ function closeProductDetails() {
   document.body.classList.remove("fm-product-page-open");
   document.title = "THE FOUNDERS MARKET | Shop Africa";
   if (grid) grid.style.display = fmPreviousGridDisplay;
+  const shelves = document.getElementById("productShelves");
+  if (shelves) { shelves.hidden = fmPreviousShelvesHidden; shelves.style.display = ""; }
+  detailsViewer.hidden = true;
   window.scrollTo({top: window.fmProductScrollY ?? fmPreviousWindowScroll, behavior:"instant"});
 }
 window.addEventListener("popstate", () => {
@@ -670,6 +681,9 @@ window.addEventListener("popstate", () => {
     document.body.classList.remove("fm-product-page-open");
     document.title = "THE FOUNDERS MARKET | Shop Africa";
     if (grid) grid.style.display = fmPreviousGridDisplay;
+    const shelves = document.getElementById("productShelves");
+    if (shelves) { shelves.hidden = fmPreviousShelvesHidden; shelves.style.display = ""; }
+    detailsViewer.hidden = true;
     window.scrollTo({top: window.fmProductScrollY ?? fmPreviousWindowScroll, behavior:"instant"});
   }
 });
@@ -955,7 +969,7 @@ function renderProducts() {
             class="view-details"
             data-product-id="${id}"
             style="display:block;width:100%;padding:10px;margin-top:9px;border:1px solid #b38a32;border-radius:8px;background:white;color:#111827;font-weight:bold;cursor:pointer;">
-            View Details
+            View Product
           </button>
 
         </div>
