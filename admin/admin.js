@@ -56,6 +56,7 @@ function renderOrders(){
  }));
 }
 $("refreshOrders").addEventListener("click",renderOrders);
+window.addEventListener("storage",event=>{if(event.key===KEYS.orders)renderOrders();});
 
 function getMarkups(){return read(KEYS.markup,{});}
 function renderMarkup(){
