@@ -2446,3 +2446,28 @@ body{padding-bottom:72px !important}
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+
+/* Shopping bag drawer fixes only */
+.drawer {
+  z-index: 10001 !important;
+}
+
+.drawer-card {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+}
+
+/* Keep the floating WhatsApp control out of the open cart. */
+body:has(#cartPanel:not(.hidden)) .whatsapp-float {
+  display: none !important;
+}
+
+/* Keep cart descriptions compact without removing product details. */
+.cart-item .cart-item-description {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+  max-height: 3em;
+}
