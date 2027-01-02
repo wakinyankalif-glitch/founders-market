@@ -3935,6 +3935,7 @@ body{background:#F2F2F2!important}
 #productShelves .fm-home-row .shelf-track > .product-card{
   position:relative!important;
   display:flex!important;
+  flex-direction:column!important;
   flex:0 0 150px!important;
   width:150px!important;
   min-width:150px!important;
