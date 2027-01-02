@@ -13,8 +13,8 @@
   <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml" sizes="192x192">
   <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/logo-icon.svg">
-  <link rel="stylesheet" href="styles.css?v=68">
-<link rel="stylesheet" href="homepage-shelves.css?v=82">
+  <link rel="stylesheet" href="styles.css?v=69">
+<link rel="stylesheet" href="homepage-shelves.css?v=83">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
       </a>
 
       <button id="cartButton" class="cart-button" type="button" aria-label="Open shopping bag">
-        <span class="cart-icon" aria-hidden="true">🛍</span>
+        <span class="cart-icon" aria-hidden="true"><svg class="fm-cart-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/></svg></span>
         <span class="cart-label">Shopping Bag</span>
         <span id="cartCount" class="cart-count">0</span>
       </button>
@@ -275,8 +275,8 @@
 </script>
 
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=200"></script>
-<script src="homepage-shelves.js?v=71"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=201"></script>
+<script src="homepage-shelves.js?v=72"></script>
 <script>
 (() => {
   const timer = document.getElementById("flashCountdown");
@@ -303,51 +303,7 @@
 
 
 
-<script id="fm-cart-feedback">
-(() => {
-  const badge = document.getElementById("cartCount");
-  const cartButton = document.getElementById("cartButton");
-  const toast = document.getElementById("toast");
-  if (!badge || !cartButton || !toast) return;
-
-  let toastTimer;
-  const feedbackTimers = new WeakMap();
-
-  // Observe existing add-to-cart actions without replacing their cart handlers.
-  document.addEventListener("click", event => {
-    const button = event.target.closest(".add-to-cart, #fmProductBuy");
-    if (!button || button.disabled) return;
-    if (button.dataset.supplier === "true") return;
-
-    const previousCount = Number(badge.textContent || 0);
-    const originalText = button.textContent.trim();
-    window.setTimeout(() => {
-      const nextCount = Number(badge.textContent || 0);
-      if (nextCount <= previousCount) return;
-
-      button.textContent = "✓ Added";
-      button.classList.add("fm-cart-added");
-      const previousTimer = feedbackTimers.get(button);
-      if (previousTimer) window.clearTimeout(previousTimer);
-      feedbackTimers.set(button, window.setTimeout(() => {
-        button.textContent = originalText || "Add to Cart";
-        button.classList.remove("fm-cart-added");
-        feedbackTimers.delete(button);
-      }, 1500));
-
-      cartButton.classList.remove("fm-cart-bounce");
-      void cartButton.offsetWidth;
-      cartButton.classList.add("fm-cart-bounce");
-      window.setTimeout(() => cartButton.classList.remove("fm-cart-bounce"), 650);
-
-      toast.textContent = "Added to cart";
-      toast.classList.add("show");
-      window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 1800);
-    }, 0);
-  }, true);
-})();
-</script>
+<script id="fm-cart-feedback">/* Button feedback is handled by fmSetAddedButton in app.js. */</script>
 
 <script id="fm-bottom-navigation">
 (() => {
