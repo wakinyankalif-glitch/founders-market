@@ -456,7 +456,12 @@ const previews = [...previewProducts, ...previewProducts];
 
   // Keep every campaign visible even when its related product shelf has no active items.
   const remainingAds = homepageAds.filter(ad => !renderedAdKeys.has(ad.key + ":" + ad.title));
-  shelvesEl.innerHTML = shelfMarkup + remainingAds.map(renderHomepageAd).join("");
+  const remainingMarkup = remainingAds.map(ad => {
+    let markup = renderHomepageAd(ad);
+    if (ad.title === "FRIDGES & FREEZERS") markup += renderBrandStrip();
+    return markup;
+  }).join("");
+  shelvesEl.innerHTML = shelfMarkup + remainingMarkup;
 
 
   // Auto-move the compact advert tiles continuously; pause while customers touch, drag or scroll.
