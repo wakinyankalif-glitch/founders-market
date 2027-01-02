@@ -368,7 +368,7 @@ marketplaceStyle.textContent = `
 .fm-detail-topbar button{border:0;background:transparent;color:#fff;font-weight:700}.fm-detail-logo{width:135px;max-width:34vw}.fm-detail-logo img{width:100%;height:40px;object-fit:contain}.fm-detail-bag{justify-self:end;white-space:nowrap}.fm-detail-bag b{background:#F68B1E;border-radius:20px;padding:3px 6px}
 .fm-detail-discount{position:absolute;z-index:3;top:12px;left:12px;background:#F68B1E;color:#fff;padding:6px 9px;border-radius:5px;font-size:12px;font-weight:800}.fm-detail-wishlist{position:absolute;z-index:3;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0002;font-size:24px;color:#111}.fm-detail-wishlist.is-active{color:#e11d48}
 .fm-product-main-image{width:100%;aspect-ratio:1/1;max-height:520px;display:grid;place-items:center;background:#fff;overflow:hidden}.fm-product-main-image img{width:100%;height:100%;max-height:none;object-fit:contain}
-.fm-product-info{padding:14px 16px}.fm-product-brand{color:#F68B1E;font-size:12px;font-weight:800}.fm-product-title{font-size:20px!important;line-height:1.3}.fm-product-price{font-size:24px!important;font-weight:900}.fm-product-stock{color:#15803d;font-weight:800}.fm-product-stock.is-request{color:#dc2626}
+.fm-product-info{padding:14px 16px}.fm-product-brand{color:#F68B1E;font-size:12px;font-weight:800}.fm-product-title{font-size:20px!important;line-height:1.3}.fm-product-price{font-size:24px!important;font-weight:900}.fm-laptop-spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fm-laptop-spec-grid>div{display:flex;flex-direction:column;gap:4px;padding:11px;border:1px solid #e5e7eb;border-radius:9px;background:#fff}.fm-laptop-spec-grid b{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.04em}.fm-laptop-spec-grid span{font-size:13px;color:#17243a;font-weight:700;overflow-wrap:anywhere}.fm-laptop-spec-note{font-size:12px;color:#64748b;margin:10px 0 0;line-height:1.5}.fm-product-stock{color:#15803d;font-weight:800}.fm-product-stock.is-request{color:#dc2626}
 .fm-detail-quantity{display:flex;align-items:center;gap:10px;padding:12px 0;border-block:1px solid #eee;margin:12px 0}.fm-detail-quantity button{width:32px;height:32px;border:1px solid #ddd;background:#f8fafc}.fm-detail-quantity output{padding:0 8px}.fm-detail-quantity strong{margin-left:auto}
 .fm-product-delivery{padding:12px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;font-size:12px}.fm-product-delivery label{display:block;margin:8px 0 4px}.fm-product-delivery select{width:100%;height:38px;border:1px solid #ddd;border-radius:7px;background:#fff}
 .fm-product-actions{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee;box-shadow:0 -4px 16px #0001}.fm-product-actions button{height:46px!important;margin:0!important;border:0!important;border-radius:8px!important;font-size:14px!important;font-weight:800!important}.fm-product-buy{background:#111!important;color:#fff!important}.fm-product-cart{background:#F68B1E!important;color:#fff!important}
@@ -496,6 +496,23 @@ function openProductDetail(productId) {
     .concat(sameCategoryProducts.slice(0, recommendationStart));
   const relatedProducts = rotatedProducts.slice(0, 12);
   const relatedHeading = "You May Also Like";
+  const isLaptop = /laptop|notebook|macbook|chromebook|elitebook|thinkpad|ideapad|latitude|pavilion|vivobook|aspire|gaming|inspiron|vostro|xps|probook|thinkbook|yoga/i.test(name) &&
+    !/desktop|monitor|printer|scanner|motherboard|mouse|backpack|tower|all-in-one/i.test(name);
+  const laptopText = name + " " + String(description || "");
+  const laptopSpec = pattern => (laptopText.match(pattern) || [])[1] || "Confirm with seller";
+  const laptopSpecsMarkup = isLaptop ? `
+    <section class="fm-product-section fm-laptop-specs">
+      <h3>Laptop Specifications</h3>
+      <div class="fm-laptop-spec-grid">
+        <div><b>Processor</b><span>${escapeHTML(laptopSpec(/(Intel Core [i3579][ -]?\d*|Core Ultra [3579]|Core [3579]|Ryzen [3579]|Apple M[1-5]|Celeron|Pentium)/i))}</span></div>
+        <div><b>RAM</b><span>${escapeHTML(laptopSpec(/(4|8|16|32|64)\s*GB\s*(?:RAM)?/i))}</span></div>
+        <div><b>Storage</b><span>${escapeHTML(laptopSpec(/(128|256|512|1024|2048)\s*GB\s*(?:SSD|NVMe|storage)?/i))}</span></div>
+        <div><b>Screen size</b><span>${escapeHTML(laptopSpec(/(11|12|13|14|15(?:\.6)?|16|17(?:\.3)?)\s*(?:-|\s)?inch/i))}</span></div>
+        <div><b>Battery</b><span>Confirm with seller</span></div>
+        <div><b>Warranty</b><span>Confirm with seller</span></div>
+      </div>
+      <p class="fm-laptop-spec-note">Exact configuration, battery condition and warranty should be confirmed before ordering.</p>
+    </section>` : "";
 
   detailsContent.innerHTML = `
     <div class="fm-product-page">
@@ -540,6 +557,7 @@ function openProductDetail(productId) {
         <h3>Product Description</h3>
         <div class="fm-product-description">${escapeHTML(description)}</div>
       </section>
+      ${laptopSpecsMarkup}
       <section class="fm-product-section">
         <h3>${escapeHTML(relatedHeading)}</h3>
         <div class="fm-product-related">
