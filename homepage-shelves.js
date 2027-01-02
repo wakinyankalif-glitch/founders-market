@@ -5,6 +5,7 @@
 (function () {
   const shelvesEl = document.getElementById("productShelves");
   const gridEl = document.getElementById("productGrid");
+  const flashEl = document.getElementById("flashDeals");
   const resultLineEl = document.querySelector(".result-line");
   const searchEl = document.getElementById("searchInput");
   const sortEl = document.getElementById("sortSelect");
@@ -124,6 +125,25 @@
     </article>`;
   }
   
+function renderFlashDeals() {
+  if (!flashEl) return;
+
+  const featured = allProducts
+    .filter(product =>
+      String(product.Active || "").toLowerCase() === "active" &&
+      product.fulfillment_type !== "supplier_order" &&
+      Number(product.price_ugx || 0) > 50000
+    )
+    .slice(0, 4);
+
+  if (!featured.length) {
+    flashEl.innerHTML = '<p class="fm-flash-empty">Flash Sales are loading. Products above UGX 50,000 will appear here.</p>';
+    return;
+  }
+
+  flashEl.innerHTML = featured.map(card).join("");
+}
+
 function showShelves() {
   campaignStripIndex = 0;
   campaignUsedIds = new Set();
@@ -444,6 +464,7 @@ const previews = [...previewProducts, ...previewProducts];
   }
 
   function renderHomepage() {
+    renderFlashDeals();
     if (activeCategory === "All" && !(searchEl?.value || "").trim()) showShelves();
     else showGrid();
   }
@@ -484,6 +505,35 @@ const previews = [...previewProducts, ...previewProducts];
     }
     return true;
   }
+
+  flashEl?.addEventListener("click", event => {
+    if (handleWishlistClick(event)) return;
+
+    const details = event.target.closest(".view-details");
+    const add = event.target.closest(".add-to-cart");
+    const productCard = event.target.closest(".product-card");
+
+    if (details) {
+      event.preventDefault();
+      event.stopPropagation();
+      openProductDetails(details.dataset.productId);
+    } else if (add) {
+      event.preventDefault();
+      event.stopPropagation();
+      const productId = add.dataset.productId;
+      const product = allProducts.find(p =>
+        String(p["Founders Sample Products"]) === String(productId)
+      );
+      if (product?.fulfillment_type === "supplier_order") {
+        requestSupplierQuote(productId);
+      } else {
+        addToCart(productId, false);
+        add.textContent = "Added to Cart ✓";
+      }
+    } else if (productCard) {
+      openProductDetails(productCard.dataset.productId);
+    }
+  });
 
   shelvesEl.addEventListener("click", event => {
     if (handleWishlistClick(event)) return;
@@ -728,69 +778,4 @@ const previews = [...previewProducts, ...previewProducts];
   // Render once if product data arrived before this script initialized.
   if (Array.isArray(allProducts) && allProducts.length) renderHomepage();
 
-})();
-
-
-
-
-
-
-// LOGO + FLASH FIX — keep the existing logo and fill Flash Deals safely.
-(function(){
-  // Add a logo only on pages that do not already have one.
-  const header=document.querySelector('header,.market-header,.header');
-  if(header && !document.querySelector('.logo-text')){
-    const logo=document.createElement('a');
-    logo.className='logo-text';
-    logo.href='#';
-    logo.innerHTML='<span class="logo-icon">F</span><span><b>FOUNDERS</b><small>MARKET • Kampala</small></span>';
-    header.prepend(logo);
-    const style=document.createElement('style');
-    style.textContent=`.logo-text{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto}
-.logo-icon{width:38px;height:38px;border-radius:10px;background:#f68b1e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
-.logo-text b{color:#fff;display:block;font-size:15px;letter-spacing:.8px;line-height:1}
-.logo-text small{color:#ffb25e;display:block;font-size:9px;letter-spacing:1.5px;margin-top:3px}`;
-    document.head.appendChild(style);
-  }
-
-  // Fill Flash Deals only when the main homepage renderer has left it empty.
-  window.setTimeout(()=>{
-    const flash=document.getElementById('flashDeals');
-    if(!flash || flash.querySelector('.product-card')) return;
-
-    const cards=[...document.querySelectorAll('#productShelves .product-card')].filter(card=>{
-      const priceMatch=(card.innerText||'').match(/UGX\\s*([\\d,]+)/);
-      const price=priceMatch ? parseInt(priceMatch[1].replace(/,/g,''),10) : 0;
-      // Only use products with a real stored discount, not an invented sale price.
-      return price>50000 && !!card.querySelector('.fm-discount-badge');
-    });
-
-    if(!cards.length) return;
-    flash.innerHTML='';
-    flash.classList.add('product-grid');
-
-    cards.slice(0,4).forEach(card=>{
-      const clone=card.cloneNode(true);
-      clone.style.position='relative';
-
-      const originalImage=card.querySelector('img');
-      const clonedImage=clone.querySelector('img');
-      if(originalImage && clonedImage){
-        clonedImage.src=originalImage.currentSrc || originalImage.src;
-        clonedImage.removeAttribute('loading');
-      }
-
-      // Route cloned Add to Cart actions through the original live product button.
-      const clonedButton=clone.querySelector('.add-to-cart') || clone.querySelector('button:last-of-type');
-      const originalButton=card.querySelector('.add-to-cart') || card.querySelector('button:last-of-type');
-      if(clonedButton && originalButton){
-        clonedButton.addEventListener('click',event=>{
-          event.preventDefault();
-          event.stopPropagation();
-          originalButton.click();
-        });
-      }
-      flash.appendChild(clone);
-    });
-  },900);
 })();
