@@ -1006,9 +1006,17 @@ async function loadProducts() {
     // Render a small first batch quickly. The remaining catalogue loads in the background.
     const pageSize = 40;
     const endpoint = `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active&order=%22Founders%20Sample%20Products%22.asc`;
-    const firstResponse = await fetch(endpoint, {
-      headers: { apikey: SUPABASE_KEY, Range: `0-${pageSize - 1}`, Prefer: "count=exact" }
-    });
+    const firstController = new AbortController();
+    const firstTimeout = setTimeout(() => firstController.abort(), 20000);
+    let firstResponse;
+    try {
+      firstResponse = await fetch(endpoint, {
+        headers: { apikey: SUPABASE_KEY, Range: `0-${pageSize - 1}`, Prefer: "count=exact" },
+        signal: firstController.signal
+      });
+    } finally {
+      clearTimeout(firstTimeout);
+    }
     if (!firstResponse.ok) throw new Error(await firstResponse.text());
 
     const firstPage = await firstResponse.json();
