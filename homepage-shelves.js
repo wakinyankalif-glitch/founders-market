@@ -62,11 +62,24 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
   })[c]);
 
+  // Wishlist is stored on this device; it does not change orders or product records.
+  const wishlistStorageKey = "foundersMarketWishlist";
+  function readWishlist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(wishlistStorageKey) || "[]");
+      return new Set(Array.isArray(saved) ? saved.map(String) : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+  const savedWishlist = readWishlist();
+
   function card(product) {
     const supplier = product.fulfillment_type === "supplier_order";
     const id = esc(product["Founders Sample Products"]);
     const name = esc(product["Fashion"] || "Product");
     const image = esc(product.image_url || "");
+    const isSaved = savedWishlist.has(String(product["Founders Sample Products"]));
 
     return `
       <article class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
@@ -74,6 +87,9 @@
           ${image
             ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy">`
             : `<div class="product-no-image">Image unavailable</div>`}
+          <button class="fm-wishlist-button${isSaved ? " is-saved" : ""}" type="button"
+            data-wishlist-id="${id}" aria-label="${isSaved ? "Remove from" : "Add to"} wishlist"
+            aria-pressed="${isSaved ? "true" : "false"}">${isSaved ? "♥" : "♡"}</button>
         </div>
         <div class="product-info">
           <h3>${name}</h3>
@@ -421,7 +437,31 @@ const previews = [...previewProducts, ...previewProducts];
   searchEl?.addEventListener("input", renderHomepage);
   sortEl?.addEventListener("change", renderHomepage);
 
+  function handleWishlistClick(event) {
+    const button = event.target.closest(".fm-wishlist-button");
+    if (!button) return false;
+    event.preventDefault();
+    event.stopPropagation();
+    const id = String(button.dataset.wishlistId || "");
+    if (!id) return true;
+    if (savedWishlist.has(id)) savedWishlist.delete(id);
+    else savedWishlist.add(id);
+    try {
+      localStorage.setItem(wishlistStorageKey, JSON.stringify([...savedWishlist]));
+    } catch (_) {}
+    document.querySelectorAll(".fm-wishlist-button").forEach(item => {
+      if (String(item.dataset.wishlistId) !== id) return;
+      const active = savedWishlist.has(id);
+      item.classList.toggle("is-saved", active);
+      item.setAttribute("aria-pressed", active ? "true" : "false");
+      item.setAttribute("aria-label", active ? "Remove from wishlist" : "Add to wishlist");
+      item.textContent = active ? "♥" : "♡";
+    });
+    return true;
+  }
+
   shelvesEl.addEventListener("click", event => {
+    if (handleWishlistClick(event)) return;
     const explore = event.target.closest(".shelf-explore");
     const details = event.target.closest(".view-details");
     const add = event.target.closest(".add-to-cart");
@@ -462,6 +502,10 @@ const previews = [...previewProducts, ...previewProducts];
       renderHomepage();
       document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
     });
+  });
+
+  gridEl.addEventListener("click", event => {
+    if (handleWishlistClick(event)) return;
   });
 
   shelvesEl.addEventListener("keydown", event => {
