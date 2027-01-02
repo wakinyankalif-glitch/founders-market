@@ -4459,3 +4459,18 @@ body{background:#F2F2F2!important}
   line-height:1!important;
   font-weight:900!important;
 }
+
+
+/* Jan 2 2027 — square ad rows: continuous-loop track; product shelves remain manual */
+#productShelves .fm-square-ad-row{
+  scroll-snap-type:none!important;
+  scroll-behavior:auto!important;
+  overscroll-behavior-x:contain!important;
+  touch-action:pan-x pan-y!important;
+  cursor:grab!important;
+}
+#productShelves .fm-square-ad-row:active{cursor:grabbing!important}
+#productShelves .fm-square-ad-row .fm-square-ad{scroll-snap-align:none!important}
+@media(prefers-reduced-motion:reduce){
+  #productShelves .fm-square-ad-row{scroll-behavior:auto!important}
+}
