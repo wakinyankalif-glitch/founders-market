@@ -3457,3 +3457,142 @@ main, #shop{width:100%;max-width:1200px;margin:0 auto;padding:0}
 @media (prefers-reduced-motion: reduce) {
   .fm-banner-slide { animation: none; }
 }
+
+
+/* Jumia-style in-flow category campaign banners */
+.fm-category-ad {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 120px;
+  height: 120px;
+  margin: 12px;
+  padding: 12px 14px;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #fff !important;
+  text-decoration: none !important;
+  isolation: isolate;
+  box-shadow: 0 5px 16px rgba(10, 25, 49, .12);
+}
+.fm-category-ad::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 170px;
+  height: 170px;
+  right: 10%;
+  top: -76px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(255,255,255,.05), 0 0 0 38px rgba(255,255,255,.035);
+}
+.fm-category-ad-navy { background: linear-gradient(110deg,#081a35,#173d68); }
+.fm-category-ad-orange { background: linear-gradient(110deg,#c84b12,#f68b1e); }
+.fm-category-ad-purple { background: linear-gradient(110deg,#45206e,#7d3db2); }
+.fm-category-ad-teal { background: linear-gradient(110deg,#006d70,#13a6a0); }
+.fm-category-ad-red { background: linear-gradient(110deg,#671c2a,#b33b43); }
+.fm-category-ad-green { background: linear-gradient(110deg,#07543e,#16865d); }
+.fm-category-ad-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 72%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.fm-category-ad-copy > strong {
+  color: #fff;
+  font-size: clamp(14px,4vw,19px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: .015em;
+}
+.fm-category-ad-copy > small {
+  color: rgba(255,255,255,.94);
+  font-size: 10px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.fm-category-ad-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+  padding: 6px 11px;
+  border-radius: 30px;
+  background: #f68b1e;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.fm-category-ad-green .fm-category-ad-action,
+.fm-category-ad-orange .fm-category-ad-action {
+  background: #fff;
+  color: #15233b;
+}
+.fm-category-ad-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: 0 0 30%;
+  width: 30%;
+  max-width: 118px;
+  height: 94px;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,.2));
+}
+.fm-category-ad-image[hidden] { display: none !important; }
+.fm-brand-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -2px 12px 12px;
+  padding: 9px 10px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(10,25,49,.07);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.fm-brand-strip::-webkit-scrollbar { display: none; }
+.fm-brand-strip > strong {
+  flex: 0 0 auto;
+  color: #647084;
+  font-size: 9px;
+  letter-spacing: .06em;
+}
+.fm-brand-strip button {
+  flex: 0 0 auto;
+  border: 1px solid #e7eaf0;
+  border-radius: 20px;
+  padding: 6px 10px;
+  background: #f7f8fa;
+  color: #10213b;
+  font-size: 10px;
+  font-weight: 800;
+}
+.fm-brand-strip button:active { background: #f68b1e; color: #fff; }
+.fm-flash-section[hidden] { display: none !important; }
+
+@media (min-width: 700px) {
+  .fm-category-ad {
+    height: 126px;
+    min-height: 126px;
+    margin: 14px 0;
+    padding: 16px 22px;
+  }
+  .fm-category-ad-copy > strong { font-size: 22px; }
+  .fm-category-ad-copy > small { font-size: 12px; }
+  .fm-category-ad-image { max-width: 145px; height: 102px; }
+  .fm-brand-strip { margin-left: 0; margin-right: 0; }
+}
