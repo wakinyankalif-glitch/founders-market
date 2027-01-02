@@ -491,7 +491,7 @@ function openProductDetails(productId) {
 
   detailsContent.innerHTML = `
     <div class="fm-product-page">
-      <header class="fm-detail-topbar"><button type="button" id="fmProductBack">← Back</button><a href="./" class="fm-detail-logo"><img src="assets/logo.svg" alt="THE FOUNDERS MARKET"></a><button type="button" id="fmDetailBag">🛍 Bag <b id="fmDetailBagCount">0</b></button><button type="button" id="fmDetailShare" aria-label="Share product">↗</button></header>
+      <header class="fm-detail-topbar"><button type="button" id="fmProductBack">← Back</button><a href="./" class="fm-detail-logo"><img src="assets/logo.svg" alt="THE FOUNDERS MARKET"></a><button type="button" id="fmDetailBag">🛍 Shopping Bag <b id="fmDetailBagCount">0</b></button><button type="button" id="fmDetailShare" aria-label="Share product">↗</button></header>
       <div class="fm-product-breadcrumb">Home <span>›</span> ${escapeHTML(category?.name || "Shop")} <span>›</span> ${escapeHTML(name)}</div>
       <div class="fm-product-layout">
         <div class="fm-product-gallery">
@@ -565,7 +565,7 @@ function openProductDetails(productId) {
   let detailQuantity=1; const qty=document.createElement("div");qty.className="fm-detail-quantity";qty.innerHTML='<b>Quantity</b><button type="button" data-q="-1">−</button><output>1</output><button type="button" data-q="1">＋</button><strong>'+formatUGX(product.price_ugx)+'</strong>';detailsContent.querySelector(".fm-product-stock")?.after(qty);qty.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{detailQuantity=Math.max(1,Math.min(99,detailQuantity+Number(b.dataset.q)));qty.querySelector("output").textContent=detailQuantity;qty.querySelector("strong").textContent=formatUGX(Number(product.price_ugx||0)*detailQuantity);}));
   const addProductToBag = () => {
     if (supplierOrder) { requestSupplierQuote(productId); return; }
-    addToCart(productId,false,detailQuantity); renderCart(); const t=document.getElementById("toast");if(t){t.textContent="Added to cart";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1500);}
+    addToCart(productId,false,detailQuantity); renderCart(); const detailCount=document.getElementById("fmDetailBagCount");if(detailCount)detailCount.textContent=cart.reduce((n,item)=>n+Number(item.quantity||0),0); const t=document.getElementById("toast");if(t){t.textContent="Added to cart";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1500);}
   };
   document.getElementById("fmProductBuy")?.addEventListener("click", addProductToBag);
   document.getElementById("fmProductAdd")?.addEventListener("click",()=>{if(supplierOrder){requestSupplierQuote(productId);return;}addToCart(productId,false,detailQuantity);renderCart();closeProductDetails();cartPanel?.classList.remove("hidden");setTimeout(()=>document.getElementById("checkoutButton")?.scrollIntoView({behavior:"smooth",block:"center"}),100);});
