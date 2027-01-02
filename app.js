@@ -1334,6 +1334,17 @@ async function loadProducts() {
     }
     if (!Array.isArray(firstPage)) throw new Error("Supabase returned a non-array response for the first products page.");
 
+    console.info("[THE FOUNDERS MARKET] Supabase first-page response", {
+      returnedProducts: firstPage.length,
+      reportedTotal: totalCount,
+      endpoint
+    });
+    // A successful HTTP response with zero rows is not a usable catalogue.
+    // Route this case through the same local-backup fallback as a failed request.
+    if (firstPage.length === 0) {
+      throw new Error("Supabase returned zero active products. Trying the deployed products-backup.json catalogue.");
+    }
+
     const total = Number.isFinite(totalCount) ? totalCount : firstPage.length;
     // Publish the first real page immediately, before requesting later pages.
     allProducts = mergeUnique([], firstPage);
