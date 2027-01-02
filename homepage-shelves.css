@@ -3836,34 +3836,6 @@ body{background:#F2F2F2!important}
   overflow:visible!important;
   white-space:normal!important;
 }
-#productShelves .fm-home-row .quick-add-btn{
-  position:absolute!important;
-  top:8px!important;
-  right:8px!important;
-  left:auto!important;
-  bottom:auto!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:none!important;
-  width:32px!important;
-  min-width:32px!important;
-  max-width:32px!important;
-  height:32px!important;
-  min-height:32px!important;
-  max-height:32px!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:50%!important;
-  background:#000!important;
-  color:#fff!important;
-  font-size:20px!important;
-  line-height:1!important;
-  font-weight:500!important;
-  box-sizing:border-box!important;
-  z-index:9!important;
-}
 
 
 /* FINAL JUMIA-STYLE HOMEPAGE PRODUCT CARD + QUICK ADD FIX */
@@ -3999,32 +3971,4 @@ body{background:#F2F2F2!important}
   max-height:none!important;
   overflow:visible!important;
   white-space:normal!important;
-}
-#productShelves .fm-home-row .shelf-track > .product-card > .product-image > .quick-add-btn,
-#productShelves .fm-home-row .product-card .quick-add-btn{
-  position:absolute!important;
-  top:6px!important;
-  right:6px!important;
-  left:auto!important;
-  bottom:auto!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:0 0 32px!important;
-  width:32px!important;
-  min-width:32px!important;
-  max-width:32px!important;
-  height:32px!important;
-  min-height:32px!important;
-  max-height:32px!important;
-  border-radius:50%!important;
-  background:#000!important;
-  color:#fff!important;
-  border:0!important;
-  padding:0!important;
-  margin:0!important;
-  line-height:1!important;
-  font-size:20px!important;
-  box-sizing:border-box!important;
-  z-index:20!important;
 }
