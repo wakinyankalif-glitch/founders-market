@@ -916,7 +916,7 @@ function renderCart() {
         </div>
         <div style="min-width:0;">
           <strong style="display:block;margin-bottom:5px;">${name}</strong>
-          <p style="font-size:13px;line-height:1.5;color:#596273;margin:4px 0 8px;">${description}</p>
+          <p class="cart-item-description" style="font-size:13px;line-height:1.5;color:#596273;margin:4px 0 8px;">${description}</p>
           <p style="margin:4px 0;"><strong>Unit price: ${formatUGX(price)}</strong></p>
           <p style="margin:4px 0;">Quantity: ${quantity}</p>
           <p style="margin:4px 0 9px;font-weight:800;color:#98702d;">Item total: ${formatUGX(price * quantity)}</p>
