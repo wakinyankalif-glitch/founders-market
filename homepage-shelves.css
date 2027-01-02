@@ -4575,3 +4575,7 @@ html,body{max-width:100%;overflow-x:hidden!important}
 @media(max-width:390px){
  #productShelves .fm-home-row .shelf-track>.fm-row-card{flex-basis:calc((100% - 12px)/2.12)!important;width:calc((100% - 12px)/2.12)!important}
 }
+
+
+/* Additional homepage category circles and rows */
+.fm-home-categories .fm-home-category { min-width: 0; }
