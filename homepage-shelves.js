@@ -75,37 +75,53 @@
   const savedWishlist = readWishlist();
 
   function card(product) {
-    const supplier = product.fulfillment_type === "supplier_order";
-    const id = esc(product["Founders Sample Products"]);
-    const name = esc(product["Fashion"] || "Product");
-    const image = esc(product.image_url || "");
-    const isSaved = savedWishlist.has(String(product["Founders Sample Products"]));
+  const supplier = product.fulfillment_type === "supplier_order";
+  const id = esc(product["Founders Sample Products"]);
+  const name = esc(product["Fashion"] || "Product");
+  const image = esc(product.image_url || "");
+  const price = Number(product.price_ugx || 0);
+  const oldPrice = Number(product.oldPrice || 0);
+  const discount = oldPrice > price
+    ? Math.round(((oldPrice - price) / oldPrice) * 100)
+    : 0;
+  const isSaved = savedWishlist.has(String(product["Founders Sample Products"]));
 
-    return `
-      <article class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
-        <div class="product-image">
-          ${image
-            ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy">`
-            : `<div class="product-no-image">Image unavailable</div>`}
-          <button class="fm-wishlist-button${isSaved ? " is-saved" : ""}" type="button"
-            data-wishlist-id="${id}" aria-label="${isSaved ? "Remove from" : "Add to"} wishlist"
-            aria-pressed="${isSaved ? "true" : "false"}">${isSaved ? "♥" : "♡"}</button>
+  return `
+    <article class="product-card" data-product-id="${id}" role="link"
+      tabindex="0" aria-label="View ${name}">
+      <div class="product-image">
+
+        ${discount ? `<span class="fm-discount-badge">-${discount}%</span>` : ""}
+
+        ${image
+          ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy">`
+          : `<div class="product-no-image">Image unavailable</div>`}
+
+        <button class="fm-wishlist-button${isSaved ? " is-saved" : ""}"
+          type="button" data-wishlist-id="${id}"
+          aria-label="Add to wishlist">${isSaved ? "♥" : "♡"}</button>
+      </div>
+
+      <div class="product-info">
+        <h3>${name}</h3>
+
+        <strong>${supplier ? "Price on request" : "UGX " + price.toLocaleString("en-US")}</strong>
+
+        ${oldPrice > price && !supplier
+          ? `<del>UGX ${oldPrice.toLocaleString("en-US")}</del>`
+          : ""}
+
+        <div class="fm-rating" aria-label="Rated 4.5 out of 5">
+          ★★★★<span>★</span> <small>4.5</small>
         </div>
-        <div class="product-info">
-          <h3>${name}</h3>
-          <strong>${supplier ? "Price on request" : "UGX " + Number(product.price_ugx || 0).toLocaleString("en-US")}</strong>
-          <button
-  class="add-to-cart"
-  data-product-id="${id}"
-  data-supplier="${supplier}"
->
-  ${supplier
-    ? "Request Supplier Quote"
-    : "Add to Cart"
-  }
-</button>
-        </div>
-      </article>`;
+
+        <button class="add-to-cart"
+          data-product-id="${id}"
+          data-supplier="${supplier}">
+          ${supplier ? "Request Supplier Quote" : "Add to Cart"}
+        </button>
+      </div>
+    </article>`;
   }
   
 function showShelves() {
