@@ -4474,3 +4474,55 @@ body{background:#F2F2F2!important}
 @media(prefers-reduced-motion:reduce){
   #productShelves .fm-square-ad-row{scroll-behavior:auto!important}
 }
+
+
+/* Jan 2 2027 — larger swipeable homepage product cards */
+@media(max-width:700px){
+  #productShelves .fm-home-row .shelf-track{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    gap:8px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    scroll-snap-type:x mandatory!important;
+    scroll-behavior:smooth!important;
+    -webkit-overflow-scrolling:touch!important;
+    padding:12px 10px 16px!important;
+  }
+  #productShelves .fm-home-row .shelf-track>.product-card{
+    box-sizing:border-box!important;
+    flex:0 0 48%!important;
+    width:48%!important;
+    min-width:178px!important;
+    max-width:205px!important;
+    scroll-snap-align:start!important;
+  }
+  #productShelves .fm-home-row .shelf-track>.product-card>.product-image{
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:4 / 5!important;
+  }
+  #productShelves .fm-home-row .shelf-track>.product-card>.product-image>img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center!important;
+    transform:scale(1.04)!important;
+  }
+}
+@media(min-width:701px){
+  #productShelves .fm-home-row .shelf-track>.product-card{
+    flex:0 0 210px!important;
+    width:210px!important;
+    min-width:210px!important;
+    max-width:210px!important;
+    scroll-snap-align:start!important;
+  }
+  #productShelves .fm-home-row .shelf-track>.product-card>.product-image{
+    width:210px!important;
+    height:263px!important;
+    aspect-ratio:4 / 5!important;
+  }
+}
