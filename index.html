@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=46">
-<link rel="stylesheet" href="homepage-shelves.css?v=71">
+<link rel="stylesheet" href="homepage-shelves.css?v=72">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -75,10 +75,42 @@
     <button class="fm-category-shortcut" data-category="d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a"><span>🛋️</span>Home</button>
     <button class="fm-category-shortcut" data-category="cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2"><span>💄</span>Beauty</button>
   </nav>
-  <section class="fm-delivery-banner" aria-label="Delivery promotion">
-    <div><span class="fm-banner-kicker">THE FOUNDERS MARKET</span><h1>Pay on Delivery<br><strong>in Kampala</strong></h1><p>Shop with confidence. Our team follows up to confirm your order and delivery.</p><a href="#shop">Shop Now <span>→</span></a></div>
-    <div class="fm-delivery-art" aria-hidden="true">🛵<span>📦</span></div>
-  </section>
+  <section class="fm-banner-wrap" aria-label="Marketplace promotions">
+  <div class="fm-delivery-banner" id="fmPromoBanner">
+    <article class="fm-banner-slide is-active" data-slide="0" aria-hidden="false">
+      <div class="fm-banner-copy">
+        <span class="fm-banner-kicker">THE FOUNDERS MARKET</span>
+        <h1>Pay on Delivery<br><strong>in Kampala</strong></h1>
+        <p>Shop with confidence. Our team follows up to confirm your order and delivery.</p>
+        <a href="#shop">Shop Now <span>→</span></a>
+      </div>
+      <div class="fm-delivery-art" aria-hidden="true">🛵<span>📦</span></div>
+    </article>
+    <article class="fm-banner-slide fm-banner-slide-deals" data-slide="1" aria-hidden="true">
+      <div class="fm-banner-copy">
+        <span class="fm-banner-kicker">LIMITED-TIME OFFERS</span>
+        <h1>⚡ Flash Deals<br><strong>Up to 40% Off</strong></h1>
+        <p>Discover exciting offers across THE FOUNDERS MARKET.</p>
+        <a href="#flashDeals">Shop Flash Deals <span>→</span></a>
+      </div>
+      <div class="fm-delivery-art" aria-hidden="true">⚡<span>🏷️</span></div>
+    </article>
+    <article class="fm-banner-slide fm-banner-slide-laptops" data-slide="2" aria-hidden="true">
+      <div class="fm-banner-copy">
+        <span class="fm-banner-kicker">TECH DEALS</span>
+        <h1>Laptops from<br><strong>UGX 850,000</strong></h1>
+        <p>Explore laptops for work, study and entertainment.</p>
+        <a href="#productGrid">Shop Laptops <span>→</span></a>
+      </div>
+      <div class="fm-delivery-art" aria-hidden="true">💻<span>✨</span></div>
+    </article>
+  </div>
+  <div class="fm-banner-dots" role="group" aria-label="Choose promotion slide">
+    <button class="fm-banner-dot is-active" type="button" data-slide-to="0" aria-label="Show Pay on Delivery promotion" aria-pressed="true"></button>
+    <button class="fm-banner-dot" type="button" data-slide-to="1" aria-label="Show Flash Deals promotion" aria-pressed="false"></button>
+    <button class="fm-banner-dot" type="button" data-slide-to="2" aria-label="Show laptop promotion" aria-pressed="false"></button>
+  </div>
+</section>
 <section id="shop" class="shop-section">
 
 
@@ -277,6 +309,48 @@
   };
   updateFlashCountdown();
   window.setInterval(updateFlashCountdown, 1000);
+})();
+</script>
+
+<script>
+(() => {
+  const banner = document.getElementById("fmPromoBanner");
+  if (!banner) return;
+  const slides = Array.from(banner.querySelectorAll(".fm-banner-slide"));
+  const dots = Array.from(document.querySelectorAll(".fm-banner-dot"));
+  if (slides.length !== 3 || dots.length !== 3) return;
+  let current = 0;
+  let intervalId;
+
+  const showSlide = index => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+    });
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-pressed", String(active));
+    });
+  };
+  const start = () => {
+    window.clearInterval(intervalId);
+    intervalId = window.setInterval(() => showSlide(current + 1), 4000);
+  };
+  dots.forEach((dot, i) => dot.addEventListener("click", () => {
+    showSlide(i);
+    start();
+  }));
+  banner.addEventListener("mouseenter", () => window.clearInterval(intervalId));
+  banner.addEventListener("mouseleave", start);
+  banner.addEventListener("focusin", () => window.clearInterval(intervalId));
+  banner.addEventListener("focusout", event => {
+    if (!banner.contains(event.relatedTarget)) start();
+  });
+  showSlide(0);
+  start();
 })();
 </script>
 
