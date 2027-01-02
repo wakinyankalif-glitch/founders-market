@@ -604,7 +604,7 @@ function showShelves() {
       event.target.closest(".product-info h3")
     )) {
       event.preventDefault();
-      openProductQuickView(productCard.dataset.productId);
+      openProductDetails(productCard.dataset.productId);
     }
   });
 
@@ -620,7 +620,6 @@ function showShelves() {
     }
     const explore = event.target.closest(".shelf-explore");
     const details = event.target.closest(".view-details");
-    const add = event.target.closest(".quick-add-btn, .add-to-cart");
     const productCard = event.target.closest("[data-product-id]");
 
     if (explore) {
