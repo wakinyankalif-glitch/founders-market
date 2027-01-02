@@ -368,8 +368,8 @@ marketplaceStyle.textContent = `
 .fm-detail-topbar button{border:0;background:transparent;color:#fff;font-weight:700}.fm-detail-logo{width:135px;max-width:34vw}.fm-detail-logo img{width:100%;height:40px;object-fit:contain}.fm-detail-bag{justify-self:end;white-space:nowrap}.fm-detail-bag b{background:#F68B1E;border-radius:20px;padding:3px 6px}
 .fm-detail-discount{position:absolute;z-index:3;top:12px;left:12px;background:#F68B1E;color:#fff;padding:6px 9px;border-radius:5px;font-size:12px;font-weight:800}.fm-detail-wishlist{position:absolute;z-index:3;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0002;font-size:24px;color:#111}.fm-detail-wishlist.is-active{color:#e11d48}
 .fm-product-main-image{width:100%;aspect-ratio:1/1;max-height:520px;display:grid;place-items:center;background:#fff;overflow:hidden}.fm-product-main-image img{width:100%;height:100%;max-height:none;object-fit:contain}
-.fm-product-info{padding:14px 16px}.fm-product-brand{color:#F68B1E;font-size:12px;font-weight:800}.fm-product-title{font-size:20px!important;line-height:1.3}.fm-product-price{font-size:24px!important;font-weight:900}.fm-laptop-spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fm-laptop-spec-grid>div{display:flex;flex-direction:column;gap:4px;padding:11px;border:1px solid #e5e7eb;border-radius:9px;background:#fff}.fm-laptop-spec-grid b{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.04em}.fm-laptop-spec-grid span{font-size:13px;color:#17243a;font-weight:700;overflow-wrap:anywhere}.fm-laptop-spec-note{font-size:12px;color:#64748b;margin:10px 0 0;line-height:1.5}.fm-product-stock{color:#15803d;font-weight:800}.fm-product-stock.is-request{color:#dc2626}
-.fm-detail-quantity{display:flex;align-items:center;gap:10px;padding:12px 0;border-block:1px solid #eee;margin:12px 0}.fm-detail-quantity button{width:32px;height:32px;border:1px solid #ddd;background:#f8fafc}.fm-detail-quantity output{padding:0 8px}.fm-detail-quantity strong{margin-left:auto}
+.fm-product-info{padding:14px 16px}.fm-product-brand{color:#F68B1E;font-size:12px;font-weight:800}.fm-product-title{font-size:20px!important;line-height:1.3}.fm-product-price{font-size:24px!important;font-weight:900}.fm-laptop-spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fm-laptop-spec-grid>div{display:flex;flex-direction:column;gap:4px;padding:11px;border:1px solid #e5e7eb;border-radius:9px;background:#fff}.fm-laptop-spec-grid b{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.04em}.fm-laptop-spec-grid span{font-size:13px;color:#17243a;font-weight:700;overflow-wrap:anywhere}.fm-laptop-spec-note{font-size:12px;color:#64748b;margin:10px 0 0;line-height:1.5}.fm-product-stock{display:none!important}
+.fm-detail-quantity{display:flex;align-items:center;gap:10px;padding:12px 0;border-block:1px solid #eee;margin:12px 0}.fm-detail-quantity button{width:36px;height:36px;flex:0 0 36px;border:1px solid #ddd;border-radius:8px;background:#f8fafc;font-size:20px}.fm-detail-quantity input{width:76px;height:36px;box-sizing:border-box;border:1px solid #d1d5db;border-radius:8px;text-align:center;font-size:16px;font-weight:700}.fm-detail-quantity strong{margin-left:auto;white-space:nowrap;font-size:15px}
 .fm-product-delivery{padding:12px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;font-size:12px}.fm-product-delivery label{display:block;margin:8px 0 4px}.fm-product-delivery select{width:100%;height:38px;border:1px solid #ddd;border-radius:7px;background:#fff}
 .fm-product-actions{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee;box-shadow:0 -4px 16px #0001}.fm-product-actions button{height:46px!important;margin:0!important;border:0!important;border-radius:8px!important;font-size:14px!important;font-weight:800!important}.fm-product-buy{background:#111!important;color:#fff!important}.fm-product-cart{background:#F68B1E!important;color:#fff!important}
 .fm-related-products{padding:14px 0;border-top:8px solid #f3f4f6}.fm-related-grid{display:flex!important;overflow-x:auto;gap:9px;padding:0 14px 12px;scroll-snap-type:x mandatory}.fm-related-card{flex:0 0 142px;scroll-snap-align:start}
@@ -471,10 +471,6 @@ function openProductDetail(productId) {
   const price = supplierOrder ? "Price on request" : formatUGX(product.price_ugx);
   const originalPrice = Number(product.original_price_ugx || 0);
   const discountPercent = originalPrice > Number(product.price_ugx || 0) ? Math.round((originalPrice - Number(product.price_ugx || 0)) / originalPrice * 100) : 0;
-  const stockQty = Number(product.stock_quantity || 0);
-  const stockText = stockQty > 0
-    ? stockQty + " in stock"
-    : "Out of Stock";
   const category = categoryOptions.find(c => String(c.id) === String(product.category_id));
   const brand = product.brand || product.Brand || "THE FOUNDERS MARKET";
   // Show different products from the same category for every product page.
@@ -539,7 +535,6 @@ function openProductDetail(productId) {
             ${discountPercent && !supplierOrder ? `<div class="fm-product-old-price"><del>${formatUGX(originalPrice)}</del> <span>-${discountPercent}% OFF</span></div>` : ""}
             <div class="fm-product-price-note">VAT included where applicable</div>
           </div>
-          <div class="fm-product-stock ${stockQty > 0 ? "" : "is-request"}">${escapeHTML(stockText)}</div>
           <div class="fm-product-actions">
             <button type="button" class="fm-product-buy add-to-cart-btn" id="fmProductBuy">${supplierOrder ? "Request a Quote" : `${FM_CART_ICON}<span>Add to Cart</span>`}</button>
             <button type="button" class="fm-product-cart" id="fmProductAdd">${supplierOrder ? "Contact Seller" : "Buy Now"}</button>
@@ -597,7 +592,17 @@ function openProductDetail(productId) {
   document.getElementById("fmProductBack")?.addEventListener("click",closeProductDetails);document.getElementById("fmDetailBag")?.addEventListener("click",()=>cartPanel?.classList.remove("hidden"));
   document.getElementById("fmDetailShare")?.addEventListener("click",async()=>{try{if(navigator.share)await navigator.share({title:name,text:name,url:location.href});else await navigator.clipboard.writeText(location.href);}catch(e){}});
   document.getElementById("fmDetailWishlist")?.addEventListener("click",e=>{let saved=[];try{saved=JSON.parse(localStorage.getItem("foundersMarketWishlist")||"[]");}catch(x){}if(!Array.isArray(saved))saved=[];const has=saved.map(String).includes(String(productId));saved=has?saved.filter(v=>String(v)!==String(productId)):saved.concat(String(productId));localStorage.setItem("foundersMarketWishlist",JSON.stringify(saved));e.currentTarget.textContent=has?"♡":"♥";e.currentTarget.classList.toggle("is-active",!has);});
-  let detailQuantity=1; const qty=document.createElement("div");qty.className="fm-detail-quantity";qty.innerHTML='<b>Quantity</b><button type="button" data-q="-1">−</button><output>1</output><button type="button" data-q="1">＋</button><strong>'+formatUGX(product.price_ugx)+'</strong>';detailsContent.querySelector(".fm-product-stock")?.after(qty);qty.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{detailQuantity=Math.max(1,Math.min(99,detailQuantity+Number(b.dataset.q)));qty.querySelector("output").textContent=detailQuantity;qty.querySelector("strong").textContent=formatUGX(Number(product.price_ugx||0)*detailQuantity);}));
+    let detailQuantity=1;
+  const detailUnitPrice=Number(product.price_ugx||0);
+  const qty=document.createElement("div");
+  qty.className="fm-detail-quantity";
+  qty.innerHTML='<b>Quantity</b><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input type="number" min="1" step="1" inputmode="numeric" value="1" aria-label="Enter quantity"><button type="button" data-q="1" aria-label="Increase quantity">＋</button><strong>'+formatUGX(detailUnitPrice)+'</strong>';
+  detailsContent.querySelector(".fm-product-pricebox")?.after(qty);
+  const detailQtyInput=qty.querySelector("input");
+  const updateDetailQuantity=()=>{detailQuantity=Math.max(1,Math.floor(Number(detailQtyInput.value)||1));detailQtyInput.value=String(detailQuantity);qty.querySelector("strong").textContent=formatUGX(detailUnitPrice*detailQuantity);};
+  detailQtyInput.addEventListener("input",()=>{const n=Number(detailQtyInput.value);if(Number.isFinite(n)&&n>=1){detailQuantity=Math.floor(n);qty.querySelector("strong").textContent=formatUGX(detailUnitPrice*detailQuantity);}});
+  detailQtyInput.addEventListener("change",updateDetailQuantity);
+  qty.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{detailQuantity=Math.max(1,detailQuantity+Number(b.dataset.q));detailQtyInput.value=String(detailQuantity);qty.querySelector("strong").textContent=formatUGX(detailUnitPrice*detailQuantity);}));
   const addProductToBag = () => {
     if (supplierOrder) { requestSupplierQuote(productId); return; }
     addToCart(productId,false,detailQuantity); renderCart(); const detailCount=document.getElementById("fmDetailBagCount");if(detailCount)detailCount.textContent=cart.reduce((n,item)=>n+Number(item.quantity||0),0); const t=document.getElementById("toast");if(t){t.textContent="Added to cart";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1500);}
@@ -762,9 +767,10 @@ function openProductQuickView(productId) {
         <span>Quantity</span>
         <div class="fm-quick-quantity-control">
           <button type="button" data-quantity-change="-1" aria-label="Decrease quantity">−</button>
-          <output aria-live="polite">1</output>
+          <input type="number" min="1" step="1" inputmode="numeric" value="1" aria-label="Enter quantity">
           <button type="button" data-quantity-change="1" aria-label="Increase quantity">+</button>
         </div>
+        <strong class="fm-quick-line-total">${supplier ? "Price on request" : formatUGX(priceValue)}</strong>
       </div>
       <div class="fm-quick-actions">
         <button type="button" class="fm-quick-add">${supplier ? "Request Quote" : "Add to Cart"}</button>
@@ -772,11 +778,20 @@ function openProductQuickView(productId) {
       </div>
     </div>`;
 
-  const quantityOutput = content.querySelector(".fm-quick-quantity output");
+  const quantityInput = content.querySelector(".fm-quick-quantity input");
+  const quickLineTotal = content.querySelector(".fm-quick-line-total");
+  const updateQuickQuantity = () => {
+    quantity = Math.max(1,Math.floor(Number(quantityInput.value)||1));
+    quantityInput.value = String(quantity);
+    if (quickLineTotal && !supplier) quickLineTotal.textContent = formatUGX(priceValue*quantity);
+  };
+  quantityInput.addEventListener("input",()=>{const n=Number(quantityInput.value);if(Number.isFinite(n)&&n>=1){quantity=Math.floor(n);if(quickLineTotal&&!supplier)quickLineTotal.textContent=formatUGX(priceValue*quantity);}});
+  quantityInput.addEventListener("change",updateQuickQuantity);
   content.querySelectorAll("[data-quantity-change]").forEach(button => {
     button.addEventListener("click", () => {
-      quantity = Math.max(1, Math.min(99, quantity + Number(button.dataset.quantityChange)));
-      quantityOutput.textContent = String(quantity);
+      quantity = Math.max(1, quantity + Number(button.dataset.quantityChange));
+      quantityInput.value = String(quantity);
+      if (quickLineTotal && !supplier) quickLineTotal.textContent = formatUGX(priceValue*quantity);
     });
   });
 
@@ -789,12 +804,7 @@ function openProductQuickView(productId) {
     const existingItem = cart.find(item =>
       String((item["Founders Sample Products"] ?? item.id)) === String(productId)
     );
-    const previousQuantity = Number(existingItem?.quantity || 0);
-    addToCart(productId, false);
-    const cartItem = cart.find(item =>
-      String((item["Founders Sample Products"] ?? item.id)) === String(productId)
-    );
-    if (cartItem) cartItem.quantity = previousQuantity + quantity;
+    addToCart(productId, false, quantity);
     saveCart();
     renderCart();
     if (openCart) document.getElementById("cartPanel")?.classList.remove("hidden");
@@ -1206,10 +1216,13 @@ function renderCart() {
           <strong style="display:block;margin-bottom:5px;">${name}</strong>
           <p class="cart-item-description" style="font-size:13px;line-height:1.5;color:#596273;margin:4px 0 8px;">${description}</p>
           <p style="margin:4px 0;"><strong>Unit price: ${formatUGX(price)}</strong></p>
-          <p style="margin:4px 0;">Quantity: ${quantity}</p>
-          <p style="margin:4px 0 9px;font-weight:800;color:#98702d;">Item total: ${formatUGX(price * quantity)}</p>
-          <button class="cart-quantity-button" data-product-id="${id}" data-change="-1">−</button>
-          <button class="cart-quantity-button" data-product-id="${id}" data-change="1">+</button>
+          <div class="fm-cart-qty-row" style="display:flex;align-items:center;gap:7px;margin:8px 0">
+            <span>Quantity</span>
+            <button class="cart-quantity-button" data-product-id="${id}" data-change="-1" aria-label="Decrease quantity">−</button>
+            <input class="cart-quantity-input" type="number" min="1" step="1" inputmode="numeric" value="${quantity}" data-product-id="${id}" aria-label="Enter quantity">
+            <button class="cart-quantity-button" data-product-id="${id}" data-change="1" aria-label="Increase quantity">+</button>
+          </div>
+          <p class="cart-line-total" style="margin:4px 0 9px;font-weight:800;color:#98702d;">Item total: ${formatUGX(price * quantity)}</p>
           <button class="cart-remove-button" data-product-id="${id}">Remove</button>
         </div>
       </article>
@@ -1234,18 +1247,12 @@ function renderCart() {
 
 function changeCartQuantity(productId, amount) {
   const item = cart.find(
-    product => String(product["Founders Sample Products"]) === String(productId)
+    product => String((product["Founders Sample Products"] ?? product.id)) === String(productId)
   );
 
   if (!item) return;
 
-  const newQuantity = Number(item.quantity) + amount;
-
-  if (newQuantity <= 0) {
-    removeFromCart(productId);
-    return;
-  }
-
+  const newQuantity = Math.max(1, Number(item.quantity||1) + amount);
   item.quantity = newQuantity;
 
   saveCart();
@@ -1261,6 +1268,33 @@ function removeFromCart(productId) {
   renderCart();
 }
 
+cartItems?.addEventListener("input", event => {
+  const input = event.target.closest(".cart-quantity-input");
+  if (!input) return;
+  const item = cart.find(product => String((product["Founders Sample Products"] ?? product.id)) === String(input.dataset.productId));
+  if (!item) return;
+  const value = Number(input.value);
+  if (!Number.isFinite(value) || value < 1) return;
+  item.quantity = Math.floor(value);
+  const card = input.closest(".cart-item");
+  const line = card?.querySelector(".cart-line-total");
+  if (line) line.textContent = "Item total: " + formatUGX(Number(item.price_ugx||0)*item.quantity);
+  const total = cart.reduce((sum,p)=>sum+Number(p.price_ugx||0)*Number(p.quantity||0),0);
+  if (cartTotal) cartTotal.textContent = formatUGX(total);
+  if (cartGrandTotal) cartGrandTotal.textContent = formatUGX(total+3000);
+  const totalItems = cart.reduce((sum,p)=>sum+Number(p.quantity||0),0);
+  if (cartCount) cartCount.textContent = String(totalItems);
+  saveCart();
+});
+cartItems?.addEventListener("change", event => {
+  const input = event.target.closest(".cart-quantity-input");
+  if (!input) return;
+  input.value = String(Math.max(1,Math.floor(Number(input.value)||1)));
+  const item = cart.find(product => String((product["Founders Sample Products"] ?? product.id)) === String(input.dataset.productId));
+  if (item) item.quantity = Number(input.value);
+  saveCart();
+  renderCart();
+});
 cartItems?.addEventListener("click", event => {
   const quantityButton = event.target.closest(".cart-quantity-button");
   const removeButton = event.target.closest(".cart-remove-button");
@@ -1817,8 +1851,9 @@ marketplaceStyle.textContent += `
 .fm-product-pricebox{background:#faf9f6;border-radius:8px;padding:16px;margin:0 0 16px}
 .fm-product-price{font-size:29px;font-weight:800;color:#17243a}
 .fm-product-price-note{font-size:12px;color:#78808c;margin-top:5px}
-.fm-product-stock{font-size:13px;color:#247247;margin:12px 0}
-.fm-product-stock.is-request{color:#8a6428}
+.fm-product-stock{display:none!important}
+.cart-quantity-input{width:70px;height:34px;box-sizing:border-box;border:1px solid #d1d5db;border-radius:7px;text-align:center;font-size:15px;font-weight:700}
+.cart-quantity-button{width:34px;height:34px;border:1px solid #d1d5db;border-radius:7px;background:#f8fafc;font-size:18px}
 .fm-product-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
 .fm-product-buy,.fm-product-cart{min-height:48px;border-radius:7px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
 .fm-product-buy{border:1px solid #10223b;background:#10223b;color:#fff}
