@@ -2368,3 +2368,14 @@ body{padding-bottom:72px !important}
   box-shadow:0 6px 20px rgba(0,0,0,.25);
 }
 .whatsapp-float:active{transform:scale(.96)}
+
+
+/* Marketplace footer styling */
+.site-footer{background:#0b1220;color:#cbd5e1;padding:28px 18px 90px;margin-top:16px}
+.site-footer h3{color:#fff;margin:0 0 8px;letter-spacing:.5px}
+.site-footer p{font-size:13px;line-height:1.5}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.footer-grid b{color:#fff;display:block;margin-bottom:10px;font-size:13px}
+.footer-grid a{color:#cbd5e1;text-decoration:none;display:block;font-size:12px;margin:7px 0}
+.footer-pay{background:rgba(255,255,255,.08);padding:12px;border-radius:10px;font-size:12px;text-align:center;margin-bottom:14px}
+.site-footer small{color:#94a3b8}
