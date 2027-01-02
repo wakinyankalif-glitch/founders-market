@@ -1847,3 +1847,51 @@ body {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
+
+
+/* ===== FOUNDERS MARKET - PHASE 2: PRODUCT WISHLIST ===== */
+#productShelves .product-image,
+#productGrid .product-image {
+  position: relative !important;
+}
+.fm-wishlist-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #e7e7e7;
+  border-radius: 50%;
+  background: rgba(255,255,255,.96);
+  color: #263244;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 7px rgba(0,0,0,.10);
+  -webkit-tap-highlight-color: transparent;
+}
+.fm-wishlist-button.is-saved {
+  color: #e53955;
+  border-color: #f3c2cb;
+  background: #fff4f6;
+}
+.fm-wishlist-button:focus-visible {
+  outline: 2px solid #f68b1e;
+  outline-offset: 2px;
+}
+#productShelves .product-card,
+#productGrid .product-card {
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+@media (hover:hover) {
+  #productShelves .product-card:hover,
+  #productGrid .product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(11,18,32,.10);
+  }
+}
