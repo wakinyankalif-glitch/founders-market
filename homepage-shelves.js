@@ -726,62 +726,65 @@ const previews = [...previewProducts, ...previewProducts];
 
 
 
-// Fill Flash Deals with the first four rendered products when the section is empty.
-(() => {
-  let filled = false;
+// Fill Flash Deals if empty - V2
+setTimeout(() => {
+  const flash = document.getElementById('flashDeals');
+  if (!flash || flash.querySelector('.product-card')) return;
 
-  function fillFlashDeals() {
-    if (filled) return true;
-    const flash = document.getElementById("flashDeals");
-    if (!flash) return false;
+  let cards = [...document.querySelectorAll('#productShelves .product-card')];
 
-    // Keep any real Flash Deals products already rendered.
-    if (flash.querySelector(".product-card")) {
-      filled = true;
-      return true;
+  // Filter out cheap / category cards.
+  cards = cards.filter(card => {
+    const text = card.innerText || '';
+    const match = text.match(/UGX\\s*([\\d,]+)/i);
+    const price = match ? parseInt(match[1].replace(/,/g, ''), 10) : 0;
+    return price > 50000 && !text.includes('Electronics & Gadgets');
+  });
+
+  if (!cards.length) return;
+  flash.innerHTML = '';
+  flash.classList.add('product-grid');
+
+  const discounts = [20, 15, 25, 10];
+  cards.slice(0, 4).forEach((card, i) => {
+    const clone = card.cloneNode(true);
+    const d = discounts[i];
+
+    // Replace any existing sale badge so badges do not stack.
+    clone.querySelectorAll('.fm-discount-badge').forEach(el => el.remove());
+    const badge = document.createElement('span');
+    badge.className = 'fm-discount-badge';
+    badge.textContent = `-${d}%`;
+    badge.style.cssText = 'position:absolute;top:8px;left:8px;background:#f68b1e;color:#fff;font-size:11px;font-weight:700;padding:3px 6px;border-radius:4px;z-index:3';
+    clone.style.position = 'relative';
+    const image = clone.querySelector('.product-image');
+    (image || clone).appendChild(badge);
+
+    // Add the crossed-out original price after the displayed sale price.
+    clone.querySelectorAll('.fm-flash-old-price').forEach(el => el.remove());
+    const priceMatch = (clone.innerText || '').match(/UGX\\s*([\\d,]+)/i);
+    const priceEl = clone.querySelector('.product-info strong, .price, .product-price, strong');
+    if (priceMatch && priceEl) {
+      const salePrice = parseInt(priceMatch[1].replace(/,/g, ''), 10);
+      const oldPrice = Math.round(salePrice / (1 - d / 100) / 1000) * 1000;
+      const oldEl = document.createElement('div');
+      oldEl.className = 'fm-flash-old-price';
+      oldEl.textContent = 'UGX ' + oldPrice.toLocaleString('en-US');
+      oldEl.style.cssText = 'color:#999;text-decoration:line-through;font-size:12px;margin:2px 0 4px';
+      priceEl.after(oldEl);
     }
 
-    const cards = document.querySelectorAll("#productShelves .product-card");
-    if (!cards.length) return false;
-
-    flash.innerHTML = "";
-    flash.classList.add("product-grid");
-
-    [...cards].slice(0, 4).forEach((card, i) => {
-      const clone = card.cloneNode(true);
-      const badge = document.createElement("span");
-      badge.textContent = ["-20%", "-15%", "-25%", "-10%"][i];
-      badge.style.cssText = "position:absolute;top:8px;left:8px;background:#f68b1e;color:#fff;font-size:11px;font-weight:700;padding:3px 6px;border-radius:4px;z-index:2";
-      clone.style.position = "relative";
-      clone.appendChild(badge);
-
-      // Forward the cloned Add to Cart button to the original button only.
-      const cloneBtn = clone.querySelector(".add-to-cart");
-      const originalBtn = card.querySelector(".add-to-cart");
-      if (cloneBtn && originalBtn) {
-        cloneBtn.addEventListener("click", event => {
-          event.preventDefault();
-          event.stopPropagation();
-          originalBtn.click();
-        });
-      }
-
-      flash.appendChild(clone);
-    });
-
-    filled = true;
-    return true;
-  }
-
-  // Retry briefly while the marketplace finishes loading products.
-  let attempts = 0;
-  const retry = window.setInterval(() => {
-    attempts += 1;
-    if (fillFlashDeals() || attempts >= 20) {
-      window.clearInterval(retry);
+    // Forward the cloned Add to Cart button to the original button.
+    const cloneBtn = clone.querySelector('.add-to-cart') || clone.querySelector('button:last-of-type');
+    const originalBtn = card.querySelector('.add-to-cart') || card.querySelector('button:last-of-type');
+    if (cloneBtn && originalBtn) {
+      cloneBtn.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        originalBtn.click();
+      });
     }
-  }, 400);
 
-  // Also try immediately in case product cards are already present.
-  fillFlashDeals();
-})();
+    flash.appendChild(clone);
+  });
+}, 800);
