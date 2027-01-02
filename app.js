@@ -671,11 +671,15 @@ function openProductQuickView(productId) {
       requestSupplierQuote(productId);
       return;
     }
+    const existingItem = cart.find(item =>
+      String(item["Founders Sample Products"]) === String(productId)
+    );
+    const previousQuantity = Number(existingItem?.quantity || 0);
     addToCart(productId, false);
     const cartItem = cart.find(item =>
       String(item["Founders Sample Products"]) === String(productId)
     );
-    if (cartItem) cartItem.quantity = quantity;
+    if (cartItem) cartItem.quantity = previousQuantity + quantity;
     saveCart();
     renderCart();
     if (openCart) document.getElementById("cartPanel")?.classList.remove("hidden");
