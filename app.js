@@ -1284,6 +1284,8 @@ cartItems?.addEventListener("input", event => {
   if (cartGrandTotal) cartGrandTotal.textContent = formatUGX(total+3000);
   const totalItems = cart.reduce((sum,p)=>sum+Number(p.quantity||0),0);
   if (cartCount) cartCount.textContent = String(totalItems);
+  const bottomCartCount = document.getElementById("bottomCartCount");
+  if (bottomCartCount) bottomCartCount.textContent = String(totalItems);
   saveCart();
 });
 cartItems?.addEventListener("change", event => {
@@ -1854,6 +1856,11 @@ marketplaceStyle.textContent += `
 .fm-product-stock{display:none!important}
 .cart-quantity-input{width:70px;height:34px;box-sizing:border-box;border:1px solid #d1d5db;border-radius:7px;text-align:center;font-size:15px;font-weight:700}
 .cart-quantity-button{width:34px;height:34px;border:1px solid #d1d5db;border-radius:7px;background:#f8fafc;font-size:18px}
+.fm-quick-quantity-control{display:flex;align-items:center;gap:8px}
+.fm-quick-quantity-control button{width:34px;height:34px;flex:0 0 34px;border:1px solid #d1d5db;border-radius:7px;background:#f8fafc;font-size:18px}
+.fm-quick-quantity-control input{width:72px;height:34px;box-sizing:border-box;border:1px solid #d1d5db;border-radius:7px;text-align:center;font-size:15px;font-weight:700}
+.fm-quick-line-total{display:block;margin-top:9px;text-align:right;font-size:16px;font-weight:800;color:#98702d}
+.fm-cart-qty-row .cart-quantity-button{flex:0 0 34px}
 .fm-product-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
 .fm-product-buy,.fm-product-cart{min-height:48px;border-radius:7px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
 .fm-product-buy{border:1px solid #10223b;background:#10223b;color:#fff}
