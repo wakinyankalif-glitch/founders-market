@@ -1618,14 +1618,12 @@ checkoutButton?.addEventListener("click", async () => {
           apikey: SUPABASE_KEY,
           ...(customerSession ? { Authorization: `Bearer ${customerSession.access_token}` } : {}),
           "Content-Type": "application/json",
-          Prefer: "return=representation"
+          Prefer: "return=minimal"
         },
         body: JSON.stringify(databaseOrder)
       });
       if (!response.ok) throw new Error(await response.text());
-      const rows = await response.json();
-      const row = Array.isArray(rows) ? rows[0] : rows;
-      savedOrder = { ...localOrder, ...(row || {}), order_number: row?.order_number || localOrder.order_number, storage: "database+local" };
+      savedOrder = { ...localOrder, storage: "database+local" };
     } catch (databaseError) {
       console.warn("[THE FOUNDERS MARKET] Database order insert unavailable; saving this demo order in this browser.", databaseError);
       savedOrder = localOrder;
