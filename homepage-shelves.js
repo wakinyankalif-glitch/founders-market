@@ -635,7 +635,7 @@ function showShelves() {
     }
     const explore = event.target.closest(".shelf-explore");
     const details = event.target.closest(".view-details");
-    const add = event.target.closest(".add-to-cart");
+    const add = event.target.closest(".quick-add-btn, .add-to-cart");
     const productCard = event.target.closest("[data-product-id]");
 
     if (explore) {
