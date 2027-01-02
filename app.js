@@ -865,6 +865,14 @@ function renderProducts() {
           ${discountPercent && !supplierOrder ? `<del class="fm-card-old-price">${formatUGX(originalPrice)}</del>` : ""}
 
           <button
+            class="add-to-cart"
+            data-product-id="${id}"
+            data-supplier="${supplierOrder}"
+          >
+            ${supplierOrder ? "Request Supplier Quote" : "Add to Cart"}
+          </button>
+
+          <button
             class="view-details"
             data-product-id="${id}"
             style="display:block;width:100%;padding:10px;margin-top:9px;border:1px solid #b38a32;border-radius:8px;background:white;color:#111827;font-weight:bold;cursor:pointer;">
