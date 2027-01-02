@@ -10,7 +10,7 @@
 
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=66">
+  <link rel="stylesheet" href="styles.css?v=67">
 <link rel="stylesheet" href="homepage-shelves.css?v=82">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,25 +21,28 @@
 
   <div class="fm-promo-strip">⚡ FLASH SALE - Up to 40% OFF <span>|</span> Pay on Delivery in Kampala</div>
   <header class="topbar">
-    <a href="#" class="brand logo-text" aria-label="THE FOUNDERS MARKET home">
-      <span class="brand-mark logo-icon">F</span>
-      <span><b>FOUNDERS</b><small>MARKET • Kampala</small></span>
-    </a>
+    <div class="topbar-main">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open marketplace menu" aria-expanded="false" aria-controls="marketMenu">
+        <span class="menu-hamburger" aria-hidden="true">☰</span>
+        <b>Menu</b>
+      </button>
+
+      <a href="#" class="brand logo-text" aria-label="THE FOUNDERS MARKET home">
+        <span class="brand-mark logo-icon">F</span>
+        <span class="brand-name"><b>FOUNDERS</b><small>MARKET • Kampala</small></span>
+      </a>
+
+      <button id="cartButton" class="cart-button" type="button" aria-label="Open shopping bag">
+        <span class="cart-icon" aria-hidden="true">🛍</span>
+        <span class="cart-label">Shopping Bag</span>
+        <span id="cartCount" class="cart-count">0</span>
+      </button>
+    </div>
 
     <div class="search-wrap">
       <span aria-hidden="true">⌕</span>
       <input id="searchInput" type="search" placeholder="Search products, brands and categories..." aria-label="Search products or shops">
     </div>
-
-    <button id="cartButton" class="cart-button" aria-label="Open cart">
-      <span>Shopping Bag</span>
-      <span id="cartCount">0</span>
-    </button>
-
-    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open marketplace menu" aria-expanded="false" aria-controls="marketMenu">
-      <span></span><span></span><span></span>
-      <b>Menu</b>
-    </button>
   </header>
 
   <div id="menuBackdrop" class="menu-backdrop" hidden></div>
