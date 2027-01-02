@@ -3596,3 +3596,16 @@ main, #shop{width:100%;max-width:1200px;margin:0 auto;padding:0}
   .fm-category-ad-image { max-width: 145px; height: 102px; }
   .fm-brand-strip { margin-left: 0; margin-right: 0; }
 }
+
+
+/* Ensure horizontal swipe rows show two-and-a-half compact cards on phones */
+.product-shelves{gap:12px}
+.shelf-track{grid-auto-columns:calc((100% - 20px)/2.5);gap:8px;scrollbar-width:none}
+.shelf-track::-webkit-scrollbar{display:none}
+.shelf-track .product-card{width:auto}
+.shelf-track .product-image{position:relative;background:#f1f2f4;height:118px;padding:8px}
+.shelf-track .product-info{padding:8px}
+.shelf-track .product-info h3{min-height:28px}
+.shelf-track .product-info strong{color:#111827;font-size:12px;margin:0}
+.shelf-track .add-to-cart{display:none!important}
+.shelf-track .fm-card-add{display:grid}
