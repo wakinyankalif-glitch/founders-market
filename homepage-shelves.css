@@ -3750,3 +3750,148 @@ body{background:#F2F2F2!important}
   font-size:15px!important;
   font-weight:800!important;
 }
+
+
+/* HARD OVERRIDES FOR HOMEPAGE ONLY — dedicated classes avoid legacy button/header rules */
+#productShelves .fm-home-row-heading{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  width:100%!important;
+  min-height:30px!important;
+  margin:0 0 10px!important;
+  padding:0!important;
+  background:#fff!important;
+}
+#productShelves .fm-home-row-copy{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  background:#fff!important;
+}
+#productShelves .fm-home-row-title{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:static!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  color:#0A1931!important;
+  -webkit-text-fill-color:#0A1931!important;
+  font-family:inherit!important;
+  font-size:20px!important;
+  line-height:1.25!important;
+  font-weight:700!important;
+}
+#productShelves .fm-home-row-subtitle{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  margin:3px 0 0!important;
+  padding:0!important;
+  color:#666!important;
+  -webkit-text-fill-color:#666!important;
+  font-size:13px!important;
+  line-height:1.3!important;
+}
+#productShelves .fm-home-row{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  padding:12px!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+}
+#productShelves .fm-home-row .shelf-track{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:flex-start!important;
+  gap:10px!important;
+  width:100%!important;
+  padding:0 0 6px!important;
+  margin:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  box-sizing:border-box!important;
+}
+#productShelves .fm-home-row .shelf-track>.product-card{
+  display:flex!important;
+  flex:0 0 150px!important;
+  width:150px!important;
+  min-width:150px!important;
+  max-width:150px!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  overflow:visible!important;
+  align-self:flex-start!important;
+}
+#productShelves .fm-home-row .product-card .product-image{
+  position:relative!important;
+  flex:0 0 150px!important;
+  width:150px!important;
+  height:150px!important;
+  min-height:150px!important;
+  max-height:150px!important;
+  overflow:hidden!important;
+}
+#productShelves .fm-home-row .product-card .product-info{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:8px!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+#productShelves .fm-home-row .product-card .fm-card-price,
+#productShelves .fm-home-row .product-card .fm-card-price-meta{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  white-space:normal!important;
+}
+#productShelves .fm-home-row .quick-add-btn{
+  position:absolute!important;
+  top:8px!important;
+  right:8px!important;
+  left:auto!important;
+  bottom:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:none!important;
+  width:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  max-height:32px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:#000!important;
+  color:#fff!important;
+  font-size:20px!important;
+  line-height:1!important;
+  font-weight:500!important;
+  box-sizing:border-box!important;
+  z-index:9!important;
+}
