@@ -80,7 +80,7 @@
   const name = esc(product["Fashion"] || "Product");
   const image = esc(product.image_url || "");
   const price = Number(product.price_ugx || 0);
-  const oldPrice = Number(product.oldPrice || 0);
+  const oldPrice = Number(product.original_price_ugx || product.oldPrice || 0);
   const discount = oldPrice > price
     ? Math.round(((oldPrice - price) / oldPrice) * 100)
     : 0;
