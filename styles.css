@@ -2524,3 +2524,73 @@ body:has(#cartPanel:not(.hidden)) .whatsapp-float {
     grid-row:2 !important;
   }
 }
+
+
+/* Jumia-style product quick-view bottom sheet */
+.fm-quick-view{
+  position:fixed;inset:0;z-index:100500;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(8,13,25,.58);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .22s ease,visibility .22s ease;
+}
+.fm-quick-view.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.fm-quick-sheet{
+  position:relative;width:100%;max-width:620px;max-height:92vh;
+  overflow-y:auto;overscroll-behavior:contain;
+  background:#fff;color:#172238;border-radius:20px 20px 0 0;
+  box-shadow:0 -12px 40px rgba(0,0,0,.22);
+  padding:20px 18px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(100%);transition:transform .28s ease;
+}
+.fm-quick-view.is-open .fm-quick-sheet{transform:translateY(0)}
+.fm-quick-close{
+  position:absolute;right:12px;top:12px;z-index:3;
+  width:38px;height:38px;border:0;border-radius:50%;
+  background:#f2f2f2;color:#172238;font-size:27px;line-height:1;cursor:pointer;
+}
+.fm-quick-image-wrap{
+  position:relative;height:clamp(190px,34vh,300px);
+  display:flex;align-items:center;justify-content:center;
+  margin:-2px 0 14px;background:#fff;border-radius:12px;overflow:hidden;
+}
+.fm-quick-image{width:100%;height:100%;object-fit:contain}
+.fm-quick-no-image{color:#777}
+.fm-quick-discount{
+  position:absolute;left:10px;top:10px;z-index:1;
+  background:#f68b1e;color:#fff;padding:6px 9px;border-radius:5px;
+  font-size:13px;font-weight:800;
+}
+.fm-quick-title{font-size:19px;line-height:1.3;margin:0 44px 7px 0;color:#172238}
+.fm-quick-rating{color:#f5a623;font-size:15px;letter-spacing:1px;margin:0 0 10px}
+.fm-quick-rating span{color:#667085;font-size:12px;letter-spacing:0;margin-left:4px}
+.fm-quick-prices{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fm-quick-prices strong{font-size:21px;color:#f07813;font-weight:800}
+.fm-quick-prices del{font-size:13px;color:#818895}
+.fm-quick-description{
+  margin:0 0 16px;color:#596273;font-size:13px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.fm-quick-quantity{display:flex;align-items:center;justify-content:space-between;margin:0 0 17px;font-size:14px;font-weight:700}
+.fm-quick-quantity-control{display:flex;align-items:center;gap:18px;border:1px solid #e3e5e8;border-radius:8px;padding:4px 8px}
+.fm-quick-quantity-control button{width:30px;height:30px;border:0;background:#fff;color:#172238;font-size:22px;cursor:pointer}
+.fm-quick-quantity-control output{min-width:18px;text-align:center;font-weight:800}
+.fm-quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm-quick-actions button{
+  min-height:48px;border-radius:8px;padding:10px 8px;
+  font-size:14px;font-weight:800;cursor:pointer;
+}
+.fm-quick-add{background:#fff;color:#f07813;border:2px solid #f68b1e}
+.fm-quick-buy{background:#f68b1e;color:#fff;border:2px solid #f68b1e}
+body.fm-quick-view-open{overflow:hidden}
+body.fm-quick-view-open .whatsapp-float,
+body.fm-quick-view-open .bottom-nav{visibility:hidden!important;pointer-events:none!important}
+@media(min-width:768px){
+  .fm-quick-view{align-items:center;padding:20px}
+  .fm-quick-sheet{border-radius:18px;max-height:88vh}
+}
+@media(max-width:360px){
+  .fm-quick-sheet{padding-left:13px;padding-right:13px}
+  .fm-quick-title{font-size:17px}
+  .fm-quick-actions button{font-size:12px}
+}
