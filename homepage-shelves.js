@@ -374,16 +374,15 @@ function showShelves() {
   const groceryProducts = categoryProducts(foodId);
   const isPhoneProduct = product =>
     /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel/i.test(nameOf(product));
+  const laptopNamePattern = /laptop|macbook|chromebook|elitebook|thinkpad|ideapad|thinkbook|yoga|latitude|vostro|xps|pavilion|probook|rog strix|katana|hp 250/i;
+  const isLaptopProduct = product => laptopNamePattern.test(nameOf(product)) &&
+    !/desktop|monitor|printer|scanner|server|backpack|tablet|tower/i.test(nameOf(product));
   const phoneProducts = sortPhoneHomepageProducts(electronicsProducts.filter(isPhoneProduct));
-  // The TVs/Electronics row uses the remaining Electronics catalogue, avoiding repeats with Phones.
-  const televisionProducts = sortHomepageProducts(electronicsProducts.filter(product => !isPhoneProduct(product)));
+  // Reserve laptop models for the dedicated Laptops & Computers row.
+  const televisionProducts = sortHomepageProducts(electronicsProducts.filter(product => !isPhoneProduct(product) && !isLaptopProduct(product)));
   const homeCategoryProducts = categoryProducts("d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a");
   const beautyProducts = categoryProducts(beautyId);
-  const laptopNamePattern = /laptop|macbook|chromebook|elitebook|thinkpad|ideapad|thinkbook|yoga|latitude|vostro|xps|pavilion|probook|rog strix|katana|hp 250/i;
-  const laptopProducts = sortHomepageProducts(electronicsProducts.filter(product =>
-    laptopNamePattern.test(nameOf(product)) &&
-    !/desktop|monitor|printer|scanner|server|backpack|tablet|tower/i.test(nameOf(product))
-  ));
+  const laptopProducts = sortHomepageProducts(electronicsProducts.filter(isLaptopProduct));
   const viewAllCard = (categoryId, filterKey = "") => `
     <article class="product-card fm-view-all-card" data-view-all-category="${categoryId}" ${filterKey ? `data-view-all-filter="${filterKey}"` : ""} role="button" tabindex="0" aria-label="View all products">
       <div class="product-image fm-view-all-image" style="display:flex;align-items:center;justify-content:center;background:#fff7ed">
@@ -749,7 +748,7 @@ function showShelves() {
     if (activeCategory !== "All") {
       list = list.filter(p => String(p.category_id) === String(activeCategory));
     }
-    if (promoFilter && ["freshHome","phonesAudio","savings","top","beauty","fashion"].includes(promoFilter)) {
+    if (promoFilter && ["freshHome","phonesAudio","savings","top","beauty","fashion","laptops","laptopBags","laptopMouse","laptopChargers","laptopHeadphones"].includes(promoFilter)) {
       list = list.filter(p => isEligibleHomepageProduct(p,promoFilter));
       list = sortHomepageProducts(list);
     }
