@@ -10,7 +10,7 @@
 
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=46">
+  <link rel="stylesheet" href="styles.css?v=47">
 <link rel="stylesheet" href="homepage-shelves.css?v=72">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -351,6 +351,52 @@
   });
   showSlide(0);
   start();
+})();
+</script>
+
+<script id="fm-cart-feedback">
+(() => {
+  const badge = document.getElementById("cartCount");
+  const cartButton = document.getElementById("cartButton");
+  const toast = document.getElementById("toast");
+  if (!badge || !cartButton || !toast) return;
+
+  let toastTimer;
+  const feedbackTimers = new WeakMap();
+
+  // Observe existing add-to-cart actions without replacing their cart handlers.
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".add-to-cart, #fmProductBuy");
+    if (!button || button.disabled) return;
+    if (button.dataset.supplier === "true") return;
+
+    const previousCount = Number(badge.textContent || 0);
+    const originalText = button.textContent.trim();
+    window.setTimeout(() => {
+      const nextCount = Number(badge.textContent || 0);
+      if (nextCount <= previousCount) return;
+
+      button.textContent = "✓ Added";
+      button.classList.add("fm-cart-added");
+      const previousTimer = feedbackTimers.get(button);
+      if (previousTimer) window.clearTimeout(previousTimer);
+      feedbackTimers.set(button, window.setTimeout(() => {
+        button.textContent = originalText || "Add to Cart";
+        button.classList.remove("fm-cart-added");
+        feedbackTimers.delete(button);
+      }, 1500));
+
+      cartButton.classList.remove("fm-cart-bounce");
+      void cartButton.offsetWidth;
+      cartButton.classList.add("fm-cart-bounce");
+      window.setTimeout(() => cartButton.classList.remove("fm-cart-bounce"), 650);
+
+      toast.textContent = "Added to cart";
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 1800);
+    }, 0);
+  }, true);
 })();
 </script>
 
