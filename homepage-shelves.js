@@ -599,10 +599,7 @@ function showShelves() {
       event.preventDefault();
       event.stopPropagation();
       openProductDetails(details.dataset.productId);
-    } else if (productCard && (
-      event.target.closest(".product-preview") ||
-      event.target.closest(".product-info h3")
-    )) {
+    } else if (productCard) {
       event.preventDefault();
       openProductDetails(productCard.dataset.productId);
     }
@@ -634,7 +631,7 @@ function showShelves() {
     } else if (productCard?.classList.contains("product-card")) {
       // Tapping any product card opens its product detail page.
       event.preventDefault();
-      openProductQuickView(productCard.dataset.productId);
+      openProductDetails(productCard.dataset.productId);
     }
   });
 
