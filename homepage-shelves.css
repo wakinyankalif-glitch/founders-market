@@ -4354,3 +4354,108 @@ body{background:#F2F2F2!important}
     aspect-ratio:4 / 5!important;
   }
 }
+
+
+/* Jan 2 2027 — compact square category advertisement rows */
+#productShelves .fm-square-ad-row{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  overflow-x:auto!important;
+  gap:10px!important;
+  padding:12px!important;
+  margin:0!important;
+  scroll-snap-type:x mandatory!important;
+  scroll-padding-left:12px!important;
+  -webkit-overflow-scrolling:touch!important;
+  scrollbar-width:none!important;
+}
+#productShelves .fm-square-ad-row::-webkit-scrollbar{display:none!important}
+#productShelves .fm-square-ad{
+  position:relative!important;
+  display:block!important;
+  flex:0 0 148px!important;
+  width:148px!important;
+  min-width:148px!important;
+  height:148px!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:14px!important;
+  overflow:hidden!important;
+  scroll-snap-align:start!important;
+  text-decoration:none!important;
+  background:#182235!important;
+  isolation:isolate!important;
+}
+#productShelves .fm-square-ad[hidden]{display:none!important}
+#productShelves .fm-square-ad-image{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  transform:scale(1.08)!important;
+  z-index:-2!important;
+}
+#productShelves .fm-square-ad::after{
+  content:""!important;
+  position:absolute!important;
+  inset:22% 0 0!important;
+  background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.28) 28%,rgba(0,0,0,.88) 100%)!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+}
+#productShelves .fm-square-ad-ad{
+  position:absolute!important;
+  top:8px!important;
+  left:8px!important;
+  padding:3px 6px!important;
+  border-radius:5px!important;
+  background:#F68B1E!important;
+  color:#fff!important;
+  font-size:9px!important;
+  line-height:1!important;
+  font-weight:900!important;
+  letter-spacing:.06em!important;
+}
+#productShelves .fm-square-ad-copy{
+  position:absolute!important;
+  left:10px!important;
+  right:8px!important;
+  bottom:9px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:3px!important;
+  color:#fff!important;
+}
+#productShelves .fm-square-ad-copy strong{
+  display:block!important;
+  max-width:100%!important;
+  color:#fff!important;
+  font-size:14px!important;
+  line-height:1.12!important;
+  font-weight:900!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.4)!important;
+}
+#productShelves .fm-square-ad-copy small{
+  display:block!important;
+  color:#fff!important;
+  font-size:11px!important;
+  line-height:1.1!important;
+  font-weight:700!important;
+}
+#productShelves .fm-square-ad-copy b{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin-top:3px!important;
+  padding:5px 9px!important;
+  border-radius:999px!important;
+  background:#F68B1E!important;
+  color:#fff!important;
+  font-size:10px!important;
+  line-height:1!important;
+  font-weight:900!important;
+}
