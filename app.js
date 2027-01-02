@@ -850,6 +850,7 @@ function renderProducts() {
                >`
             : `<div class="fm-image-placeholder"><span>IMAGE TODO</span><strong>${name}</strong></div>`
           }
+          <button type="button" class="quick-add-btn" data-quick-add data-product-id="${id}" aria-label="Add ${name} to cart">+</button>
         </div>
 
         <div class="product-info">
@@ -890,6 +891,22 @@ function renderProducts() {
 // ------------------------------------------------------
 
 grid?.addEventListener("click", event => {
+  const quickAdd = event.target.closest(".quick-add-btn");
+  if (quickAdd) {
+    event.preventDefault();
+    event.stopPropagation();
+    const added = window.fmQuickAddProduct?.(quickAdd.dataset.productId);
+    if (added) {
+      quickAdd.textContent = "✓";
+      quickAdd.classList.add("is-added");
+      window.clearTimeout(quickAdd._fmCheckTimer);
+      quickAdd._fmCheckTimer = window.setTimeout(() => {
+        quickAdd.textContent = "+";
+        quickAdd.classList.remove("is-added");
+      }, 1000);
+    }
+    return;
+  }
   const detailsButton = event.target.closest(".view-details");
   const cartAction = event.target.closest(".add-to-cart");
   const productCard = event.target.closest(".product-card");
@@ -1008,6 +1025,28 @@ function addToCart(productId, openCartPanel = true) {
 
   if (openCartPanel) cartPanel?.classList.remove("hidden");
 }
+
+// Shared homepage/grid quick-add action. Keep the customer on the product list.
+window.fmQuickAddProduct = function(productId) {
+  const product = allProducts.find(
+    item => String(item["Founders Sample Products"]) === String(productId)
+  );
+  if (!product) return false;
+  addToCart(productId, false);
+  const totalItems = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+  const bagCount = document.getElementById("cartCount");
+  const bottomCount = document.getElementById("bottomCartCount");
+  if (bagCount) bagCount.textContent = String(totalItems);
+  if (bottomCount) bottomCount.textContent = String(totalItems);
+  const toast = document.getElementById("toast");
+  if (toast) {
+    toast.textContent = "Added to cart";
+    toast.classList.add("show");
+    window.clearTimeout(window.fmQuickAddToastTimer);
+    window.fmQuickAddToastTimer = window.setTimeout(() => toast.classList.remove("show"), 1500);
+  }
+  return true;
+};
 
 // ------------------------------------------------------
 // DISPLAY SHOPPING CART
