@@ -29,42 +29,46 @@ const checkoutButton = document.getElementById("checkoutButton");
 
 const refreshButton = document.getElementById("refreshProducts");
 
-// Center-screen, logo-only loading popup. No visible loading words.
+// Full-screen Founders Market opening splash; dismisses on first products or after 1.2s.
 const productLoadingIndicator = document.createElement("div");
 productLoadingIndicator.id = "fmProductLoading";
 productLoadingIndicator.className = "fm-product-loading";
 productLoadingIndicator.setAttribute("aria-hidden", "true");
-productLoadingIndicator.hidden = true;
-const productLoadingLogo = document.createElement("img");
-productLoadingLogo.className = "fm-loading-logo";
-productLoadingLogo.src = "images/founders-market-logo-circle.webp?v=2";
-productLoadingLogo.alt = "";
-productLoadingIndicator.appendChild(productLoadingLogo);
+productLoadingIndicator.hidden = false;
+productLoadingIndicator.innerHTML = `
+  <div class="fm-splash-content">
+    <div class="fm-splash-circle"><img class="fm-loading-logo" src="assets/logo-icon.svg" alt=""></div>
+    <strong class="fm-splash-title">THE FOUNDERS MARKET</strong>
+    <span class="fm-splash-tagline">Shop Smart. Live Better.</span>
+    <span class="fm-splash-spinner" aria-hidden="true"></span>
+  </div>
+`;
 document.body.appendChild(productLoadingIndicator);
 
 const productLoadingStyle = document.createElement("style");
 productLoadingStyle.textContent = `
-  .fm-product-loading {
-    position:fixed; inset:0; z-index:999999; display:grid; place-items:center;
-    background:#08101e; pointer-events:all;
-  }
-  .fm-product-loading[hidden] { display:none !important; }
-  .fm-loading-logo {
-    display:block; width:76px; height:76px; object-fit:contain; border-radius:50%;
-    background:#101d32; border:2px solid #c49a4b; padding:5px;
-    box-shadow:0 8px 28px rgba(0,0,0,.25);
-    animation:fmLogoPop 1.05s ease-in-out infinite;
-  }
-  @keyframes fmLogoPop {
-    0%,100% { opacity:.48; transform:scale(.78); }
-    50% { opacity:1; transform:scale(1.08); }
-  }
-  @media(prefers-reduced-motion:reduce) { .fm-loading-logo { animation:none; } }
+  .fm-product-loading{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;background:#020617;pointer-events:none;opacity:1;transition:opacity .28s ease}
+  .fm-product-loading[hidden]{display:none!important}
+  .fm-product-loading.is-hiding{opacity:0}
+  .fm-splash-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;padding:24px;text-align:center}
+  .fm-splash-circle{width:120px;height:120px;border:2px solid #D6AD59;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#020617;box-shadow:0 0 24px rgba(214,173,89,.16)}
+  .fm-loading-logo{display:block;width:100%;height:100%;object-fit:contain;padding:7px;border-radius:50%}
+  .fm-splash-title{color:#fff;font:800 15px/1.25 Arial,sans-serif;letter-spacing:1.5px}
+  .fm-splash-tagline{color:#D6AD59;font:500 12px/1.3 Arial,sans-serif;letter-spacing:.7px}
+  .fm-splash-spinner{width:25px;height:25px;margin-top:5px;border:3px solid rgba(214,173,89,.25);border-top-color:#D6AD59;border-radius:50%;animation:fmSplashSpin .75s linear infinite}
+  @keyframes fmSplashSpin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.fm-splash-spinner{animation:none}.fm-product-loading{transition:none}}
 `;
 document.head.appendChild(productLoadingStyle);
-
-function setProductLoading(isLoading) {
-  productLoadingIndicator.hidden = !isLoading;
+let fmSplashDismissed=false;
+let fmSplashTimer=window.setTimeout(()=>setProductLoading(false),1200);
+function setProductLoading(isLoading){
+  if(isLoading){if(!fmSplashDismissed)productLoadingIndicator.hidden=false;return;}
+  if(fmSplashDismissed)return;
+  fmSplashDismissed=true;
+  window.clearTimeout(fmSplashTimer);
+  productLoadingIndicator.classList.add("is-hiding");
+  window.setTimeout(()=>{productLoadingIndicator.hidden=true;productLoadingIndicator.classList.remove("is-hiding");},300);
 }
 
 
