@@ -382,14 +382,17 @@ function showShelves() {
   const electronicsProducts = categoryProducts(electronicsId);
   const fashionProducts = categoryProducts("af0fd1b2-4071-43f2-bf71-5765167c3093");
   const groceryProducts = categoryProducts(foodId);
-  const foodCatalogPool = sortHomepageProducts(allProducts.filter(p =>
+  // Food is a derived view of the main product catalogue, never a replacement array.
+  // Keep the category UUID exact so the Food shortcut and Food Essentials row agree.
+  const foodProducts = sortHomepageProducts(allProducts.filter(p =>
     String(p.Active || "").toLowerCase() === "active" &&
     String(p.category_id) === foodCategoryId &&
     p.image_url && String(p.image_url).trim() &&
     Number(p.price_ugx || 0) > 0
   ));
+  console.info("[THE FOUNDERS MARKET] Food category products:", foodProducts.length);
   const pickFoodProduct = (pattern, preferred = /./) => {
-    const matches = foodCatalogPool.filter(p => pattern.test(nameOf(p)));
+    const matches = foodProducts.filter(p => pattern.test(nameOf(p)));
     return matches.find(p => preferred.test(nameOf(p))) || matches[0] || null;
   };
   const foodEssentialsProducts = [
