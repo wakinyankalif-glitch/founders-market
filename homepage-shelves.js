@@ -465,14 +465,23 @@ const previews = [...previewProducts, ...previewProducts];
     try {
       localStorage.setItem(wishlistStorageKey, JSON.stringify([...savedWishlist]));
     } catch (_) {}
+    const isSaved = savedWishlist.has(id);
     document.querySelectorAll(".fm-wishlist-button").forEach(item => {
       if (String(item.dataset.wishlistId) !== id) return;
-      const active = savedWishlist.has(id);
-      item.classList.toggle("is-saved", active);
-      item.setAttribute("aria-pressed", active ? "true" : "false");
-      item.setAttribute("aria-label", active ? "Remove from wishlist" : "Add to wishlist");
-      item.textContent = active ? "♥" : "♡";
+      item.classList.toggle("is-saved", isSaved);
+      item.setAttribute("aria-pressed", isSaved ? "true" : "false");
+      item.setAttribute("aria-label", isSaved ? "Remove from wishlist" : "Add to wishlist");
+      item.textContent = isSaved ? "♥" : "♡";
     });
+
+    // Reuse the existing site toast; wishlist storage and cart actions remain unchanged.
+    const toast = document.getElementById("toast");
+    if (toast) {
+      toast.textContent = isSaved ? "♥ Saved to wishlist" : "Removed from wishlist";
+      toast.classList.add("show");
+      window.clearTimeout(window.fmWishlistToastTimer);
+      window.fmWishlistToastTimer = window.setTimeout(() => toast.classList.remove("show"), 1800);
+    }
     return true;
   }
 
