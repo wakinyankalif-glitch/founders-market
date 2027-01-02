@@ -4540,3 +4540,38 @@ body{background:#F2F2F2!important}
 .fm-product-buy.add-to-cart-btn .fm-cart-svg{width:20px!important;height:20px!important;flex-basis:20px!important}
 .fm-related-add.add-to-cart-btn{font-size:12px!important}
 
+
+
+/* Jan 2 2027 — category-only homepage rows */
+html,body{max-width:100%;overflow-x:hidden!important}
+#main-content,#shop,#productShelves{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+#productShelves{display:flex;flex-direction:column;gap:18px;padding:0 12px 24px;box-sizing:border-box}
+#productShelves .fm-home-row{display:block;width:100%;margin:0;padding:0;min-width:0}
+#productShelves .fm-home-row-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 8px;margin:0}
+#productShelves .fm-home-row-title{margin:0!important;color:#111827!important;font-size:18px!important;line-height:1.2!important;font-weight:900!important}
+#productShelves .fm-home-row-subtitle{margin:3px 0 0!important;color:#6b7280!important;font-size:11px!important;line-height:1.35!important}
+#productShelves .fm-home-arrow{display:flex!important;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto!important;min-width:82px;height:32px;padding:0 10px!important;border:0!important;border-radius:18px!important;background:#F68B1E!important;color:#fff!important;font-weight:800!important}
+#productShelves .fm-home-arrow span{font-size:22px;line-height:1}
+#productShelves .fm-home-arrow small{font-size:11px;white-space:nowrap}
+#productShelves .fm-home-row .shelf-track{display:flex!important;flex-wrap:nowrap!important;gap:9px!important;width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 0 10px!important;margin:0!important;scroll-snap-type:x mandatory!important;scroll-padding-left:0!important;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none!important}
+#productShelves .fm-home-row .shelf-track::-webkit-scrollbar{display:none!important}
+#productShelves .fm-home-row .shelf-track>.fm-row-card{box-sizing:border-box!important;flex:0 0 calc((100% - 18px)/2.18)!important;width:calc((100% - 18px)/2.18)!important;min-width:0!important;max-width:220px!important;height:auto!important;min-height:0!important;margin:0!important;overflow:hidden!important;scroll-snap-align:start!important;border:1px solid #e5e7eb!important;border-radius:10px!important;background:#fff!important}
+#productShelves .fm-row-card .product-image{position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;overflow:hidden!important;background:#fff!important}
+#productShelves .fm-row-card .product-image img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+#productShelves .fm-row-card .product-info{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:8px!important;min-height:0!important}
+#productShelves .fm-row-card .product-info h3{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;min-height:30px!important;margin:0!important;color:#111827!important;font-size:12px!important;line-height:1.25!important;font-weight:700!important}
+#productShelves .fm-row-card .fm-card-price{display:block!important;margin:0!important;color:#111827!important;font-size:13px!important;font-weight:900!important}
+#productShelves .fm-row-old-price{color:#8b929c;font-size:10px}
+#productShelves .fm-row-discount{color:#d97706;font-size:10px;font-weight:800}
+#productShelves .fm-row-card .fm-card-add{width:100%!important;height:34px!important;min-height:34px!important;margin:2px 0 0!important;border:0!important;border-radius:6px!important;background:#111!important;color:#fff!important;font-size:10px!important;font-weight:800!important;white-space:nowrap!important}
+#productShelves .fm-row-card .fm-card-add span{font-size:10px}
+#productShelves .fm-row-card .quick-add-btn{position:absolute!important;top:7px!important;right:7px!important;z-index:4!important;width:30px!important;height:30px!important;min-width:30px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#F68B1E!important;color:#fff!important;font-size:22px!important;line-height:30px!important}
+#productShelves .fm-row-card[hidden]{display:none!important}
+#productGrid[hidden],#productShelves[hidden]{display:none!important}
+.fm-category-page-head{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #e5e7eb}
+.fm-category-back{align-self:flex-start;border:0;border-radius:20px;background:#f3f4f6;color:#17243a;padding:9px 14px;font-weight:800}
+.fm-category-page-head h2{margin:0;color:#17243a;font-size:22px}
+.fm-category-page-head p{margin:3px 0 0;color:#6b7280;font-size:12px}
+@media(max-width:390px){
+ #productShelves .fm-home-row .shelf-track>.fm-row-card{flex-basis:calc((100% - 12px)/2.12)!important;width:calc((100% - 12px)/2.12)!important}
+}
