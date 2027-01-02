@@ -3676,3 +3676,77 @@ body{background:#F2F2F2!important}
   }
 }
 #productShelves .fm-home-row .shelf-track::-webkit-scrollbar{display:none!important}
+
+
+/* FINAL HOMEPAGE SECTION + CARD CSS FIX — Jan 2 2027 */
+#productShelves .fm-home-row{
+  background:#fff!important;
+  padding:12px!important;
+}
+#productShelves .fm-home-row .shelf-heading{
+  padding:0!important;
+  margin:0 0 10px!important;
+}
+#productShelves .fm-home-row .fm-home-row-copy h3{
+  color:#0A1931!important;
+  font-size:20px!important;
+  font-weight:700!important;
+  line-height:1.2!important;
+}
+#productShelves .fm-home-row .fm-home-row-copy p{
+  color:#666!important;
+  font-size:13px!important;
+}
+#productShelves .fm-home-row .fm-home-arrow{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 48px!important;
+  width:48px!important;
+  min-width:48px!important;
+  max-width:48px!important;
+  height:30px!important;
+  min-height:30px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#F68B1E!important;
+  color:#fff!important;
+}
+#productShelves .fm-home-row .product-card .product-image{
+  position:relative!important;
+}
+#productShelves .fm-home-row .product-card .fm-card-add{
+  position:absolute!important;
+  top:8px!important;
+  right:8px!important;
+  left:auto!important;
+  bottom:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 32px!important;
+  width:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  max-height:32px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:#000!important;
+  color:#fff!important;
+  font-size:20px!important;
+  line-height:1!important;
+  font-weight:500!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+  z-index:8!important;
+}
+#productShelves .fm-home-row .product-card .fm-card-price{
+  color:#111!important;
+  font-size:15px!important;
+  font-weight:800!important;
+}
