@@ -922,7 +922,7 @@ grid?.addEventListener("click", event => {
     event.stopPropagation();
     const productId = cartAction.dataset.productId;
     if (cartAction.dataset.supplier === "true") requestSupplierQuote(productId);
-    else addToCart(productId, false);
+    else window.fmSetAddedButton?.(cartAction, productId, "Add to Cart");
     return;
   }
   if (productCard) {
@@ -1045,6 +1045,19 @@ window.fmQuickAddProduct = function(productId) {
     window.clearTimeout(window.fmQuickAddToastTimer);
     window.fmQuickAddToastTimer = window.setTimeout(() => toast.classList.remove("show"), 1500);
   }
+  return true;
+};
+
+window.fmSetAddedButton = function(button, productId, defaultLabel = "Add to Cart") {
+  const added = window.fmQuickAddProduct?.(productId);
+  if (!added || !button) return !!added;
+  button.textContent = "✓ Added";
+  button.classList.add("is-added");
+  window.clearTimeout(button._fmAddedTimer);
+  button._fmAddedTimer = window.setTimeout(() => {
+    button.textContent = defaultLabel;
+    button.classList.remove("is-added");
+  }, 1500);
   return true;
 };
 
