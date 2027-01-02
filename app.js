@@ -875,6 +875,7 @@ function renderCategories() {
 
   categoriesEl.querySelectorAll("button").forEach(button => {
     button.addEventListener("click", () => {
+      window.fmClearHomepagePromoFilter?.();
       activeCategory = button.dataset.category;
       renderCategories();
       renderProducts();
