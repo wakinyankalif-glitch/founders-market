@@ -3864,3 +3864,166 @@ body{background:#F2F2F2!important}
   box-sizing:border-box!important;
   z-index:9!important;
 }
+
+
+/* FINAL JUMIA-STYLE HOMEPAGE PRODUCT CARD + QUICK ADD FIX */
+#productShelves .fm-home-row{
+  padding:12px!important;
+  background:#fff!important;
+  box-sizing:border-box!important;
+}
+#productShelves .fm-home-row-heading,
+#productShelves .fm-home-row-copy{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  background:#fff!important;
+}
+#productShelves .fm-home-row-heading{
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-height:30px!important;
+  margin:0 0 10px!important;
+  padding:0!important;
+}
+#productShelves .fm-home-row-copy{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+#productShelves .fm-home-row-title,
+#productShelves .fm-home-row-copy h3{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:static!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  color:#0A1931!important;
+  -webkit-text-fill-color:#0A1931!important;
+  font-size:20px!important;
+  line-height:1.25!important;
+  font-weight:800!important;
+}
+#productShelves .fm-home-row-subtitle,
+#productShelves .fm-home-row-copy p{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  margin:3px 0 0!important;
+  color:#666!important;
+  -webkit-text-fill-color:#666!important;
+  font-size:13px!important;
+}
+#productShelves .fm-home-row .shelf-track{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:flex-start!important;
+  gap:8px!important;
+  padding:0 0 6px!important;
+  margin:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  box-sizing:border-box!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card{
+  position:relative!important;
+  display:flex!important;
+  flex:0 0 150px!important;
+  width:150px!important;
+  min-width:150px!important;
+  max-width:150px!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  border-radius:8px!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card > .product-image{
+  position:relative!important;
+  display:block!important;
+  flex:0 0 150px!important;
+  width:150px!important;
+  min-width:150px!important;
+  height:160px!important;
+  min-height:160px!important;
+  max-height:160px!important;
+  overflow:hidden!important;
+  border-radius:8px!important;
+  background:#f5f5f5!important;
+  padding:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card > .product-image > img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  padding:0!important;
+  margin:0!important;
+  transform:scale(1.05)!important;
+  transform-origin:center!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card > .product-info{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:6px!important;
+  margin:0!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+#productShelves .fm-home-row .product-card .fm-card-price,
+#productShelves .fm-home-row .product-card .fm-card-price-meta{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  white-space:normal!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card > .product-image > .quick-add-btn,
+#productShelves .fm-home-row .product-card .quick-add-btn{
+  position:absolute!important;
+  top:6px!important;
+  right:6px!important;
+  left:auto!important;
+  bottom:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 32px!important;
+  width:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  max-height:32px!important;
+  border-radius:50%!important;
+  background:#000!important;
+  color:#fff!important;
+  border:0!important;
+  padding:0!important;
+  margin:0!important;
+  line-height:1!important;
+  font-size:20px!important;
+  box-sizing:border-box!important;
+  z-index:20!important;
+}
