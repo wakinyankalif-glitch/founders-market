@@ -1347,6 +1347,16 @@ async function loadProducts() {
     return [...byId.values()];
   };
   const publishProducts = source => {
+    // Supplier-only columns are never requested by the public product queries.
+    // Demo imports are merged locally for this browser only; only Active rows are displayed.
+    try {
+      const staged = JSON.parse(localStorage.getItem("fm-demo-imported-products") || "[]");
+      if (Array.isArray(staged)) {
+        allProducts = mergeUnique(allProducts, staged.filter(product => String(product.Active || "draft").toLowerCase() === "active"));
+      }
+    } catch (storageError) {
+      console.warn("[THE FOUNDERS MARKET] Local demo imports could not be loaded.", storageError);
+    }
     allProducts = mergeUnique([], allProducts);
     renderCategories();
     renderCart();
@@ -1372,7 +1382,7 @@ async function loadProducts() {
     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const pageSize = 500;
     const { data: firstPage, error: firstError, count: totalCount } = await client
-      .from("products").select("*", { count: "exact" }).eq("Active", "active")
+      .from("products").select("Founders Sample Products,Founders store,Founders sample products,category_id,The Founders sample products,Fashion,price_ugx,stock_quantity,image_url,Active,created_at,Electronics,description,fulfillment_type,property_type,listing_type,property_location,land_size,land_size_unit,bedrooms,bathrooms,property_tenure,furnished,parking_spaces,property_price_ugx,property_contact,property_description,property_status,property_rent_period,property_year_built,property_images,original_price_ugx,original_property_price_ugx", { count: "exact" }).eq("Active", "active")
       .order("created_at", { ascending: false })
       .order("Founders Sample Products", { ascending: true })
       .range(0, pageSize - 1);
@@ -1408,7 +1418,7 @@ async function loadProducts() {
     for (let from = pageSize; from < total; from += pageSize) {
       const to = Math.min(from + pageSize - 1, total - 1);
       const { data, error } = await client
-        .from("products").select("*").eq("Active", "active")
+        .from("products").select("Founders Sample Products,Founders store,Founders sample products,category_id,The Founders sample products,Fashion,price_ugx,stock_quantity,image_url,Active,created_at,Electronics,description,fulfillment_type,property_type,listing_type,property_location,land_size,land_size_unit,bedrooms,bathrooms,property_tenure,furnished,parking_spaces,property_price_ugx,property_contact,property_description,property_status,property_rent_period,property_year_built,property_images,original_price_ugx,original_property_price_ugx").eq("Active", "active")
         .order("created_at", { ascending: false })
         .order("Founders Sample Products", { ascending: true })
         .range(from, to);
@@ -1510,136 +1520,157 @@ searchInput?.addEventListener("input", renderProducts);
 sortSelect?.addEventListener("change", renderProducts);
 
 // ------------------------------------------------------
-// WHATSAPP CHECKOUT + SUPABASE ORDER SAVING
+// CHECKOUT + SUPABASE ORDER SAVING + LOCAL ADMIN DEMO COPY
 // ------------------------------------------------------
+
+function fmNextLocalOrderNumber() {
+  let next = Number(localStorage.getItem("fm-order-seq") || "1001");
+  if (!Number.isFinite(next) || next < 1001) next = 1001;
+  localStorage.setItem("fm-order-seq", String(next + 1));
+  return "FM-" + String(next).padStart(4, "0");
+}
 
 checkoutButton?.addEventListener("click", async () => {
   try {
     const nameInput = document.getElementById("customerName");
     const phoneInput = document.getElementById("customerPhone");
     const locationInput = document.getElementById("customerLocation");
-
     const name = nameInput?.value.trim() || "";
     const phone = phoneInput?.value.trim() || "";
-    const location = locationInput?.value.trim() || "";
+    const address = locationInput?.value.trim() || "";
 
-    if (!name || !phone || !location) {
+    if (!name || !phone || !address) {
       alert("Please enter your name, phone number and delivery location.");
       return;
     }
-
-    if (cart.length === 0) {
+    if (!cart.length) {
       alert("Your shopping bag is empty.");
       return;
     }
-
-    const orderItems = cart.map(item =>
-      `${item["Fashion"]} x ${item.quantity} - ${formatUGX(
-        Number(item.price_ugx) * Number(item.quantity)
-      )}`
-    ).join("\n");
-
-    const total = cart.reduce(
-      (sum, item) =>
-        sum + Number(item.price_ugx || 0) * Number(item.quantity || 0),
-      0
-    );
-
-    let customerSession = null;
-
-    if (window.supabase?.createClient) {
-      const authClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-      );
-
-      const { data: sessionData } = await authClient.auth.getSession();
-
-      customerSession = sessionData?.session || null;
+    if (cart.some(item => !Number.isSafeInteger(Number(item.quantity)) || Number(item.quantity) < 1)) {
+      alert("Please check the quantities in your shopping bag.");
+      return;
     }
 
-    const deliveryFee = 3000;
+    checkoutButton.disabled = true;
+    checkoutButton.textContent = "Submitting order…";
 
-const orderData = {
-  currency: "UGX",
-  subtotal_ugx: total,
-  delivery_fee_ugx: deliveryFee,
-  total_ugx: total + deliveryFee,
-delivery_name: name,
-delivery_phone: phone,
-delivery_address: location,
-customer_id: customerSession
-  ? customerSession.user.id
-  : null,
-      items: cart.map(item => ({
-        product_id: String((item["Founders Sample Products"] ?? item.id)).startsWith("AD-") ? null : (item["Founders Sample Products"] ?? item.id),
-        name: item["Fashion"],
-        quantity: item.quantity,
-        unit_price_ugx: Number(item.price_ugx)
-      }))
+    const subtotal = cart.reduce((sum, item) =>
+      sum + Number(item.price_ugx || 0) * Number(item.quantity || 0), 0);
+    const deliveryFee = 3000;
+    const customerItems = cart.map(item => ({
+      product_id: String(item["Founders Sample Products"] ?? item.id).startsWith("AD-")
+        ? null : (item["Founders Sample Products"] ?? item.id),
+      name: item["Fashion"] || "Product",
+      quantity: Number(item.quantity),
+      unit_price_ugx: Number(item.price_ugx || 0),
+      // Kept only in the same-device demo order copy; never included in public product data.
+      supplier: item.supplier || "",
+      supplierUrl: item.supplierUrl || "",
+      costPrice: Number(item.costPrice || 0),
+      sourceId: item.sourceId || ""
+    }));
+    const localOrder = {
+      order_number: fmNextLocalOrderNumber(),
+      created_at: new Date().toISOString(),
+      delivery_name: name,
+      delivery_phone: phone,
+      delivery_address: address,
+      items: customerItems,
+      subtotal_ugx: subtotal,
+      delivery_fee_ugx: deliveryFee,
+      total_ugx: subtotal + deliveryFee,
+      payment_provider: "Cash on Delivery",
+      status: "New",
+      storage: "local"
     };
 
-    const orderResponse = await fetch(
-      `${SUPABASE_URL}/rest/v1/orders`,
-      {
+    let savedOrder = null;
+    try {
+      const authClient = window.supabase?.createClient
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+      let customerSession = null;
+      if (authClient) {
+        const { data: sessionData } = await authClient.auth.getSession();
+        customerSession = sessionData?.session || null;
+      }
+
+      const databaseOrder = {
+        currency: "UGX",
+        subtotal_ugx: subtotal,
+        delivery_fee_ugx: deliveryFee,
+        total_ugx: subtotal + deliveryFee,
+        delivery_name: name,
+        delivery_phone: phone,
+        delivery_address: address,
+        customer_id: customerSession ? customerSession.user.id : null,
+        payment_provider: "Cash on Delivery",
+        items: customerItems.map(item => ({
+          product_id: item.product_id,
+          name: item.name,
+          quantity: item.quantity,
+          unit_price_ugx: item.unit_price_ugx
+        }))
+      };
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
         method: "POST",
         headers: {
           apikey: SUPABASE_KEY,
-
-          ...(customerSession
-            ? {
-                Authorization:
-                  `Bearer ${customerSession.access_token}`
-              }
-            : {}),
-
+          ...(customerSession ? { Authorization: `Bearer ${customerSession.access_token}` } : {}),
           "Content-Type": "application/json",
-          Prefer: "return=minimal"
+          Prefer: "return=representation"
         },
-        body: JSON.stringify(orderData)
-      }
-    );
-
-    if (!orderResponse.ok) {
-      const errorText = await orderResponse.text();
-
-      alert("Order could not be saved: " + errorText);
-      return;
+        body: JSON.stringify(databaseOrder)
+      });
+      if (!response.ok) throw new Error(await response.text());
+      const rows = await response.json();
+      const row = Array.isArray(rows) ? rows[0] : rows;
+      savedOrder = { ...localOrder, ...(row || {}), order_number: row?.order_number || localOrder.order_number, storage: "database+local" };
+    } catch (databaseError) {
+      console.warn("[THE FOUNDERS MARKET] Database order insert unavailable; saving this demo order in this browser.", databaseError);
+      savedOrder = localOrder;
     }
-const confirmation = document.getElementById("orderConfirmation");
 
-if (confirmation) {
-  confirmation.classList.remove("hidden");
-  confirmation.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-}
+    const orders = JSON.parse(localStorage.getItem("fm-admin-orders") || "[]");
+    orders.unshift(savedOrder);
+    localStorage.setItem("fm-admin-orders", JSON.stringify(orders));
 
-checkoutButton.textContent = "Order Placed Successfully!";
+    const confirmation = document.getElementById("orderConfirmation");
+    if (confirmation) {
+      confirmation.classList.remove("hidden");
+      const heading = confirmation.querySelector("h3");
+      if (heading) heading.textContent = "Order " + savedOrder.order_number + " placed successfully!";
+      const detail = document.createElement("p");
+      detail.textContent = "Order number: " + savedOrder.order_number;
+      confirmation.querySelector("p")?.after(detail);
+      confirmation.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    checkoutButton.textContent = "Order Placed Successfully!";
+    const itemSummary = customerItems.map(item =>
+      `${item.name} x ${item.quantity} - ${formatUGX(item.unit_price_ugx * item.quantity)}`
+    ).join("\n");
     const message =
-      `NEW FOUNDERS MARKET ORDER\n\n` +
-      `Customer: ${name}\n` +
-      `Phone: ${phone}\n` +
-      `Delivery location: ${location}\n\n` +
-      `${orderItems}\n\n` +
-      `Subtotal: ${formatUGX(total)}\n` +
-`Delivery fee: ${formatUGX(deliveryFee)}\n` +
-`TOTAL: ${formatUGX(total + deliveryFee)}`;
+      `NEW FOUNDERS MARKET ORDER ${savedOrder.order_number}\n\nCustomer: ${name}\nPhone: ${phone}\nDelivery location: ${address}\n\n${itemSummary}\n\nSubtotal: ${formatUGX(subtotal)}\nDelivery fee: ${formatUGX(deliveryFee)}\nTOTAL: ${formatUGX(subtotal + deliveryFee)}`;
+    window.open("https://wa.me/256774189070?text=" + encodeURIComponent(message), "_blank");
 
-    window.open(
-      "https://wa.me/256774189070?text=" +
-      encodeURIComponent(message),
-      "_blank"
-    );
-
+    cart = [];
+    saveCart();
+    renderCart();
+    if (nameInput) nameInput.value = "";
+    if (phoneInput) phoneInput.value = "";
+    if (locationInput) locationInput.value = "";
   } catch (error) {
     console.error("Checkout error:", error);
     alert("Checkout could not be completed: " + error.message);
+  } finally {
+    if (checkoutButton && checkoutButton.textContent !== "Order Placed Successfully!") {
+      checkoutButton.disabled = false;
+      checkoutButton.textContent = "Place Order";
+    }
   }
 });
 
-// ------------------------------------------------------
 // INITIALIZE MARKETPLACE
 // ------------------------------------------------------
 
