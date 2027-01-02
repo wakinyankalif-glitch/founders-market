@@ -458,38 +458,85 @@ function showShelves() {
   const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.categoryId,row.items)+renderSquareAdRow(["fashion","grocery","tvs","phones","home","beauty"][index])).join("");
   shelvesEl.innerHTML = shelfMarkup;
 
-  // Square advertisement rows glide left and right; pause for customer interaction.
+  // Square ads only: duplicated track gives a seamless, constant-speed loop.
   shelvesEl.querySelectorAll(".fm-square-ad-row").forEach((track, rowIndex) => {
     if (track.dataset.autoMoveReady === "true") return;
     track.dataset.autoMoveReady = "true";
+
+    const originals = Array.from(track.querySelectorAll(":scope > .fm-square-ad"));
+    if (originals.length < 2) return;
+    const cloneSet = originals.map(tile => {
+      const clone = tile.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.setAttribute("tabindex", "-1");
+      clone.querySelectorAll("a,button,[tabindex]").forEach(el => el.setAttribute("tabindex", "-1"));
+      return clone;
+    });
+    cloneSet.forEach(clone => track.appendChild(clone));
+
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let direction = rowIndex % 2 === 0 ? 1 : -1;
+
+    // First row travels left; second right; repeat for subsequent rows.
+    const direction = rowIndex % 2 === 0 ? 1 : -1;
     let pausedUntil = 0;
-    let lastTime = 0;
-    const pause = () => { pausedUntil = performance.now() + 2200; };
-    track.addEventListener("pointerdown", pause, {passive:true});
-    track.addEventListener("touchstart", pause, {passive:true});
-    track.addEventListener("wheel", pause, {passive:true});
-    track.addEventListener("pointerup", pause, {passive:true});
-    track.addEventListener("touchend", pause, {passive:true});
-    const move = now => {
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let moved = false;
+    let suppressClick = false;
+    let frameId = 0;
+    let loopWidth = 0;
+
+    const measureLoop = () => {
+      const firstClone = track.children[originals.length];
+      if (!firstClone) return;
+      loopWidth = firstClone.offsetLeft - track.children[0].offsetLeft;
+      if (direction < 0 && track.scrollLeft < loopWidth) track.scrollLeft = loopWidth;
+    };
+    measureLoop();
+    window.addEventListener("resize", measureLoop, {passive:true});
+
+    const pauseFor = ms => { pausedUntil = performance.now() + ms; };
+    track.addEventListener("pointerdown", event => {
+      pointerStartX = event.clientX;
+      pointerStartY = event.clientY;
+      moved = false;
+      pauseFor(2000);
+    }, {passive:true});
+    track.addEventListener("pointermove", event => {
+      if (Math.hypot(event.clientX - pointerStartX, event.clientY - pointerStartY) > 10) moved = true;
+    }, {passive:true});
+    const releasePointer = () => {
+      pauseFor(2000);
+      if (moved) {
+        suppressClick = true;
+        window.setTimeout(() => { suppressClick = false; }, 450);
+      }
+    };
+    track.addEventListener("pointerup", releasePointer, {passive:true});
+    track.addEventListener("pointercancel", releasePointer, {passive:true});
+    track.addEventListener("mouseenter", () => pauseFor(2000));
+    track.addEventListener("mouseleave", () => pauseFor(2000));
+    track.addEventListener("wheel", () => pauseFor(2000), {passive:true});
+    track.addEventListener("click", event => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      suppressClick = false;
+    }, true);
+
+    const move = () => {
       if (!track.isConnected) return;
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      if (maxScroll > 2 && now > pausedUntil) {
-        const elapsed = lastTime ? Math.min(now - lastTime, 40) : 16;
-        track.scrollLeft += direction * elapsed * 0.018;
-        if (track.scrollLeft >= maxScroll) {
-          track.scrollLeft = maxScroll;
-          direction = -1;
-        } else if (track.scrollLeft <= 0) {
-          track.scrollLeft = 0;
-          direction = 1;
+      if (loopWidth > 0 && performance.now() >= pausedUntil) {
+        track.scrollLeft += direction * 0.5;
+        if (direction > 0 && track.scrollLeft >= loopWidth) {
+          track.scrollLeft -= loopWidth;
+        } else if (direction < 0 && track.scrollLeft <= 0) {
+          track.scrollLeft += loopWidth;
         }
       }
-      lastTime = now;
-      requestAnimationFrame(move);
+      frameId = requestAnimationFrame(move);
     };
-    requestAnimationFrame(move);
+    frameId = requestAnimationFrame(move);
   });
   if (!shelvesEl.dataset.squareAdClickReady) {
     shelvesEl.addEventListener("click", event => {
@@ -500,7 +547,6 @@ function showShelves() {
     });
     shelvesEl.dataset.squareAdClickReady = "true";
   }
-
 
 
   // Auto-move the compact advert tiles continuously; pause while customers touch, drag or scroll.
