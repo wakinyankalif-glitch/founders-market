@@ -726,65 +726,47 @@ const previews = [...previewProducts, ...previewProducts];
 
 
 
-// Fill Flash Deals if empty - V2
+// Fill Flash Deals if empty - V3
 setTimeout(() => {
   const flash = document.getElementById('flashDeals');
   if (!flash || flash.querySelector('.product-card')) return;
 
-  let cards = [...document.querySelectorAll('#productShelves .product-card')];
-
-  // Filter out cheap / category cards.
-  cards = cards.filter(card => {
-    const text = card.innerText || '';
-    const match = text.match(/UGX\\s*([\\d,]+)/i);
-    const price = match ? parseInt(match[1].replace(/,/g, ''), 10) : 0;
-    return price > 50000 && !text.includes('Electronics & Gadgets');
+  let cards = [...document.querySelectorAll('#productShelves .product-card')].filter(card => {
+    const m = card.innerText.match(/UGX\s*([\d,]+)/);
+    const price = m ? parseInt(m[1].replace(/,/g,'')) : 0;
+    return price > 50000;
   });
 
-  if (!cards.length) return;
-  flash.innerHTML = '';
-  flash.classList.add('product-grid');
-
-  const discounts = [20, 15, 25, 10];
-  cards.slice(0, 4).forEach((card, i) => {
+  flash.innerHTML=''; flash.classList.add('product-grid');
+  [20,15,25,10].forEach((d,i)=>{
+    const card = cards[i]; if(!card) return;
     const clone = card.cloneNode(true);
-    const d = discounts[i];
+    clone.style.position='relative';
 
-    // Replace any existing sale badge so badges do not stack.
-    clone.querySelectorAll('.fm-discount-badge').forEach(el => el.remove());
-    const badge = document.createElement('span');
-    badge.className = 'fm-discount-badge';
-    badge.textContent = `-${d}%`;
-    badge.style.cssText = 'position:absolute;top:8px;left:8px;background:#f68b1e;color:#fff;font-size:11px;font-weight:700;padding:3px 6px;border-radius:4px;z-index:3';
-    clone.style.position = 'relative';
-    const image = clone.querySelector('.product-image');
-    (image || clone).appendChild(badge);
+    // Fix blank image
+    const oImg = card.querySelector('img'), cImg = clone.querySelector('img');
+    if(oImg && cImg){ cImg.src = oImg.currentSrc || oImg.src; cImg.removeAttribute('loading'); }
 
-    // Add the crossed-out original price after the displayed sale price.
-    clone.querySelectorAll('.fm-flash-old-price').forEach(el => el.remove());
-    const priceMatch = (clone.innerText || '').match(/UGX\\s*([\\d,]+)/i);
-    const priceEl = clone.querySelector('.product-info strong, .price, .product-price, strong');
-    if (priceMatch && priceEl) {
-      const salePrice = parseInt(priceMatch[1].replace(/,/g, ''), 10);
-      const oldPrice = Math.round(salePrice / (1 - d / 100) / 1000) * 1000;
-      const oldEl = document.createElement('div');
-      oldEl.className = 'fm-flash-old-price';
-      oldEl.textContent = 'UGX ' + oldPrice.toLocaleString('en-US');
-      oldEl.style.cssText = 'color:#999;text-decoration:line-through;font-size:12px;margin:2px 0 4px';
-      priceEl.after(oldEl);
+    const badge=document.createElement('span');
+    badge.textContent=\`-\${d}%\`;
+    badge.style.cssText='position:absolute;top:8px;left:8px;background:#f68b1e;color:#fff;font-size:11px;font-weight:700;padding:3px 6px;border-radius:4px;z-index:2';
+    clone.appendChild(badge);
+
+    // Old price under orange price
+    const m = clone.innerText.match(/UGX\s*([\d,]+)/);
+    if(m){
+      const price=parseInt(m[1].replace(/,/g,''));
+      const old=Math.round(price/(1-d/100)/1000)*1000;
+      const els=[...clone.querySelectorAll('*')].filter(e=>e.children.length===0 && e.textContent.includes('UGX'));
+      if(els[0]){
+        const oldEl=document.createElement('div');
+        oldEl.textContent='UGX '+old.toLocaleString();
+        oldEl.style.cssText='color:#999;text-decoration:line-through;font-size:12px';
+        els[0].after(oldEl);
+      }
     }
-
-    // Forward the cloned Add to Cart button to the original button.
-    const cloneBtn = clone.querySelector('.add-to-cart') || clone.querySelector('button:last-of-type');
-    const originalBtn = card.querySelector('.add-to-cart') || card.querySelector('button:last-of-type');
-    if (cloneBtn && originalBtn) {
-      cloneBtn.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        originalBtn.click();
-      });
-    }
-
+    const cb=clone.querySelector('button:last-of-type'), ob=card.querySelector('button:last-of-type');
+    if(cb&&ob) cb.onclick=()=>ob.click();
     flash.appendChild(clone);
   });
-}, 800);
+},800);
