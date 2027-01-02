@@ -1962,3 +1962,96 @@ body {
   font-size: 12px;
   margin-top: 4px;
 }
+
+
+/* Phase 2 — Jumia-style Flash Sales header and countdown */
+.fm-flash-section {
+  margin: 18px 0 22px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.fm-flash-header {
+  min-height: 66px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+  background: linear-gradient(110deg, #f47700, #ff9b00);
+}
+.fm-flash-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.fm-flash-title h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+}
+.fm-flash-countdown {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+}
+.fm-flash-countdown-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+.fm-flash-countdown strong {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #202020;
+  color: #fff;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+.fm-flash-see-all {
+  flex: 0 0 auto;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.fm-flash-see-all:hover {
+  text-decoration: underline;
+}
+.fm-flash-deals {
+  min-height: 54px;
+  padding: 12px 14px;
+}
+.fm-flash-empty {
+  margin: 4px 0;
+  color: #777;
+  font-size: 13px;
+}
+@media (max-width: 480px) {
+  .fm-flash-header {
+    padding: 10px;
+    gap: 8px;
+  }
+  .fm-flash-title {
+    gap: 7px;
+  }
+  .fm-flash-title h2 {
+    font-size: 16px;
+  }
+  .fm-flash-countdown-label {
+    font-size: 11px;
+  }
+  .fm-flash-countdown strong {
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+  .fm-flash-see-all {
+    font-size: 12px;
+  }
+}
