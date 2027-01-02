@@ -361,6 +361,19 @@ marketplaceStyle.textContent = `
       font-size:21px;
     }
   }
+#productDetailsViewer{display:none;position:fixed;inset:0;z-index:99990;background:#fff;padding:0;overflow-y:auto;align-items:stretch;justify-content:flex-start}
+#productDetailsViewer .fm-details-card{width:100%;max-width:none;max-height:none;min-height:100%;margin:0;border-radius:0;overflow:visible;box-shadow:none;display:block}
+#productDetailsContent{display:block}#closeProductDetails{display:none}.fm-product-page{min-height:100vh;background:#fff;padding-bottom:78px}
+.fm-detail-topbar{position:sticky;top:0;z-index:12;height:56px;display:grid;grid-template-columns:1fr auto 1fr 36px;align-items:center;gap:5px;padding:0 9px;background:#020617;color:#fff}
+.fm-detail-topbar button{border:0;background:transparent;color:#fff;font-weight:700}.fm-detail-logo{width:135px;max-width:34vw}.fm-detail-logo img{width:100%;height:40px;object-fit:contain}.fm-detail-bag{justify-self:end;white-space:nowrap}.fm-detail-bag b{background:#F68B1E;border-radius:20px;padding:3px 6px}
+.fm-product-main-image{width:100%;aspect-ratio:1/1;max-height:520px;display:grid;place-items:center;background:#fff;overflow:hidden}.fm-product-main-image img{width:100%;height:100%;max-height:none;object-fit:contain}
+.fm-product-info{padding:14px 16px}.fm-product-brand{color:#F68B1E;font-size:12px;font-weight:800}.fm-product-title{font-size:20px!important;line-height:1.3}.fm-product-price{font-size:24px!important;font-weight:900}.fm-product-stock{color:#15803d;font-weight:800}.fm-product-stock.is-request{color:#dc2626}
+.fm-detail-quantity{display:flex;align-items:center;gap:10px;padding:12px 0;border-block:1px solid #eee;margin:12px 0}.fm-detail-quantity button{width:32px;height:32px;border:1px solid #ddd;background:#f8fafc}.fm-detail-quantity output{padding:0 8px}.fm-detail-quantity strong{margin-left:auto}
+.fm-product-delivery{padding:12px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;font-size:12px}.fm-product-delivery label{display:block;margin:8px 0 4px}.fm-product-delivery select{width:100%;height:38px;border:1px solid #ddd;border-radius:7px;background:#fff}
+.fm-product-actions{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee;box-shadow:0 -4px 16px #0001}.fm-product-actions button{height:46px!important;margin:0!important;border:0!important;border-radius:8px!important;font-size:14px!important;font-weight:800!important}.fm-product-buy{background:#111!important;color:#fff!important}.fm-product-cart{background:#F68B1E!important;color:#fff!important}
+.fm-related-products{padding:14px 0;border-top:8px solid #f3f4f6}.fm-related-grid{display:flex!important;overflow-x:auto;gap:9px;padding:0 14px 12px;scroll-snap-type:x mandatory}.fm-related-card{flex:0 0 142px;scroll-snap-align:start}
+@media(min-width:760px){.fm-product-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px}.fm-product-gallery{position:sticky;top:65px;align-self:start}.fm-product-info{padding:0}}
+
 `;
 
 
@@ -428,7 +441,7 @@ const detailsContent = document.getElementById("productDetailsContent");
 
 function openProductDetails(productId) {
   const product = allProducts.find(
-    p => String(p["Founders Sample Products"]) === String(productId)
+    p => String(p.id) === String(productId)
   );
   if (!product) return;
 
@@ -458,7 +471,7 @@ function openProductDetails(productId) {
   // Show different products from the same category for every product page.
   // This applies across the entire marketplace, without filtering by brand.
   const sameCategoryProducts = allProducts.filter(p =>
-    String(p["Founders Sample Products"]) !== String(productId) &&
+    String(p.id) !== String(productId) &&
     String(p.Active || "").toLowerCase() === "active" &&
     String(p.category_id) === String(product.category_id) &&
     p.image_url
@@ -477,6 +490,7 @@ function openProductDetails(productId) {
 
   detailsContent.innerHTML = `
     <div class="fm-product-page">
+      <header class="fm-detail-topbar"><button type="button" id="fmProductBack">← Back</button><a href="./" class="fm-detail-logo"><img src="assets/logo.svg" alt="THE FOUNDERS MARKET"></a><button type="button" id="fmDetailBag">🛍 Bag <b id="fmDetailBagCount">0</b></button><button type="button" id="fmDetailShare" aria-label="Share product">↗</button></header>
       <div class="fm-product-breadcrumb">Home <span>›</span> ${escapeHTML(category?.name || "Shop")} <span>›</span> ${escapeHTML(name)}</div>
       <div class="fm-product-layout">
         <div class="fm-product-gallery">
@@ -500,7 +514,7 @@ function openProductDetails(productId) {
           <div class="fm-product-stock ${stockQty > 0 ? "" : "is-request"}">${escapeHTML(stockText)}</div>
           <div class="fm-product-actions">
             <button type="button" class="fm-product-buy add-to-cart-btn" id="fmProductBuy">${supplierOrder ? "Request a Quote" : `${FM_CART_ICON}<span>Add to Cart</span>`}</button>
-            <button type="button" class="fm-product-cart" id="fmProductAdd">${supplierOrder ? "Contact Seller" : "Order Now"}</button>
+            <button type="button" class="fm-product-cart" id="fmProductAdd">${supplierOrder ? "Contact Seller" : "Buy Now"}</button>
           </div>
           <div class="fm-product-delivery">
             <h3>Delivery & order information</h3>
@@ -518,7 +532,7 @@ function openProductDetails(productId) {
         <h3>${escapeHTML(relatedHeading)}</h3>
         <div class="fm-product-related">
           ${relatedProducts.map(item => {
-            const itemId = escapeHTML(item["Founders Sample Products"]);
+            const itemId = escapeHTML((item.id ?? item["Founders Sample Products"]));
             const itemName = escapeHTML(item["Fashion"] || "Product");
             const itemSupplier = item.fulfillment_type === "supplier_order";
             return `
@@ -538,23 +552,18 @@ function openProductDetails(productId) {
   `;
 
   detailsViewer.style.display = "block";
-
+  detailsViewer.setAttribute("aria-hidden","false"); document.body.classList.add("fm-product-page-open");
+  if(new URLSearchParams(location.search).get("product")!==String(productId)){if(!new URLSearchParams(location.search).get("product"))window.fmProductScrollY=window.scrollY;history.pushState({fmProduct:String(productId)},"","?product="+encodeURIComponent(productId));}
+  const bc=document.getElementById("fmDetailBagCount");if(bc)bc.textContent=cart.reduce((n,x)=>n+Number(x.quantity||0),0);
+  document.getElementById("fmProductBack")?.addEventListener("click",closeProductDetails);document.getElementById("fmDetailBag")?.addEventListener("click",()=>cartPanel?.classList.remove("hidden"));
+  document.getElementById("fmDetailShare")?.addEventListener("click",async()=>{try{if(navigator.share)await navigator.share({title:name,text:name,url:location.href});else await navigator.clipboard.writeText(location.href);}catch(e){}});
+  let detailQuantity=1; const qty=document.createElement("div");qty.className="fm-detail-quantity";qty.innerHTML='<b>Quantity</b><button type="button" data-q="-1">−</button><output>1</output><button type="button" data-q="1">＋</button><strong>'+formatUGX(product.price_ugx)+'</strong>';detailsContent.querySelector(".fm-product-stock")?.after(qty);qty.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{detailQuantity=Math.max(1,Math.min(99,detailQuantity+Number(b.dataset.q)));qty.querySelector("output").textContent=detailQuantity;qty.querySelector("strong").textContent=formatUGX(Number(product.price_ugx||0)*detailQuantity);}));
   const addProductToBag = () => {
     if (supplierOrder) { requestSupplierQuote(productId); return; }
-    window.fmSetAddedButton?.(document.getElementById("fmProductBuy"), productId, "Add to Cart");
+    addToCart(productId,false,detailQuantity); renderCart(); const t=document.getElementById("toast");if(t){t.textContent="Added to cart";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1500);}
   };
   document.getElementById("fmProductBuy")?.addEventListener("click", addProductToBag);
-  document.getElementById("fmProductAdd")?.addEventListener("click", () => {
-    closeProductDetails();
-    if (supplierOrder) {
-      requestSupplierQuote(productId);
-    } else {
-      const message = "Hello THE FOUNDERS MARKET, I would like to order: " +
-        name + " — " + formatUGX(product.price_ugx) +
-        ". Please confirm availability, delivery fee and payment arrangements.";
-      window.open("https://wa.me/256774189070?text=" + encodeURIComponent(message), "_blank");
-    }
-  });
+  document.getElementById("fmProductAdd")?.addEventListener("click",()=>{if(supplierOrder){requestSupplierQuote(productId);return;}addToCart(productId,false,detailQuantity);renderCart();closeProductDetails();cartPanel?.classList.remove("hidden");setTimeout(()=>document.getElementById("checkoutButton")?.scrollIntoView({behavior:"smooth",block:"center"}),100);});
 
   const heroImage = document.getElementById("fmProductHeroImage");
   if (heroImage) {
@@ -592,8 +601,10 @@ detailsContent.addEventListener("click", event => {
   }
 });
 function closeProductDetails() {
-  detailsViewer.style.display = "none";
+  const q=new URLSearchParams(location.search).get("product");if(q){history.back();return;}
+  detailsViewer.style.display="none";detailsViewer.setAttribute("aria-hidden","true");document.body.classList.remove("fm-product-page-open");document.title="THE FOUNDERS MARKET | Shop Africa";window.scrollTo({top:window.fmProductScrollY||0,behavior:"instant"});
 }
+window.addEventListener("popstate",()=>{const id=new URLSearchParams(location.search).get("product");if(id)openProductDetails(id);else if(detailsViewer.style.display!=="none"){detailsViewer.style.display="none";detailsViewer.setAttribute("aria-hidden","true");document.body.classList.remove("fm-product-page-open");document.title="THE FOUNDERS MARKET | Shop Africa";window.scrollTo({top:window.fmProductScrollY||0,behavior:"instant"});}});
  
 // ------------------------------------------------------
 // JUMIA-STYLE QUICK VIEW BOTTOM SHEET
@@ -614,7 +625,7 @@ function closeProductQuickView() {
 
 function openProductQuickView(productId) {
   const product = allProducts.find(item =>
-    String(item["Founders Sample Products"]) === String(productId)
+    String((item.id ?? item["Founders Sample Products"])) === String(productId)
   );
   if (!product) return;
 
@@ -675,12 +686,12 @@ function openProductQuickView(productId) {
       return;
     }
     const existingItem = cart.find(item =>
-      String(item["Founders Sample Products"]) === String(productId)
+      String((item.id ?? item["Founders Sample Products"])) === String(productId)
     );
     const previousQuantity = Number(existingItem?.quantity || 0);
     addToCart(productId, false);
     const cartItem = cart.find(item =>
-      String(item["Founders Sample Products"]) === String(productId)
+      String((item.id ?? item["Founders Sample Products"])) === String(productId)
     );
     if (cartItem) cartItem.quantity = previousQuantity + quantity;
     saveCart();
@@ -740,7 +751,7 @@ try {
   cart = Array.isArray(savedCart)
     ? savedCart.filter(item =>
         item &&
-        item["Founders Sample Products"] != null &&
+        (item.id ?? item["Founders Sample Products"]) != null &&
         Number(item.quantity) > 0
       )
     : [];
@@ -831,7 +842,7 @@ function renderProducts() {
 
   grid.innerHTML = filtered.map(product => {
     const supplierOrder = product.fulfillment_type === "supplier_order";
-    const id = escapeHTML(product["Founders Sample Products"]);
+    const id = escapeHTML(product.id);
     const name = escapeHTML(product["Fashion"] || "Product");
     const image = escapeHTML(product.image_url || "");
     const originalPrice = Number(product.original_price_ugx || 0);
@@ -943,7 +954,7 @@ grid?.addEventListener("keydown", event => {
 
 function requestSupplierQuote(productId) {
   const product = allProducts.find(
-    p => String(p["Founders Sample Products"]) === String(productId)
+    p => String(p.id) === String(productId)
   );
 
   if (!product) {
@@ -982,7 +993,7 @@ function saveCart() {
 window.fmAddCampaignProduct = function(product) {
   if (!product || !product.id || !Number.isFinite(Number(product.price)) || Number(product.price) <= 0) return;
   const productId = "AD-" + String(product.id);
-  const existing = cart.find(item => String(item["Founders Sample Products"]) === productId);
+  const existing = cart.find(item => String((item.id ?? item["Founders Sample Products"])) === productId);
   if (existing) {
     existing.quantity = Number(existing.quantity || 0) + 1;
   } else {
@@ -1002,21 +1013,21 @@ window.fmAddCampaignProduct = function(product) {
   cartPanel?.classList.remove("hidden");
 };
 
-function addToCart(productId, openCartPanel = true) {
+function addToCart(productId, openCartPanel = true, quantity = 1) {
   const product = allProducts.find(
-    item => String(item["Founders Sample Products"]) === String(productId)
+    item => String((item.id ?? item["Founders Sample Products"])) === String(productId)
   );
   
   if (!product) return;
 
   const existing = cart.find(
-    item => String(item["Founders Sample Products"]) === String(productId)
+    item => String((item.id ?? item["Founders Sample Products"])) === String(productId)
   );
 
   if (existing) {
-    existing.quantity++;
+    existing.quantity = Number(existing.quantity || 0) + Math.max(1, Number(quantity) || 1);
   } else {
-    cart.push({ ...product, quantity: 1 });
+    cart.push({ ...product, quantity: Math.max(1, Number(quantity) || 1) });
   }
 
   saveCart();
@@ -1028,7 +1039,7 @@ function addToCart(productId, openCartPanel = true) {
 // Shared homepage/grid quick-add action. Keep the customer on the product list.
 window.fmQuickAddProduct = function(productId) {
   const product = allProducts.find(
-    item => String(item["Founders Sample Products"]) === String(productId)
+    item => String((item.id ?? item["Founders Sample Products"])) === String(productId)
   );
   if (!product) return false;
   addToCart(productId, false);
@@ -1075,7 +1086,7 @@ function renderCart() {
   cartCount.textContent = totalItems;
 
   cartItems.innerHTML = cart.map(item => {
-    const id = escapeHTML(item["Founders Sample Products"]);
+    const id = escapeHTML((item.id ?? item["Founders Sample Products"]));
     const name = escapeHTML(item["Fashion"] || "Product");
     const image = escapeHTML(item.image_url || "");
     const description = escapeHTML(item.description || "Contact us for more product information.");
@@ -1119,7 +1130,7 @@ function renderCart() {
 
 function changeCartQuantity(productId, amount) {
   const item = cart.find(
-    product => String(product["Founders Sample Products"]) === String(productId)
+    product => String(product.id) === String(productId)
   );
 
   if (!item) return;
@@ -1139,7 +1150,7 @@ function changeCartQuantity(productId, amount) {
 
 function removeFromCart(productId) {
   cart = cart.filter(
-    item => String(item["Founders Sample Products"]) !== String(productId)
+    item => String((item.id ?? item["Founders Sample Products"])) !== String(productId)
   );
 
   saveCart();
@@ -1185,7 +1196,7 @@ async function loadProducts() {
   try {
     // Render a small first batch quickly. The remaining catalogue loads in the background.
     const pageSize = 40;
-    const endpoint = `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active&order=%22Founders%20Sample%20Products%22.asc`;
+    const endpoint = `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active&order=id.asc`;
     const firstController = new AbortController();
     const firstTimeout = setTimeout(() => firstController.abort(), 20000);
     let firstResponse;
@@ -1225,6 +1236,7 @@ async function loadProducts() {
       }));
       allProducts = [...firstPage, ...pages.flat()];
       renderProducts();
+      const directId=new URLSearchParams(location.search).get("product");if(directId)openProductDetails(directId);
       renderCart();
     } else if (totalCount === null && firstPage.length === pageSize) {
       let from = pageSize;
@@ -1241,6 +1253,7 @@ async function loadProducts() {
       }
       allProducts = [...firstPage, ...pages];
       renderProducts();
+      const directId=new URLSearchParams(location.search).get("product");if(directId)openProductDetails(directId);
       renderCart();
     }
     console.log("Loaded active products:", allProducts.length);
@@ -1337,7 +1350,7 @@ customer_id: customerSession
   ? customerSession.user.id
   : null,
       items: cart.map(item => ({
-        product_id: String(item["Founders Sample Products"]).startsWith("AD-") ? null : item["Founders Sample Products"],
+        product_id: String((item.id ?? item["Founders Sample Products"])).startsWith("AD-") ? null : (item.id ?? item["Founders Sample Products"]),
         name: item["Fashion"],
         quantity: item.quantity,
         unit_price_ugx: Number(item.price_ugx)
