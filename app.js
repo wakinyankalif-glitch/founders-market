@@ -1276,81 +1276,149 @@ closeCart?.addEventListener("click", () => {
 // ------------------------------------------------------
 
 async function loadProducts() {
-  if (!grid) { console.error("Product grid not found."); return; }
-  // Always start/reload on the full catalogue, not a stale category/search.
+  if (!grid) { console.error("[THE FOUNDERS MARKET] Product grid element #productGrid is missing."); return; }
   activeCategory = "All";
   if (searchInput) searchInput.value = "";
   if (sortSelect) sortSelect.value = "featured";
   setProductLoading(true);
-  let firstBatchShown = false;
-  try {
-    // Fetch the complete active catalogue in moderate pages. The old loader
-    // launched 70+ requests at once for 2,800+ products; one failed request
-    // silently left only the first 40 products in memory.
-    if (!window.supabase?.createClient) throw new Error("Supabase client library did not load.");
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const pageSize = 500;
-    const { data: firstPage, error: firstError, count: totalCount } = await client
-      .from("products")
-      .select("*", { count: "exact" })
-      .eq("Active", "active")
-      .range(0, pageSize - 1);
-    if (firstError) throw firstError;
-    if (!Array.isArray(firstPage)) throw new Error("Supabase returned an unexpected products response.");
 
-    const total = Number.isFinite(totalCount) ? totalCount : firstPage.length;
-    const loadedProducts = [...firstPage];
-
-    // Sequential pages avoid request bursts and guarantee every range is
-    // appended before category filters are enabled against the full catalogue.
-    for (let from = pageSize; from < total; from += pageSize) {
-      const { data, error } = await client
-        .from("products")
-        .select("*")
-        .eq("Active", "active")
-        .range(from, Math.min(from + pageSize - 1, total - 1));
-      if (error) throw error;
-      if (!Array.isArray(data)) throw new Error("Supabase returned an invalid product page.");
-      loadedProducts.push(...data);
-    }
-
-    if (loadedProducts.length < total) {
-      throw new Error("Only " + loadedProducts.length + " of " + total + " active products loaded. Please retry.");
-    }
-
-    // Food rows are derived from the full active catalogue; they never replace it.
-    allProducts = loadedProducts;
+  const endpoint = SUPABASE_URL + "/rest/v1/products";
+  const productId = product => String(product?.["Founders Sample Products"] || product?.id || "").trim();
+  const mergeUnique = (existing, incoming) => {
+    const byId = new Map();
+    [...(existing || []), ...(incoming || [])].forEach(product => {
+      const id = productId(product);
+      if (id) byId.set(id, product);
+    });
+    return [...byId.values()];
+  };
+  const publishProducts = source => {
+    allProducts = mergeUnique([], allProducts);
     renderCategories();
     renderCart();
-    setProductLoading(false);
-    firstBatchShown = true;
-
     const countsByCategory = Object.fromEntries(categoryOptions.map(category => [
       category.name,
       category.id === "All" ? allProducts.length :
         allProducts.filter(product => String(product.category_id) === String(category.id)).length
     ]));
     console.info("[THE FOUNDERS MARKET] Product inventory", {
-      totalProducts: allProducts.length,
-      categoryCounts: countsByCategory,
-      foodProducts: countsByCategory.Food || 0
+      source, totalProducts: allProducts.length,
+      categoryCounts: countsByCategory, foodProducts: countsByCategory.Food || 0
     });
     window.dispatchEvent(new CustomEvent("fm:products-loaded", {
-      detail: { totalProducts: allProducts.length, categoryCounts: countsByCategory }
+      detail: { source, totalProducts: allProducts.length, categoryCounts: countsByCategory }
     }));
-    // Fallback for the base catalogue renderer if the shelves script has not initialized yet.
     renderProducts();
+  };
 
+  try {
+    if (!window.supabase?.createClient) {
+      throw new Error("Supabase JS client did not load. Check the CDN script and network/CSP settings.");
+    }
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const pageSize = 500;
+    const { data: firstPage, error: firstError, count: totalCount } = await client
+      .from("products").select("*", { count: "exact" }).eq("Active", "active")
+      .order("created_at", { ascending: false })
+      .order("Founders Sample Products", { ascending: true })
+      .range(0, pageSize - 1);
+
+    if (firstError) {
+      console.error("[THE FOUNDERS MARKET] Supabase products request failed", {
+        stage: "first page", endpoint, method: "GET",
+        status: firstError.status ?? firstError.statusCode ?? null,
+        code: firstError.code ?? null, message: firstError.message ?? String(firstError),
+        details: firstError.details ?? null, hint: firstError.hint ?? null
+      });
+      throw firstError;
+    }
+    if (!Array.isArray(firstPage)) throw new Error("Supabase returned a non-array response for the first products page.");
+
+    const total = Number.isFinite(totalCount) ? totalCount : firstPage.length;
+    // Publish the first real page immediately, before requesting later pages.
+    allProducts = mergeUnique([], firstPage);
+    publishProducts("Supabase first page");
+    setProductLoading(false);
+
+    for (let from = pageSize; from < total; from += pageSize) {
+      const to = Math.min(from + pageSize - 1, total - 1);
+      const { data, error } = await client
+        .from("products").select("*").eq("Active", "active")
+        .order("created_at", { ascending: false })
+        .order("Founders Sample Products", { ascending: true })
+        .range(from, to);
+
+      if (error) {
+        console.error("[THE FOUNDERS MARKET] Supabase products page failed", {
+          stage: "pagination", endpoint, method: "GET", range: from + "-" + to,
+          status: error.status ?? error.statusCode ?? null,
+          code: error.code ?? null, message: error.message ?? String(error),
+          details: error.details ?? null, hint: error.hint ?? null
+        });
+        throw error;
+      }
+      if (!Array.isArray(data)) throw new Error("Supabase returned a non-array response for range " + from + "-" + to + ".");
+      if (!data.length) {
+        console.warn("[THE FOUNDERS MARKET] Supabase returned an empty page before the reported total.", {
+          endpoint, range: from + "-" + to, reportedTotal: total, loadedSoFar: allProducts.length
+        });
+        break;
+      }
+      allProducts = mergeUnique(allProducts, data);
+    }
+
+    publishProducts("Supabase catalogue");
+    if (allProducts.length !== total) {
+      console.warn("[THE FOUNDERS MARKET] Catalogue is partially loaded.", {
+        reportedTotal: total, loadedUniqueProducts: allProducts.length
+      });
+    } else {
+      console.info("[THE FOUNDERS MARKET] Full active catalogue loaded successfully.", {
+        totalProducts: allProducts.length, endpoint
+      });
+    }
     const directId = new URLSearchParams(location.search).get("product");
     if (directId) openProductDetails(directId);
-    console.log("Loaded active products:", allProducts.length, "of", total);
   } catch (error) {
-    console.error("Product loading error:", error);
-    const detail = String(error?.message || error || "Unknown loading error");
-    grid.innerHTML = `<div class="fm-products-load-error"><p>Products could not be loaded completely.</p><small>${escapeHTML(detail)}</small><button type="button" id="fmRetryProducts">Try Again</button></div>`;
-    document.getElementById("fmRetryProducts")?.addEventListener("click", loadProducts);
+    const detail = {
+      endpoint, method: "GET",
+      status: error?.status ?? error?.statusCode ?? null,
+      code: error?.code ?? null,
+      message: String(error?.message || error || "Unknown loading error"),
+      details: error?.details ?? null, hint: error?.hint ?? null,
+      possibleNetworkOrCorsFailure: error instanceof TypeError
+    };
+    console.error("[THE FOUNDERS MARKET] Product loading failed; keeping any products already loaded.", detail);
+
+    if (!allProducts.length) {
+      try {
+        const backupUrl = new URL("./products-backup.json", document.baseURI).href;
+        const response = await fetch(backupUrl, { cache: "no-store" });
+        if (!response.ok) throw new Error("Local backup request failed: HTTP " + response.status + " " + response.statusText);
+        const backup = await response.json();
+        if (!Array.isArray(backup)) throw new Error("Local backup JSON is valid but is not a product array.");
+        allProducts = mergeUnique([], backup.map(product => ({ ...product, Active: product.Active || "active" })));
+        if (!allProducts.length) throw new Error("Local backup contains no valid products with unique IDs.");
+        console.warn("[THE FOUNDERS MARKET] Loaded local backup products because Supabase failed.", {
+          backupUrl, backupProducts: allProducts.length
+        });
+        publishProducts("Local backup");
+      } catch (backupError) {
+        console.error("[THE FOUNDERS MARKET] Local backup also failed.", {
+          message: String(backupError?.message || backupError), backupFile: "products-backup.json"
+        });
+      }
+    } else {
+      publishProducts("Supabase partial catalogue");
+    }
+
+    if (!allProducts.length) {
+      grid.innerHTML = '<div class="fm-products-load-error"><p>Products could not be loaded.</p><small>' +
+        escapeHTML(detail.message) + '</small><button type="button" id="fmRetryProducts">Try Again</button></div>';
+      document.getElementById("fmRetryProducts")?.addEventListener("click", loadProducts);
+    }
   } finally {
-    if (!firstBatchShown) setProductLoading(false);
+    setProductLoading(false);
   }
 }
 // ------------------------------------------------------
