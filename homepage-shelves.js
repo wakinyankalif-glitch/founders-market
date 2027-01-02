@@ -119,15 +119,10 @@
   };
   const sortPhoneHomepageProducts = items => sortHomepageProducts(items);
   function applyPromoFilter(key) {
-    // Food is a real Supabase category, not a title-keyword-only promotion.
-    // Filter by its exact category UUID so every active Food product is returned.
-    if (key === "food") {
-      activeCategory = foodCategoryId;
-      promoFilter = "";
-    } else {
-      promoFilter = key === "all" ? "" : key;
-      activeCategory = "All";
-    }
+    // Food filter is handled directly by showGrid using the verified Food UUID.
+    // Keep activeCategory neutral so category chips cannot apply a second filter.
+    promoFilter = key === "all" ? "" : key;
+    activeCategory = "All";
     if (searchEl) searchEl.value = "";
     renderCategories();
     renderHomepage();
@@ -786,7 +781,9 @@ function showShelves() {
       list = list.filter(p => String(p.category_id) === String(activeCategory));
     }
     if (promoFilter === "food") {
-      list = list.filter(p => String(p.category_id) === foodCategoryId && promoMatchers.food.test(String(p["Fashion"] || "")));
+      list = list.filter(p =>
+        String(p.category_id || "").trim().toLowerCase() === foodCategoryId.toLowerCase()
+      );
     }
     if (promoFilter && ["freshHome","phonesAudio","savings","top","beauty","fashion","laptops","laptopBags","laptopMouse","laptopChargers","laptopHeadphones"].includes(promoFilter)) {
       list = list.filter(p => isEligibleHomepageProduct(p,promoFilter));
