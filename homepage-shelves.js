@@ -43,9 +43,9 @@
     if (String(p.Active || "").toLowerCase() !== "active" || !p.image_url ||
         !String(p.image_url).trim() || !Number.isFinite(price) ||
         price < 10000 || price > 5000000 || !name || excludedHomepageTerms.test(name)) return false;
-    if (key === "freshHome") return String(p.category_id) === homeCategoryId && promoMatchers.freshHome.test(name) && !/boardroom|conference|executive|office|commercial/i.test(name);
+    if (key === "freshHome") return String(p.category_id) === homeCategoryId && promoMatchers.freshHome.test(name) && !/boardroom|conference|executive|office|commercial|bed frame|sofa|double-bowl stainless steel kitchen sink cabinet/i.test(name);
     if (key === "phonesAudio") return String(p.category_id) === electronicsCategoryId && promoMatchers.phonesAudio.test(name);
-    if (key === "savings") return String(p.category_id) === electronicsCategoryId && promoMatchers.savings.test(name);
+    if (key === "savings") return String(p.category_id) === electronicsCategoryId && promoMatchers.savings.test(name) && !promoMatchers.phones.test(name);
     if (key === "beauty") return String(p.category_id) === beautyCategoryId && /beauty|makeup|cosmetic|skincare|lotion|perfume|hair|skin care|cream|serum|shampoo/i.test(name);
     if (key === "fashion") return String(p.category_id) === fashionCategoryId && /shirt|dress|shoe|sneaker|jean|trouser|fashion|bag|clothing|handbag|heels|sandal/i.test(name);
     if (key === "top") return topSellingMatchers.some(rule => rule.test(name));
@@ -328,13 +328,22 @@ function showShelves() {
     return `<a class="fm-category-ad fm-category-ad-${ad.theme}" href="#productGrid" data-fm-ad-filter="${ad.key}" aria-label="${esc(ad.title)}. ${esc(ad.subtitle)}. ${esc(ad.action)}">
       <span class="fm-category-ad-copy"><strong>${esc(ad.title)}</strong><small>${esc(ad.subtitle)}</small><span class="fm-category-ad-action">${esc(ad.action)} <b>→</b></span></span>${image}</a>`;
   };
+  // Assign each catalogue product to the first matching homepage section only.
+  // Priority follows the visible section order; no product can repeat in a later row.
+  const usedHomepageProductIds = new Set();
+  const uniqueSectionItems = items => items.filter(product => {
+    const id = String(product["Founders Sample Products"] || "");
+    if (!id || usedHomepageProductIds.has(id)) return false;
+    usedHomepageProductIds.add(id);
+    return true;
+  });
   const rowData = [
-    {title:"Fresh Home Finds",subtitle:"New Year Essentials",key:"freshHome",items:homeProducts},
-    {title:"Upgrade Your Phone for Less",subtitle:"New Year Essentials",key:"phonesAudio",items:phoneAudioProducts},
-    {title:"Exclusive Savings – Limited Time Only",subtitle:"",key:"savings",items:savingsProducts},
-    {title:"Top Selling Items",subtitle:"Customer Favourites",key:"top",items:topSellingPicks},
-    {title:"Beauty & Personal Care",subtitle:"Glow for Less",key:"beauty",items:beautyProducts},
-    {title:"Fashion Deals",subtitle:"New Styles Daily",key:"fashion",items:fashionProducts}
+    {title:"Fresh Home Finds",subtitle:"New Year Essentials",key:"freshHome",items:uniqueSectionItems(homeProducts)},
+    {title:"Upgrade Your Phone for Less",subtitle:"New Year Essentials",key:"phonesAudio",items:uniqueSectionItems(phoneAudioProducts)},
+    {title:"Exclusive Savings – Limited Time Only",subtitle:"",key:"savings",items:uniqueSectionItems(savingsProducts)},
+    {title:"Top Selling Items",subtitle:"Customer Favourites",key:"top",items:uniqueSectionItems(topSellingPicks)},
+    {title:"Beauty & Personal Care",subtitle:"Glow for Less",key:"beauty",items:uniqueSectionItems(beautyProducts)},
+    {title:"Fashion Deals",subtitle:"New Styles Daily",key:"fashion",items:uniqueSectionItems(fashionProducts)}
   ];
   const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.key,row.items)+renderHomepageAd(homepageAds[index])).join("");
   shelvesEl.innerHTML = shelfMarkup;
