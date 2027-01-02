@@ -364,6 +364,7 @@ let homepageRowConfigs = [];
       {key:"food-essentials",title:"Food Essentials",subtitle:"Rice, cooking oil, sugar & everyday staples",categoryId:ids.food,items:foodEssentials},
       {key:"phones-tablets",title:"Phones & Tablets",subtitle:"Stay connected • Phones, tablets & accessories",categoryId:ids.electronics,items:electronics.filter(p => phonePattern.test(name(p)))},
       {key:"tvs-electronics",title:"TVs & Electronics",subtitle:"Entertainment, appliances & technology",categoryId:ids.electronics,items:electronics.filter(p => !phonePattern.test(name(p)))},
+      {key:"laptops-computers",title:"Laptops & Computers",subtitle:"HP, Dell, Lenovo, Apple & more • Pay on delivery",categoryId:ids.electronics,items:electronics.filter(p => /laptop|notebook|macbook|chromebook|elitebook|thinkpad|ideapad|latitude|pavilion|vivobook|aspire|gaming|inspiron|vostro|xps|probook|thinkbook|yoga [0-9]/i.test(name(p)) && !/desktop|monitor|motherboard|mouse|backpack|printer|scanner|tower|all-in-one|optiplex|scanjet|laserjet|proone/i.test(name(p))).slice(0,24),endless:true},
       {key:"mens-fashion",title:"Men's Fashion",subtitle:"Everyday style, clothing & accessories",categoryId:ids.fashion,items:fashion.filter(p => !shoePattern.test(name(p)) && !womenPattern.test(name(p)) && !carOnlyPattern.test(name(p)))},
       {key:"womens-fashion",title:"Women's Fashion",subtitle:"New looks, clothing & accessories",categoryId:ids.fashion,items:fashion.filter(p => !shoePattern.test(name(p)) && womenPattern.test(name(p)) && !carOnlyPattern.test(name(p)))},
       {key:"shoes",title:"Shoes",subtitle:"Footwear for every occasion",categoryId:ids.fashion,items:fashion.filter(p => shoePattern.test(name(p)) && !carOnlyPattern.test(name(p)))},
@@ -395,7 +396,7 @@ let homepageRowConfigs = [];
             <span>›</span><small>View All</small>
           </button>
         </div>
-        <div class="shelf-track" aria-label="${esc(row.title)} products">
+        <div class="shelf-track${row.endless ? " fm-laptops-track" : ""}" aria-label="${esc(row.title)} products" ${row.endless ? 'data-fm-endless="laptops"' : ""}>
           ${row.items.map(card).join("")}
         </div>
       </section>`;
@@ -409,14 +410,15 @@ let homepageRowConfigs = [];
     const flashSection = flashEl?.closest(".fm-flash-section");
     if (flashSection) flashSection.hidden = true;
     shelvesRenderedProductCount = allProducts.length;
+    setupLaptopEndlessTrack();
     console.info("[THE FOUNDERS MARKET] Homepage row counts", Object.fromEntries(rows.map(row => [row.title,row.items.length])));
   }
 
   function scrollToHomepageRow(key) {
     const aliases = {
       phones:"phones-tablets", tablets:"phones-tablets", tvs:"tvs-electronics", audio:"tvs-electronics",
-      fridges:"tvs-electronics", fashion:"mens-fashion", beauty:"beauty-health", home:"home-kitchen",
-      food:"grocery", computing:"tvs-electronics",
+      fridges:"tvs-electronics", laptops:"laptops-computers", computing:"laptops-computers", fashion:"mens-fashion", beauty:"beauty-health", home:"home-kitchen",
+      food:"grocery",
       "baby-kids":"baby-kids", baby:"baby-kids",
       sports:"sports-fitness", "sports-fitness":"sports-fitness",
       accessories:"bags-watches-accessories", "bags-watches-accessories":"bags-watches-accessories"
@@ -447,6 +449,77 @@ let homepageRowConfigs = [];
     document.getElementById("fm-row-food-essentials")?.scrollIntoView({behavior:"smooth",block:"start"});
   }
 
+  const laptopFilterState = {brand:"",price:"",ram:""};
+  function laptopRam(product) {
+    const text = String(product["Fashion"] || "") + " " + String(product.description || "");
+    return (text.match(/\b(8|16|32|64)\s*GB\s*(?:RAM)?\b/i) || [])[1] || "";
+  }
+  function laptopBrand(product) {
+    const name = String(product["Fashion"] || "");
+    return (name.match(/^(HP|Dell|Lenovo|Apple|ASUS|Acer|MSI|Samsung|Google)/i) || [,"Other"])[1];
+  }
+  function setupLaptopEndlessTrack() {
+    const track = shelvesEl.querySelector('[data-fm-endless="laptops"]');
+    if (!track || track.dataset.fmLoopReady === "true") return;
+    const row = homepageRowConfigs.find(item => item.key === "laptops-computers");
+    if (!row || row.items.length < 2) return;
+    track.dataset.fmLoopReady = "true";
+    let cursor = 0;
+    let appending = false;
+    const source = row.items.slice();
+    const shuffle = list => {
+      const out = list.slice();
+      for (let i=out.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [out[i],out[j]]=[out[j],out[i]]; }
+      return out;
+    };
+    let cycle = shuffle(source);
+    const appendBatch = () => {
+      if (appending) return;
+      appending = true;
+      const batch = [];
+      for (let i=0;i<12;i++) {
+        if (cursor >= cycle.length) { cycle = shuffle(source); cursor = 0; }
+        batch.push(cycle[cursor++]);
+      }
+      const fragment = document.createDocumentFragment();
+      batch.forEach(product => {
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = card(product).trim();
+        if (wrapper.firstElementChild) fragment.appendChild(wrapper.firstElementChild);
+      });
+      track.appendChild(fragment);
+      // Bound DOM size. Keep the user's visual position stable when pruning old cards.
+      const maxCards = 60;
+      if (track.children.length > maxCards) {
+        const removeCount = Math.min(12, track.children.length - maxCards);
+        let removedWidth = 0;
+        for (let i=0;i<removeCount;i++) {
+          const item = track.children[i];
+          const style = getComputedStyle(item);
+          removedWidth += item.getBoundingClientRect().width + (parseFloat(style.marginRight)||0);
+        }
+        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+        removedWidth += Math.max(0,removeCount-1)*gap;
+        for (let i=0;i<removeCount;i++) track.firstElementChild?.remove();
+        track.scrollLeft = Math.max(0,track.scrollLeft-removedWidth);
+      }
+      appending = false;
+    };
+    let scheduled = false;
+    track.addEventListener("scroll", () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        const firstCard = track.querySelector(".fm-row-card");
+        const threshold = (firstCard?.getBoundingClientRect().width || 130) * 3;
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - threshold) appendBatch();
+      });
+    }, {passive:true});
+    track.dataset.fmInitialCount = String(source.length);
+    console.info("[THE FOUNDERS MARKET] Laptop endless row ready", {startingCount:source.length,appendBatch:12,maxDomCards:60});
+  }
+
   function showGrid() {
     if (!activeShelfPage) {
       shelvesEl.hidden = false;
@@ -459,6 +532,13 @@ let homepageRowConfigs = [];
     if (!isSearchPage && !row) { closeShelfCategoryPage(); return; }
     const search = (searchEl?.value || "").toLowerCase().trim();
     let list = isSearchPage ? [...allProducts].filter(p => String(p.Active || "").toLowerCase() === "active" && p.image_url && String(p.image_url).trim()) : [...row.items];
+    if (!isSearchPage && row.key === "laptops-computers") {
+      if (laptopFilterState.brand) list = list.filter(p => laptopBrand(p).toLowerCase() === laptopFilterState.brand.toLowerCase());
+      if (laptopFilterState.price === "under2") list = list.filter(p => Number(p.price_ugx||0) < 2000000);
+      if (laptopFilterState.price === "2to35") list = list.filter(p => Number(p.price_ugx||0) >= 2000000 && Number(p.price_ugx||0) <= 3500000);
+      if (laptopFilterState.price === "over35") list = list.filter(p => Number(p.price_ugx||0) > 3500000);
+      if (laptopFilterState.ram) list = list.filter(p => laptopRam(p) === laptopFilterState.ram);
+    }
     if (search) list = list.filter(p =>
       String(p["Fashion"] || "").toLowerCase().includes(search) ||
       String(p.description || "").toLowerCase().includes(search)
@@ -476,6 +556,12 @@ let homepageRowConfigs = [];
         <button type="button" class="fm-category-back" data-category-back>← Back to Homepage</button>
         <div><h2>${isSearchPage ? "Search Results" : esc(row.title)}</h2><p>${list.length} products</p></div>
       </div>
+      ${!isSearchPage && row.key === "laptops-computers" ? `
+        <div class="fm-laptop-filters">
+          <select data-laptop-filter="brand" aria-label="Filter laptops by brand"><option value="">All brands</option>${[...new Set(row.items.map(laptopBrand))].sort().map(v=>`<option value="${esc(v)}" ${laptopFilterState.brand===v?"selected":""}>${esc(v)}</option>`).join("")}</select>
+          <select data-laptop-filter="price" aria-label="Filter laptops by price"><option value="">All prices</option><option value="under2" ${laptopFilterState.price==="under2"?"selected":""}>Under UGX 2M</option><option value="2to35" ${laptopFilterState.price==="2to35"?"selected":""}>UGX 2M–3.5M</option><option value="over35" ${laptopFilterState.price==="over35"?"selected":""}>Above UGX 3.5M</option></select>
+          <select data-laptop-filter="ram" aria-label="Filter laptops by RAM"><option value="">Any RAM</option><option value="8" ${laptopFilterState.ram==="8"?"selected":""}>8GB RAM</option><option value="16" ${laptopFilterState.ram==="16"?"selected":""}>16GB RAM</option><option value="32" ${laptopFilterState.ram==="32"?"selected":""}>32GB RAM</option><option value="64" ${laptopFilterState.ram==="64"?"selected":""}>64GB RAM</option></select>
+        </div>` : ""}
       ${list.length ? list.map(card).join("") : '<p class="fm-no-results">No products match your search.</p>'}`;
   }
 
@@ -605,6 +691,12 @@ let homepageRowConfigs = [];
     }
   });
 
+  gridEl.addEventListener("change", event => {
+    const filter = event.target.closest("[data-laptop-filter]");
+    if (!filter) return;
+    laptopFilterState[filter.dataset.laptopFilter] = filter.value;
+    showGrid();
+  });
   gridEl.addEventListener("click", event => {
     const back = event.target.closest("[data-category-back]");
     if (back) {
