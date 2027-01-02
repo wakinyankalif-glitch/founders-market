@@ -457,6 +457,40 @@ function showShelves() {
   ];
   const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.categoryId,row.items)+renderSquareAdRow(["fashion","grocery","tvs","phones","home","beauty"][index])).join("");
   shelvesEl.innerHTML = shelfMarkup;
+
+  // Square advertisement rows glide left and right; pause for customer interaction.
+  shelvesEl.querySelectorAll(".fm-square-ad-row").forEach((track, rowIndex) => {
+    if (track.dataset.autoMoveReady === "true") return;
+    track.dataset.autoMoveReady = "true";
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let direction = rowIndex % 2 === 0 ? 1 : -1;
+    let pausedUntil = 0;
+    let lastTime = 0;
+    const pause = () => { pausedUntil = performance.now() + 2200; };
+    track.addEventListener("pointerdown", pause, {passive:true});
+    track.addEventListener("touchstart", pause, {passive:true});
+    track.addEventListener("wheel", pause, {passive:true});
+    track.addEventListener("pointerup", pause, {passive:true});
+    track.addEventListener("touchend", pause, {passive:true});
+    const move = now => {
+      if (!track.isConnected) return;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll > 2 && now > pausedUntil) {
+        const elapsed = lastTime ? Math.min(now - lastTime, 40) : 16;
+        track.scrollLeft += direction * elapsed * 0.018;
+        if (track.scrollLeft >= maxScroll) {
+          track.scrollLeft = maxScroll;
+          direction = -1;
+        } else if (track.scrollLeft <= 0) {
+          track.scrollLeft = 0;
+          direction = 1;
+        }
+      }
+      lastTime = now;
+      requestAnimationFrame(move);
+    };
+    requestAnimationFrame(move);
+  });
   if (!shelvesEl.dataset.squareAdClickReady) {
     shelvesEl.addEventListener("click", event => {
       const ad = event.target.closest(".fm-square-ad[data-fm-ad-filter]");
