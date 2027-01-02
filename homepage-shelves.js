@@ -12,7 +12,7 @@
   let promoFilter = "";
   const promoMatchers = {
     phones: /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel/i,
-    tvs: /television|\\btv\\b|smart tv|led tv|oled|qled/i,
+    tvs: /television|\btv\b|smart tv|led tv|oled|qled/i,
     audio: /speaker|headphone|earbud|earphone|soundbar|audio|subwoofer|stereo/i,
     fridges: /fridge|refrigerator|freezer/i,
     fashion: /shirt|dress|shoe|sneaker|jean|trouser|fashion|bag|watch|clothing/i,
@@ -21,7 +21,7 @@
     computing: /laptop|notebook|macbook|chromebook|computer|desktop|monitor|keyboard|mouse|tablet|printer/i,
     freshHome: /sofa|chair|table|bed|mattress|cabinet|kitchen|sink|cookware|pot|pan|blender|kettle|curtain|wardrobe|shelf|furniture|dining|dresser|vanity|laundry|shoe storage/i,
     phonesAudio: /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel|earbud|earphone|headphone|speaker|soundbar|audio|subwoofer|stereo|airpods|buds|microphone/i,
-    savings: /television|smart tv|led tv|oled|qled|\\btv\\b|fridge|refrigerator|freezer|cooker|microwave|oven|stove/i,
+    savings: /television|smart tv|led tv|oled|qled|\btv\b|fridge|refrigerator|freezer|cooker|microwave|oven|stove/i,
     top: /./i
   };
   const homeCategoryId = "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a";
@@ -276,7 +276,7 @@ function showShelves() {
   // The hero now displays the official Founders Market logo, not product tiles.
   const curatedAds = [
     { category: "LAPTOPS", product: pickAd(p => inElectronics(p) && /laptop|notebook|macbook|chromebook/i.test(nameOf(p))) },
-    { category: "TELEVISIONS", product: pickAd(p => inElectronics(p) && /television|\\btv\\b|smart tv|led tv|oled|qled/i.test(nameOf(p))) },
+    { category: "TELEVISIONS", product: pickAd(p => inElectronics(p) && /television|\btv\b|smart tv|led tv|oled|qled/i.test(nameOf(p))) },
     { category: "REFRIGERATORS", product: pickAd(p => inElectronics(p) && /refrigerator|fridge/i.test(nameOf(p))) },
     { category: "FOOD & GROCERIES", product: pickAd(p => String(p.category_id) === foodId) },
     { category: "BEAUTY", product: pickAd(p => String(p.category_id) === beautyId) },
