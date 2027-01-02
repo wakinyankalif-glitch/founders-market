@@ -3017,6 +3017,7 @@ body{background:#f5f6f8!important;color:#172033!important}
 .shelf-track .product-info strong{color:#e45e12!important;font-size:14px!important;font-weight:850!important}
 .shelf-track .add-to-cart{min-height:35px!important;border-radius:7px!important;background:#171d2b!important;font-size:11px!important}
 .result-line,#productGrid,#refreshProducts,.section-heading,#benefits,#fm-market-guide{display:none!important}
+.result-line:not([hidden]){display:flex!important}
 #productGrid:not([hidden]){display:grid!important}
 @media(min-width:760px){
  .topbar{padding:10px 4vw!important}
