@@ -45,9 +45,8 @@
   }
   function addQuickButtons(root) {
     root.querySelectorAll(".product-card[data-product-id],.fm-related-card[data-product-id]").forEach(card=>{
-      if(card.querySelector(":scope > .fm-card-plus")) return;
       const target=card.querySelector(".product-image") || card;
-      if(!target) return;
+      if(!target || target.querySelector(":scope > .fm-card-plus")) return;
       const btn=document.createElement("button");
       btn.type="button";btn.className="fm-card-plus";btn.textContent="+";
       btn.setAttribute("aria-label","Add this product to your shopping bag");
