@@ -12,6 +12,7 @@
   let promoFilter = "";
   const promoMatchers = {
     phones: /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel/i,
+    food: /rice|cooking oil|sunflower oil|vegetable oil|sugar|maize flour|beans|eggs|milk|bread/i,
     tvs: /television|\btv\b|smart tv|led tv|oled|qled/i,
     audio: /speaker|headphone|earbud|earphone|soundbar|audio|subwoofer|stereo/i,
     fridges: /fridge|refrigerator|freezer/i,
@@ -53,6 +54,7 @@
     "makeup": /makeup|cosmetic|lipstick|foundation|mascara/i,
     top: /./i
   };
+  const foodCategoryId = "feb7d243-6646-4acf-bb4d-b587f24e1799";
   const homeCategoryId = "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a";
   const fashionCategoryId = "af0fd1b2-4071-43f2-bf71-5765167c3093";
   const beautyCategoryId = "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2";
@@ -374,6 +376,31 @@ function showShelves() {
   const electronicsProducts = categoryProducts(electronicsId);
   const fashionProducts = categoryProducts("af0fd1b2-4071-43f2-bf71-5765167c3093");
   const groceryProducts = categoryProducts(foodId);
+  const foodCatalogPool = sortHomepageProducts(allProducts.filter(p =>
+    String(p.Active || "").toLowerCase() === "active" &&
+    String(p.category_id) === foodCategoryId &&
+    p.image_url && String(p.image_url).trim() &&
+    Number(p.price_ugx || 0) > 0
+  ));
+  const pickFoodProduct = (pattern, preferred = /./) => {
+    const matches = foodCatalogPool.filter(p => pattern.test(nameOf(p)));
+    return matches.find(p => preferred.test(nameOf(p))) || matches[0] || null;
+  };
+  const foodEssentialsProducts = [
+    pickFoodProduct(/^Rice\s*\(/i, /^Rice\s*\(1\s*kg\)/i) ||
+      pickFoodProduct(/\b(rice)\b/i, /^(White|Brown|Basmati) Rice/i),
+    pickFoodProduct(/cooking oil/i, /Cooking Oil \(2 litres\)|Sunflower Cooking Oil/i),
+    pickFoodProduct(/\bsugar\b/i, /^Sugar \(1 kg\)/i),
+    pickFoodProduct(/maize flour/i, /Maize Flour \(2 kg\)/i),
+    pickFoodProduct(/\bbeans\b/i, /Dried Beans \(2 kg\)|Beans \(1 kg\)/i),
+    pickFoodProduct(/\beggs\b/i, /Eggs \(tray of 30\)/i),
+    pickFoodProduct(/\bmilk\b/i, /Milk \(1 litre\)|Fresh Milk \(1 litre\)|Fresh Cow Milk \(1 litre\)/i),
+    pickFoodProduct(/\bbread\b/i, /Bread \(loaf\)|Bread \(large loaf\)|Brown Bread/i)
+  ].filter(Boolean);
+  const foodEssentialsIds = new Set(foodEssentialsProducts.map(p => String(p["Founders Sample Products"])));
+  const groceryRowProducts = groceryProducts.filter(p =>
+    !foodEssentialsIds.has(String(p["Founders Sample Products"]))
+  );
   const isPhoneProduct = product =>
     /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel/i.test(nameOf(product));
   const laptopNamePattern = /laptop|macbook|chromebook|elitebook|thinkpad|ideapad|thinkbook|yoga|latitude|vostro|xps|pavilion|probook|rog strix|katana|hp 250/i;
@@ -491,7 +518,8 @@ function showShelves() {
   });
   const rowData = [
     {title:"Fit Looks",subtitle:"New Year Essentials • Fresh styles",categoryId:"af0fd1b2-4071-43f2-bf71-5765167c3093",items:uniqueSectionItems(fashionProducts)},
-    {title:"Grocery",subtitle:"New Year Essentials • Everyday favourites",categoryId:foodId,items:uniqueSectionItems(groceryProducts)},
+    {title:"Grocery",subtitle:"New Year Essentials • Everyday favourites",categoryId:foodId,items:uniqueSectionItems(groceryRowProducts)},
+    {title:"Food Essentials",subtitle:"Rice, oil, sugar & daily food • Fresh prices",categoryId:foodId,items:uniqueSectionItems(foodEssentialsProducts),filterKey:"food"},
     {title:"Phones",subtitle:"New Year Essentials • Stay connected",categoryId:electronicsId,items:uniqueSectionItems(phoneProducts)},
     {title:"TVs & Electronics",subtitle:"New Year Essentials • Upgrade your technology",categoryId:electronicsId,items:uniqueSectionItems(televisionProducts)},
     {title:"Home",subtitle:"New Year Essentials • Make home feel better",categoryId:"d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a",items:uniqueSectionItems(homeCategoryProducts)},
@@ -749,6 +777,9 @@ function showShelves() {
 
     if (activeCategory !== "All") {
       list = list.filter(p => String(p.category_id) === String(activeCategory));
+    }
+    if (promoFilter === "food") {
+      list = list.filter(p => String(p.category_id) === foodCategoryId && promoMatchers.food.test(String(p["Fashion"] || "")));
     }
     if (promoFilter && ["freshHome","phonesAudio","savings","top","beauty","fashion","laptops","laptopBags","laptopMouse","laptopChargers","laptopHeadphones"].includes(promoFilter)) {
       list = list.filter(p => isEligibleHomepageProduct(p,promoFilter));
