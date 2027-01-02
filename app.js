@@ -941,6 +941,7 @@ function renderProducts() {
                  class="product-preview"
                  src="${image}"
                  alt="${name}"
+                 onclick="openProductDetail('${id}')"
                  loading="lazy"
                  style="display:block;width:100%;height:100%;object-fit:contain;;cursor:zoom-in;"
                >`
@@ -968,6 +969,7 @@ function renderProducts() {
           <button
             class="view-details"
             data-product-id="${id}"
+            onclick="event.stopPropagation();openProductDetail('${id}')"
             style="display:block;width:100%;padding:10px;margin-top:9px;border:1px solid #b38a32;border-radius:8px;background:white;color:#111827;font-weight:bold;cursor:pointer;">
             View Product
           </button>
