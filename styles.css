@@ -2193,3 +2193,10 @@ body {
   height: 48px;
   object-fit: contain;
 }
+
+
+/* 20% catalogue sale price display */
+.fm-card-old-price{display:block;color:#888;font-size:12px;margin-top:4px;text-decoration:line-through}
+.fm-product-old-price{display:flex;align-items:center;gap:10px;margin-top:5px;font-size:14px}
+.fm-product-old-price del{color:#888}
+.fm-product-old-price span{color:#e53935;font-weight:800}
