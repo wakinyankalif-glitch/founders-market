@@ -1320,7 +1320,6 @@ async function loadProducts() {
     // Food rows are derived from the full active catalogue; they never replace it.
     allProducts = loadedProducts;
     renderCategories();
-    renderProducts();
     renderCart();
     setProductLoading(false);
     firstBatchShown = true;
@@ -1338,6 +1337,8 @@ async function loadProducts() {
     window.dispatchEvent(new CustomEvent("fm:products-loaded", {
       detail: { totalProducts: allProducts.length, categoryCounts: countsByCategory }
     }));
+    // Fallback for the base catalogue renderer if the shelves script has not initialized yet.
+    renderProducts();
 
     const directId = new URLSearchParams(location.search).get("product");
     if (directId) openProductDetails(directId);
