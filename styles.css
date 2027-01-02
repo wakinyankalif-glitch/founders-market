@@ -2158,3 +2158,38 @@ body {
   height: 48px !important;
   object-fit: contain !important;
 }
+/* Fix wishlist heart */
+.product-card {
+  position: relative !important;
+  overflow: hidden;
+}
+
+.fm-wishlist-button {
+  position: absolute !important;
+  top: 8px;
+  right: 8px;
+  left: auto !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #eee;
+  z-index: 4;
+  padding: 0 !important;
+}
+
+/* Fix category shortcuts */
+.fm-category-shortcuts {
+  padding: 14px 12px !important;
+  margin-top: 0;
+}
+
+.fm-category-shortcut img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
