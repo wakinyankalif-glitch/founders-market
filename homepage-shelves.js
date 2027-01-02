@@ -321,16 +321,22 @@ function showShelves() {
       !excludedHomepageTerms.test(nameOf(p));
   });
   const sectionProducts = key => sortHomepageProducts(activePool.filter(p => isEligibleHomepageProduct(p,key)));
-  const homeProducts = sectionProducts("freshHome");
-  const phoneAudioProducts = sortPhoneHomepageProducts(sectionProducts("phonesAudio"));
-  const savingsProducts = sectionProducts("savings");
-  const topSellingPicks = sectionProducts("top");
-  const beautyProducts = sectionProducts("beauty");
-  const fashionProducts = sectionProducts("fashion");
-  const section = (title, subtitle, key, items) => items.length ? `
+  const categoryProducts = categoryId => sortHomepageProducts(
+    activePool.filter(product => String(product.category_id) === String(categoryId))
+  );
+  const electronicsProducts = categoryProducts(electronicsId);
+  const fashionProducts = categoryProducts("af0fd1b2-4071-43f2-bf71-5765167c3093");
+  const groceryProducts = categoryProducts(foodId);
+  const televisionProducts = electronicsProducts.filter(product => /television|\\btv\\b|smart tv|led tv|oled|qled/i.test(nameOf(product)));
+  const phoneProducts = sortPhoneHomepageProducts(electronicsProducts.filter(product =>
+    /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel/i.test(nameOf(product))
+  ));
+  const homeCategoryProducts = categoryProducts("d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a");
+  const beautyProducts = categoryProducts(beautyId);
+  const section = (title, subtitle, categoryId, items) => items.length ? `
     <section class="product-shelf fm-home-row">
       <div class="fm-home-row-heading"><div class="fm-home-row-copy"><h3 class="fm-home-row-title">${title}</h3>${subtitle ? `<p class="fm-home-row-subtitle">${subtitle}</p>` : ""}</div>
-        <button class="shelf-explore fm-home-arrow" type="button" data-home-filter="${key}" aria-label="See all ${title}">→</button>
+        <button class="shelf-explore fm-home-arrow" type="button" data-shelf-category="${categoryId}" aria-label="See all ${title}">→</button>
       </div><div class="shelf-track">${items.slice(0,10).map(card).join("")}</div>
     </section>` : "";
   const homepageAds = [
@@ -356,14 +362,14 @@ function showShelves() {
     return true;
   });
   const rowData = [
-    {title:"Fresh Home Finds",subtitle:"New Year Essentials",key:"freshHome",items:uniqueSectionItems(homeProducts)},
-    {title:"Upgrade Your Phone for Less",subtitle:"New Year Essentials",key:"phonesAudio",items:uniqueSectionItems(phoneAudioProducts)},
-    {title:"Exclusive Savings – Limited Time Only",subtitle:"",key:"savings",items:uniqueSectionItems(savingsProducts)},
-    {title:"Top Selling Items",subtitle:"Customer Favourites",key:"top",items:uniqueSectionItems(topSellingPicks)},
-    {title:"Beauty & Personal Care",subtitle:"Glow for Less",key:"beauty",items:uniqueSectionItems(beautyProducts)},
-    {title:"Fashion Deals",subtitle:"New Styles Daily",key:"fashion",items:uniqueSectionItems(fashionProducts)}
+    {title:"Fit Looks",subtitle:"New Year Essentials • Fresh styles",categoryId:"af0fd1b2-4071-43f2-bf71-5765167c3093",items:uniqueSectionItems(fashionProducts)},
+    {title:"Grocery",subtitle:"New Year Essentials • Everyday favourites",categoryId:foodId,items:uniqueSectionItems(groceryProducts)},
+    {title:"Big Screen TVs",subtitle:"New Year Essentials • Upgrade your entertainment",categoryId:electronicsId,items:uniqueSectionItems(televisionProducts)},
+    {title:"Phones",subtitle:"New Year Essentials • Stay connected",categoryId:electronicsId,items:uniqueSectionItems(phoneProducts)},
+    {title:"Home",subtitle:"New Year Essentials • Make home feel better",categoryId:"d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a",items:uniqueSectionItems(homeCategoryProducts)},
+    {title:"Beauty",subtitle:"New Year Essentials • Everyday self-care",categoryId:beautyId,items:uniqueSectionItems(beautyProducts)}
   ];
-  const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.key,row.items)+renderHomepageAd(homepageAds[index])).join("");
+  const shelfMarkup = rowData.map(row=>section(row.title,row.subtitle,row.categoryId,row.items)).join("");
   shelvesEl.innerHTML = shelfMarkup;
 
 
