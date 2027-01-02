@@ -1570,8 +1570,23 @@ checkoutButton?.addEventListener("click", async () => {
       costPrice: Number(item.costPrice || 0),
       sourceId: item.sourceId || ""
     }));
+    let allocatedOrderNumber = fmNextLocalOrderNumber();
+    try {
+      if (window.supabase?.createClient) {
+        const numberClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const { data: serverOrderNumber, error: numberError } = await numberClient.rpc("next_founders_order_number");
+        if (!numberError && typeof serverOrderNumber === "string" && /^FM-\\d+$/.test(serverOrderNumber)) {
+          allocatedOrderNumber = serverOrderNumber;
+        } else if (numberError) {
+          console.warn("[THE FOUNDERS MARKET] Server order number allocator unavailable; using local demo number.", numberError);
+        }
+      }
+    } catch (numberError) {
+      console.warn("[THE FOUNDERS MARKET] Server order number allocator unavailable; using local demo number.", numberError);
+    }
+
     const localOrder = {
-      order_number: fmNextLocalOrderNumber(),
+      order_number: allocatedOrderNumber,
       created_at: new Date().toISOString(),
       delivery_name: name,
       delivery_phone: phone,
@@ -1596,6 +1611,7 @@ checkoutButton?.addEventListener("click", async () => {
       }
 
       const databaseOrder = {
+        order_number: localOrder.order_number,
         currency: "UGX",
         subtotal_ugx: subtotal,
         delivery_fee_ugx: deliveryFee,
