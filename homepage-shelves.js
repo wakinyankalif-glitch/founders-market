@@ -30,15 +30,25 @@
   }
   function setHeroProductImages() {
     if (!Array.isArray(allProducts) || !allProducts.length) return;
+    const activeWithImage = allProducts.filter(p =>
+      String(p.Active || "").toLowerCase() === "active" && p.image_url
+    );
     const findImage = key => {
       const matcher = promoMatchers[key];
-      const product = allProducts.find(p => p.image_url && matcher?.test(String(p["Fashion"] || "")));
-      return product?.image_url || "";
+      const product = activeWithImage.find(p => matcher?.test(String(p["Fashion"] || "")));
+      if (product?.image_url) return product.image_url;
+      // Known Samsung Galaxy A16 image already used by a live product card.
+      return key === "phones"
+        ? "https://tvcudegehieddykfiuti.supabase.co/storage/v1/object/public/product-images/7075_02.jpg"
+        : "";
     };
     document.querySelectorAll("[data-fm-banner-image]").forEach(img => {
       if (img.dataset.loaded === "true") return;
       const src = findImage(img.dataset.fmBannerImage);
-      if (!src) return;
+      if (!src) { img.hidden = true; return; }
+      img.alt = "";
+      img.onerror = () => { img.hidden = true; };
+      img.onload = () => { img.hidden = false; };
       img.src = src;
       img.dataset.loaded = "true";
     });
@@ -200,15 +210,19 @@ function renderFlashDeals() {
   if (!flashEl) return;
 
   const featured = allProducts
-    .filter(product =>
-      String(product.Active || "").toLowerCase() === "active" &&
-      product.fulfillment_type !== "supplier_order" &&
-      Number(product.price_ugx || 0) > 50000
-    )
+    .filter(product => {
+      const active = String(product.Active || "").toLowerCase() === "active";
+      const eligible = product.fulfillment_type !== "supplier_order";
+      const price = Number(product.price_ugx || 0);
+      const oldPrice = Number(product.original_price_ugx || product.oldPrice || 0);
+      const manuallySelected = product.is_flash_sale === true ||
+        product.flash_sale_selected === true || product.flash_sale === true;
+      return active && eligible && price > 0 && oldPrice > price && (oldPrice > price || manuallySelected);
+    })
     .slice(0, 4);
 
   if (!featured.length) {
-    flashEl.innerHTML = '<p class="fm-flash-empty">Flash Sales are loading. Products above UGX 50,000 will appear here.</p>';
+    flashEl.innerHTML = '<p class="fm-flash-empty">No genuine discounted products are available for Flash Sales yet.</p>';
     return;
   }
 
