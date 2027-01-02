@@ -4579,3 +4579,10 @@ html,body{max-width:100%;overflow-x:hidden!important}
 
 /* Additional homepage category circles and rows */
 .fm-home-categories .fm-home-category { min-width: 0; }
+
+
+/* Laptops & Computers: dedicated infinite horizontal shelf and filter controls */
+#productShelves .fm-laptops-track{scroll-behavior:auto;overscroll-behavior-x:contain;overflow-x:auto;scrollbar-width:none;contain:layout paint}
+#productShelves .fm-laptops-track::-webkit-scrollbar{display:none}
+.fm-laptop-filters{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;margin:0 0 14px}
+.fm-laptop-filters select{min-width:0;flex:1 1 30%;padding:9px 10px;border:1px solid #d7dce4;border-radius:8px;background:#fff;color:#17243a;font-size:12px;font-weight:700}
