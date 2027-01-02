@@ -2995,3 +2995,16 @@ body.fm-quick-view-open .bottom-nav{visibility:hidden!important;pointer-events:n
 .fm-product-buy.add-to-cart-btn .fm-cart-svg{width:20px!important;height:20px!important;flex-basis:20px!important}
 .fm-related-add.add-to-cart-btn{font-size:12px!important}
 
+
+
+/* Product results: keep the first row clear of the sticky marketplace header. */
+#productGrid,.product-grid{
+  padding-top:88px!important;
+  scroll-margin-top:132px!important;
+}
+@media(max-width:800px){
+  #productGrid,.product-grid{
+    padding-top:116px!important;
+    scroll-margin-top:148px!important;
+  }
+}
