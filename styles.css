@@ -2749,13 +2749,6 @@ body.fm-quick-view-open .bottom-nav{visibility:hidden!important;pointer-events:n
 .shelf-track .fm-card-price-meta,.fm-flash-deals .fm-card-price-meta{display:flex;align-items:center;gap:5px;min-height:15px;margin-top:2px}
 .shelf-track .fm-card-price-meta del,.fm-flash-deals .fm-card-price-meta del{color:#8b9099;font-size:9px}
 .fm-card-discount{padding:2px 4px;border-radius:3px;background:#e1f4e7;color:#168044;font-size:8px;font-weight:900}
-.fm-card-add{
- position:absolute;top:7px;right:7px;z-index:3;width:28px;height:28px;min-height:0;
- display:grid;place-items:center;padding:0;border:0;border-radius:50%;
- background:#090b0f;color:#fff;font-size:21px;line-height:1;font-weight:500;
- box-shadow:0 2px 7px rgba(0,0,0,.2);cursor:pointer
-}
-.fm-card-add:active{transform:scale(.92);background:#f68b1e}
 .fm-discount-badge{position:absolute;top:7px;left:7px;z-index:2}
 .fm-image-placeholder{width:100%;height:100%;display:grid;place-items:center;background:#eceef1;color:#9aa1aa;font-size:10px}
 .fm-recommendation-shelf{margin-top:0}
