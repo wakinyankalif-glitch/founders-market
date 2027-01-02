@@ -441,6 +441,8 @@ function openProductDetails(productId) {
   galleryImages = [...new Set(galleryImages.filter(Boolean))].slice(0, 8);
   const mainImage = galleryImages[0] || "";
   const price = supplierOrder ? "Price on request" : formatUGX(product.price_ugx);
+  const originalPrice = Number(product.original_price_ugx || 0);
+  const discountPercent = originalPrice > Number(product.price_ugx || 0) ? Math.round((originalPrice - Number(product.price_ugx || 0)) / originalPrice * 100) : 0;
   const stockQty = Number(product.stock_quantity || 0);
   const stockText = stockQty > 0
     ? stockQty + " in stock"
@@ -486,6 +488,7 @@ function openProductDetails(productId) {
           <div class="fm-product-meta">${category ? "Category: " + escapeHTML(category.name) + " · " : ""}Sold through THE FOUNDERS MARKET</div>
           <div class="fm-product-pricebox">
             <div class="fm-product-price">${price}</div>
+            ${discountPercent && !supplierOrder ? `<div class="fm-product-old-price"><del>${formatUGX(originalPrice)}</del> <span>-${discountPercent}% OFF</span></div>` : ""}
             <div class="fm-product-price-note">Listed price in Uganda Shillings</div>
           </div>
           <div class="fm-product-stock ${stockQty > 0 ? "" : "is-request"}">${escapeHTML(stockText)}</div>
@@ -709,12 +712,15 @@ function renderProducts() {
     const id = escapeHTML(product["Founders Sample Products"]);
     const name = escapeHTML(product["Fashion"] || "Product");
     const image = escapeHTML(product.image_url || "");
+    const originalPrice = Number(product.original_price_ugx || 0);
+    const discountPercent = originalPrice > Number(product.price_ugx || 0) ? Math.round((originalPrice - Number(product.price_ugx || 0)) / originalPrice * 100) : 0;
     
 
     return `
       <div class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
 
         <div class="product-image">
+          ${discountPercent && !supplierOrder ? `<span class="fm-discount-badge">-${discountPercent}%</span>` : ""}
           ${image
             ? `<img
                  class="product-preview"
@@ -739,6 +745,7 @@ function renderProducts() {
               : formatUGX(product.price_ugx)
             }
           </strong>
+          ${discountPercent && !supplierOrder ? `<del class="fm-card-old-price">${formatUGX(originalPrice)}</del>` : ""}
 
           <button
             class="view-details"
