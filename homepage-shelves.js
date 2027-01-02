@@ -352,8 +352,8 @@ let homepageRowConfigs = [];
     const electronics = byCategory(ids.electronics);
     const phonePattern = /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel|tablet|ipad/i;
     const shoePattern = /shoe|sneaker|trainer|heel|sandal|boot/i;
-    const women'sPattern = /women|woman|ladies|lady|girls|girl|female|women's|ladies'/i;
-    const men'sPattern = /men|man|mens|men's|gentleman|boys|boy|male/i;
+    const womenPattern = /women|woman|ladies|lady|girls|girl|female|women's|ladies'/i;
+    const menPattern = /men|man|mens|men's|gentleman|boys|boy|male/i;
     const accessoryPattern = /car|auto|tyre|tire|vehicle|motor|hammer|reflective vest|vest|jack|jumper|wiper|seat cover|floor mat|car mat|dash|steering|headlight|tail light|brake|battery|tool kit|repair|compressor|pump|horn|mirror|roof rack|organizer|wheel|rim|spanner|socket|tow|warning triangle|first aid|puncture|inflator/i;
     const fashion = byCategory(ids.fashion);
     const rows = [
@@ -361,8 +361,8 @@ let homepageRowConfigs = [];
       {key:"food-essentials",title:"Food Essentials",subtitle:"Rice, cooking oil, sugar & everyday staples",categoryId:ids.food,items:foodEssentials},
       {key:"phones-tablets",title:"Phones & Tablets",subtitle:"Stay connected • Phones, tablets & accessories",categoryId:ids.electronics,items:electronics.filter(p => phonePattern.test(name(p)))},
       {key:"tvs-electronics",title:"TVs & Electronics",subtitle:"Entertainment, appliances & technology",categoryId:ids.electronics,items:electronics.filter(p => !phonePattern.test(name(p)))},
-      {key:"mens-fashion",title:"Men's Fashion",subtitle:"Everyday style, clothing & accessories",categoryId:ids.fashion,items:fashion.filter(p => !shoePattern.test(name(p)) && (men'sPattern.test(name(p)) || !women'sPattern.test(name(p))))},
-      {key:"womens-fashion",title:"Women's Fashion",subtitle:"New looks, clothing & accessories",categoryId:ids.fashion,items:fashion.filter(p => !shoePattern.test(name(p)) && women'sPattern.test(name(p)))},
+      {key:"mens-fashion",title:"Men's Fashion",subtitle:"Everyday style, clothing & accessories",categoryId:ids.fashion,items:fashion.filter(p => !shoePattern.test(name(p)) && (menPattern.test(name(p)) || !womenPattern.test(name(p))))},
+      {key:"womens-fashion",title:"Women's Fashion",subtitle:"New looks, clothing & accessories",categoryId:ids.fashion,items:fashion.filter(p => !shoePattern.test(name(p)) && womenPattern.test(name(p)))},
       {key:"shoes",title:"Shoes",subtitle:"Footwear for every occasion",categoryId:ids.fashion,items:fashion.filter(p => shoePattern.test(name(p)))},
       {key:"car-accessories",title:"Car Accessories",subtitle:"Vehicle care, safety & useful accessories",categoryId:ids.automotive,items:byCategory(ids.automotive,accessoryPattern)},
       {key:"home-kitchen",title:"Home & Kitchen",subtitle:"Make every room work better",categoryId:ids.home,items:byCategory(ids.home)},
