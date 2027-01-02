@@ -483,6 +483,7 @@ function showShelves() {
     let pointerStartY = 0;
     let moved = false;
     let suppressClick = false;
+    let hovering = false;
     let frameId = 0;
     let loopWidth = 0;
 
@@ -514,8 +515,8 @@ function showShelves() {
     };
     track.addEventListener("pointerup", releasePointer, {passive:true});
     track.addEventListener("pointercancel", releasePointer, {passive:true});
-    track.addEventListener("mouseenter", () => pauseFor(2000));
-    track.addEventListener("mouseleave", () => pauseFor(2000));
+    track.addEventListener("mouseenter", () => { hovering = true; pauseFor(2000); });
+    track.addEventListener("mouseleave", () => { hovering = false; pauseFor(2000); });
     track.addEventListener("wheel", () => pauseFor(2000), {passive:true});
     track.addEventListener("click", event => {
       if (!suppressClick) return;
@@ -526,7 +527,7 @@ function showShelves() {
 
     const move = () => {
       if (!track.isConnected) return;
-      if (loopWidth > 0 && performance.now() >= pausedUntil) {
+      if (loopWidth > 0 && !hovering && performance.now() >= pausedUntil) {
         track.scrollLeft += direction * 0.5;
         if (direction > 0 && track.scrollLeft >= loopWidth) {
           track.scrollLeft -= loopWidth;
