@@ -90,6 +90,22 @@
       </div>
 
       
+<section class="fm-flash-section" aria-labelledby="fmFlashTitle">
+  <div class="fm-flash-header">
+    <div class="fm-flash-title">
+      <h2 id="fmFlashTitle">⚡ Flash Sales</h2>
+      <div class="fm-flash-countdown" aria-label="Time remaining until midnight in Uganda">
+        <span class="fm-flash-countdown-label">Ends in</span>
+        <strong id="flashCountdown" role="timer" aria-live="off">00:00:00</strong>
+      </div>
+    </div>
+    <a class="fm-flash-see-all" href="#productGrid">See All →</a>
+  </div>
+  <div id="flashDeals" class="fm-flash-deals" aria-label="Flash sale products">
+    <p class="fm-flash-empty">Special offers will appear here.</p>
+  </div>
+</section>
+
 <div id="productShelves" class="product-shelves" aria-label="Shop by collection"></div>
       <div class="result-line">
 <select id="sortSelect" aria-label="Sort products">
@@ -239,6 +255,31 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=195"></script>
 <script src="homepage-shelves.js?v=49"></script>
+<script>
+(() => {
+  const timer = document.getElementById("flashCountdown");
+  if (!timer) return;
+  const updateFlashCountdown = () => {
+    const now = Date.now();
+    // Uganda is UTC+3. Calculate the next midnight in Africa/Kampala.
+    const ugandaNow = new Date(now + 3 * 60 * 60 * 1000);
+    const nextMidnightUtc = Date.UTC(
+      ugandaNow.getUTCFullYear(),
+      ugandaNow.getUTCMonth(),
+      ugandaNow.getUTCDate() + 1
+    ) - 3 * 60 * 60 * 1000;
+    const remaining = Math.max(0, nextMidnightUtc - now);
+    const hours = Math.floor(remaining / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    timer.textContent = [hours, minutes, seconds]
+      .map(value => String(value).padStart(2, "0")).join(":");
+  };
+  updateFlashCountdown();
+  window.setInterval(updateFlashCountdown, 1000);
+})();
+</script>
+
 </body>
 </html>
 
