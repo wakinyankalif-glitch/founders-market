@@ -239,7 +239,6 @@
       <article class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
         <div class="product-image">
           ${image ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy" onerror="this.hidden=true">` : `<div class="fm-image-placeholder"><span>IMAGE</span></div>`}
-          <button class="quick-add-btn" type="button" data-product-id="${id}" data-supplier="${supplier}" aria-label="${supplier ? "Request supplier quote" : "Add to cart"}">${supplier ? "↗" : "+"}</button>
         </div>
         <div class="product-info">
           <h3>${name}</h3>
@@ -483,7 +482,7 @@ function showShelves() {
       if (!productCard) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      openProductQuickView(productCard.dataset.productId);
+      openProductDetails(productCard.dataset.productId);
     }, true);
     shelvesEl.dataset.imageTapCaptureReady = "true";
   }
@@ -594,26 +593,12 @@ function showShelves() {
     if (handleWishlistClick(event)) return;
 
     const details = event.target.closest(".view-details");
-    const add = event.target.closest(".quick-add-btn, .add-to-cart");
     const productCard = event.target.closest(".product-card");
 
     if (details) {
       event.preventDefault();
       event.stopPropagation();
       openProductDetails(details.dataset.productId);
-    } else if (add) {
-      event.preventDefault();
-      event.stopPropagation();
-      const productId = add.dataset.productId;
-      const product = allProducts.find(p =>
-        String(p["Founders Sample Products"]) === String(productId)
-      );
-      if (product?.fulfillment_type === "supplier_order") {
-        requestSupplierQuote(productId);
-      } else {
-        addToCart(productId, false);
-        add.textContent = "Added to Cart ✓";
-      }
     } else if (productCard && (
       event.target.closest(".product-preview") ||
       event.target.closest(".product-info h3")
@@ -647,25 +632,8 @@ function showShelves() {
       event.preventDefault();
       event.stopPropagation();
       openProductDetails(details.dataset.productId);
-    } else if (add) {
-      event.preventDefault();
-      event.stopPropagation();
-      const productId = add.dataset.productId;
-      const product = allProducts.find(p =>
-        String(p["Founders Sample Products"]) === String(productId)
-      );
-      if (product?.fulfillment_type === "supplier_order") {
-        requestSupplierQuote(productId);
-      } else {
-        addToCart(productId, false);
-        add.textContent = "Added to Cart ✓";
-      }
-    } else if (productCard && (
-      event.target.closest(".product-preview") ||
-      event.target.closest(".product-info h3") ||
-      event.target.closest(".banner-mini-product > span")
-    )) {
-      // Only product photos and titles open quick view; cart and wishlist actions stay separate.
+    } else if (productCard?.classList.contains("product-card")) {
+      // Tapping any product card opens its product detail page.
       event.preventDefault();
       openProductQuickView(productCard.dataset.productId);
     }
