@@ -2218,3 +2218,10 @@ body {
   font-weight: 700;
   width: 100%;
 }
+
+
+/* Wishlist heart colors and toast positioning */
+.wishlist-btn,.heart-btn{background:#fff !important;color:#999 !important;border:1px solid #eee !important}
+.wishlist-btn.active,.heart-btn.active{background:#fff0f0 !important;color:#e4002b !important}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#111827;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:999;transition:.3s;opacity:0}
+#toast.show{transform:translateX(-50%);opacity:1}
