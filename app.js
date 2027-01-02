@@ -633,7 +633,7 @@ function openProductQuickView(productId) {
   content.innerHTML = `
     <div class="fm-quick-image-wrap">
       ${discount && !supplier ? `<span class="fm-quick-discount">-${discount}%</span>` : ""}
-      ${image ? `<img class="fm-quick-image" src="${escapeHTML(image)}" alt="${escapeHTML(name)}">` : '<div class="fm-quick-no-image">Image unavailable</div>'}
+      ${image ? `<img class="fm-quick-image" src="${escapeHTML(image)}" alt="${escapeHTML(name)}">` : `<div class="fm-image-placeholder"><span>IMAGE TODO</span><strong>${escapeHTML(name)}</strong></div>`}
     </div>
     <div class="fm-quick-details">
       <h2 class="fm-quick-title">${escapeHTML(name)}</h2>
@@ -848,9 +848,7 @@ function renderProducts() {
                  loading="lazy"
                  style="display:block;width:100%;height:100%;object-fit:contain;;cursor:zoom-in;"
                >`
-            : `<div style="padding:25px;text-align:center;">
-                 Image unavailable
-               </div>`
+            : `<div class="fm-image-placeholder"><span>IMAGE TODO</span><strong>${name}</strong></div>`
           }
         </div>
 
