@@ -1461,3 +1461,8 @@ marketplaceStyle.textContent += `
  #closeProductDetails{margin:8px 9px -48px 0}
 }
 `;
+
+
+// Initialise marketplace after all page scripts are ready.
+document.head.appendChild(marketplaceStyle);
+window.addEventListener("load", () => loadProducts(), { once: true });
