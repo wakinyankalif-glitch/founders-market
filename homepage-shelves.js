@@ -831,16 +831,10 @@ function showShelves() {
   function renderHomepage() {
     renderFlashDeals();
     if (shelvesRenderedProductCount !== allProducts.length || !shelvesEl.children.length) showShelves();
-    const hasUserFilter = activeCategory !== "All" || Boolean(promoFilter) || Boolean((searchEl?.value || "").trim());
-    if (hasUserFilter) {
-      showGrid();
-    } else {
-      shelvesEl.hidden = false;
-      gridEl.hidden = true;
-      gridEl.innerHTML = "";
-      if (resultLineEl) resultLineEl.hidden = true;
-      if (campaignSlot) campaignSlot.hidden = false;
-    }
+    // The homepage shelves and the Featured catalogue grid are independent.
+    // With no filters, show every loaded active product in Featured; filters
+    // only narrow the grid and never hide the homepage rows above it.
+    showGrid();
   }
 
   // Replace the global renderer used by category controls and product loading.
