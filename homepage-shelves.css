@@ -2545,7 +2545,7 @@ html, body { overflow-x: clip; }
   max-height:none!important;
   object-fit:contain!important;
   object-position:center!important;
-  transform:scale(1.12)!important;
+  transform:scale(1.28)!important;
   transform-origin:center center!important;
 }
 .fm-inline-ad .fm-inline-ad-orbit{
