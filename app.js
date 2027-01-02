@@ -363,8 +363,8 @@ marketplaceStyle.textContent = `
   }
 #productDetailsViewer{display:none;position:fixed;inset:0;z-index:99990;background:#fff;padding:0;overflow-y:auto;align-items:stretch;justify-content:flex-start}
 #productDetailsViewer .fm-details-card{width:100%;max-width:none;max-height:none;min-height:100%;margin:0;border-radius:0;overflow:visible;box-shadow:none;display:block}
-#productDetailsContent{display:block}#closeProductDetails{display:none}.fm-product-page{min-height:100vh;background:#fff;padding-bottom:78px}
-.fm-detail-topbar{position:sticky;top:0;z-index:12;height:56px;display:grid;grid-template-columns:1fr auto 1fr 36px;align-items:center;gap:5px;padding:0 9px;background:#020617;color:#fff}
+#productDetailsContent{display:block}#closeProductDetails{display:none}.fm-product-page{min-height:100vh;background:#fff;padding:0 13px 88px}
+.fm-detail-topbar{position:sticky;top:0;z-index:12;height:56px;margin:0 -13px 12px;display:grid;grid-template-columns:1fr auto 1fr 36px;align-items:center;gap:5px;padding:0 9px;background:#020617;color:#fff}
 .fm-detail-topbar button{border:0;background:transparent;color:#fff;font-weight:700}.fm-detail-logo{width:135px;max-width:34vw}.fm-detail-logo img{width:100%;height:40px;object-fit:contain}.fm-detail-bag{justify-self:end;white-space:nowrap}.fm-detail-bag b{background:#F68B1E;border-radius:20px;padding:3px 6px}
 .fm-detail-discount{position:absolute;z-index:3;top:12px;left:12px;background:#F68B1E;color:#fff;padding:6px 9px;border-radius:5px;font-size:12px;font-weight:800}.fm-detail-wishlist{position:absolute;z-index:3;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0002;font-size:24px;color:#111}.fm-detail-wishlist.is-active{color:#e11d48}
 .fm-product-main-image{width:100%;aspect-ratio:1/1;max-height:520px;display:grid;place-items:center;background:#fff;overflow:hidden}.fm-product-main-image img{width:100%;height:100%;max-height:none;object-fit:contain}
@@ -440,9 +440,11 @@ document.body.appendChild(detailsViewer);
 
 const detailsContent = document.getElementById("productDetailsContent");
 
+let fmPreviousGridDisplay = "";
+let fmPreviousWindowScroll = 0;
 function openProductDetails(productId) {
   const product = allProducts.find(
-    p => String(p["Founders Sample Products"]) === String(productId)
+    p => String(p["Founders Sample Products"] ?? p.id) === String(productId)
   );
   if (!product) {
     detailsContent.innerHTML = "<div class='fm-product-not-found'><h2>Product not found</h2><p>This product may no longer be available.</p><button type='button' id='fmProductBackFallback'>Back to Shop</button></div>";
@@ -492,7 +494,7 @@ function openProductDetails(productId) {
   const rotatedProducts = sameCategoryProducts.slice(recommendationStart)
     .concat(sameCategoryProducts.slice(0, recommendationStart));
   const relatedProducts = rotatedProducts.slice(0, 12);
-  const relatedHeading = "More from " + (category?.name || "this category");
+  const relatedHeading = "You May Also Like";
 
   detailsContent.innerHTML = `
     <div class="fm-product-page">
@@ -560,8 +562,18 @@ function openProductDetails(productId) {
     </div>
   `;
 
+  fmPreviousWindowScroll = window.scrollY;
+  if (grid) {
+    if (fmPreviousGridDisplay === "") fmPreviousGridDisplay = grid.style.display || "";
+    grid.style.display = "none";
+  }
   detailsViewer.style.display = "block";
-  detailsViewer.setAttribute("aria-hidden","false"); document.body.classList.add("fm-product-page-open");
+  detailsViewer.scrollTop = 0;
+  detailsContent.scrollTop = 0;
+  detailsViewer.setAttribute("aria-hidden","false");
+  document.body.classList.add("fm-product-page-open");
+  document.title = name + " | THE FOUNDERS MARKET";
+  requestAnimationFrame(() => { detailsViewer.scrollTop = 0; });
   if(new URLSearchParams(location.search).get("product")!==String(productId)){if(!new URLSearchParams(location.search).get("product"))window.fmProductScrollY=window.scrollY;history.pushState({fmProduct:String(productId)},"","?product="+encodeURIComponent(productId));}
   const bc=document.getElementById("fmDetailBagCount");if(bc)bc.textContent=cart.reduce((n,x)=>n+Number(x.quantity||0),0);
   document.getElementById("fmProductBack")?.addEventListener("click",closeProductDetails);document.getElementById("fmDetailBag")?.addEventListener("click",()=>cartPanel?.classList.remove("hidden"));
@@ -622,11 +634,45 @@ detailsContent.addEventListener("click", event => {
     }
   }
 });
+// Product navigation capture: product taps must open one exact product detail,
+// never a category/all-products renderer or campaign collection overlay.
+document.addEventListener("click", event => {
+  const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+  if (!target) return;
+  if (target.closest(".quick-add-btn,[data-quick-add],.add-to-cart,.add-to-cart-btn,.fm-card-add,.fm-related-add")) return;
+  if (target.closest("[data-view-all-category],[data-shelf-category]")) return;
+  const viewButton = target.closest(".view-details,.fm-inline-ad-view,.fm-related-view,[data-view-product]");
+  const productCard = target.closest(".product-card[data-product-id],.fm-related-card[data-product-id],.banner-product-previews [data-product-id]");
+  const productId = viewButton?.dataset.productId || productCard?.dataset.productId;
+  if (!productId) return;
+  if (!allProducts.some(p => String(p["Founders Sample Products"] ?? p.id) === String(productId))) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  openProductDetails(productId);
+}, true);
+
 function closeProductDetails() {
-  const q=new URLSearchParams(location.search).get("product");if(q){history.back();return;}
-  detailsViewer.style.display="none";detailsViewer.setAttribute("aria-hidden","true");document.body.classList.remove("fm-product-page-open");document.title="THE FOUNDERS MARKET | Shop Africa";window.scrollTo({top:window.fmProductScrollY||0,behavior:"instant"});
+  const q = new URLSearchParams(location.search).get("product");
+  if (q) { history.back(); return; }
+  detailsViewer.style.display = "none";
+  detailsViewer.setAttribute("aria-hidden","true");
+  document.body.classList.remove("fm-product-page-open");
+  document.title = "THE FOUNDERS MARKET | Shop Africa";
+  if (grid) grid.style.display = fmPreviousGridDisplay;
+  window.scrollTo({top: window.fmProductScrollY ?? fmPreviousWindowScroll, behavior:"instant"});
 }
-window.addEventListener("popstate",()=>{const id=new URLSearchParams(location.search).get("product");if(id)openProductDetails(id);else if(detailsViewer.style.display!=="none"){detailsViewer.style.display="none";detailsViewer.setAttribute("aria-hidden","true");document.body.classList.remove("fm-product-page-open");document.title="THE FOUNDERS MARKET | Shop Africa";window.scrollTo({top:window.fmProductScrollY||0,behavior:"instant"});}});
+window.addEventListener("popstate", () => {
+  const id = new URLSearchParams(location.search).get("product");
+  if (id) openProductDetails(id);
+  else if (detailsViewer.style.display !== "none") {
+    detailsViewer.style.display = "none";
+    detailsViewer.setAttribute("aria-hidden","true");
+    document.body.classList.remove("fm-product-page-open");
+    document.title = "THE FOUNDERS MARKET | Shop Africa";
+    if (grid) grid.style.display = fmPreviousGridDisplay;
+    window.scrollTo({top: window.fmProductScrollY ?? fmPreviousWindowScroll, behavior:"instant"});
+  }
+});
  
 // ------------------------------------------------------
 // JUMIA-STYLE QUICK VIEW BOTTOM SHEET
@@ -1648,18 +1694,18 @@ marketplaceStyle.textContent += `
 .fm-product-section{border-top:8px solid #f3f4f6;margin-top:28px;padding:22px 0 8px}
 .fm-product-section h3{font-size:19px;color:#17243a;margin:0 0 14px}
 .fm-product-description{font-size:14px;line-height:1.8;color:#4c5666;white-space:pre-line}
-.fm-product-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fm-product-related{display:flex;gap:10px;overflow-x:auto;padding:0 0 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.fm-product-related .fm-related-card{flex:0 0 148px;scroll-snap-align:start}
 .fm-product-related .fm-related-card{min-width:0}
 @media(max-width:720px){
  #productDetailsViewer{padding:0}
  #productDetailsViewer .fm-details-card{width:100%;min-height:100vh;margin:0}
- .fm-product-page{padding:12px 13px 88px}
+ .fm-product-page{padding:0 13px 88px}
  .fm-product-layout{grid-template-columns:1fr;gap:14px}
  .fm-product-main-image{height:285px;padding:14px}
  .fm-product-info{padding:0}
  .fm-product-title{font-size:20px}
  .fm-product-price{font-size:25px}
- .fm-product-actions{grid-template-columns:1fr 1fr;position:sticky;bottom:0;background:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:12}
+ .fm-product-actions{grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:99995}
  .fm-product-buy,.fm-product-cart{font-size:12px;min-height:46px;padding:10px 7px}
  .fm-product-related{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .fm-product-section{margin-top:20px;padding-top:18px}
