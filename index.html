@@ -248,6 +248,13 @@
   <p>Please keep your phone available for our team.</p>
 </div>
 
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="#" class="active" aria-label="Home"><span aria-hidden="true">🏠</span>Home</a>
+    <a href="#productShelves"><span aria-hidden="true">▦</span>Categories</a>
+    <a href="#" id="bottomCart"><span aria-hidden="true">🛒</span>Cart <b id="bottomCartCount">0</b></a>
+    <a href="account.html" id="bottomAccount"><span aria-hidden="true">👤</span>Account</a>
+  </nav>
+
   <div id="toast" class="toast" role="status"></div>
 
   <script>
@@ -397,6 +404,29 @@
       toastTimer = window.setTimeout(() => toast.classList.remove("show"), 1800);
     }, 0);
   }, true);
+})();
+</script>
+
+<script id="fm-bottom-navigation">
+(() => {
+  const bottomCart = document.getElementById("bottomCart");
+  const bottomCount = document.getElementById("bottomCartCount");
+  const cartCount = document.getElementById("cartCount");
+  const cartButton = document.getElementById("cartButton");
+  if (bottomCart && cartButton) {
+    bottomCart.addEventListener("click", event => {
+      event.preventDefault();
+      cartButton.click();
+    });
+  }
+  if (bottomCount && cartCount) {
+    const syncCount = () => {
+      bottomCount.textContent = cartCount.textContent.trim() || "0";
+      bottomCount.hidden = Number(bottomCount.textContent) <= 0;
+    };
+    syncCount();
+    new MutationObserver(syncCount).observe(cartCount, { childList: true, characterData: true, subtree: true });
+  }
 })();
 </script>
 
