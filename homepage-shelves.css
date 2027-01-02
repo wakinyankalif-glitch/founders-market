@@ -3114,3 +3114,37 @@ main, #shop{width:100%;max-width:1200px;margin:0 auto;padding:0}
   #searchInput{flex:1;order:0}
   .product-card img{height:180px !important}
 }
+
+/* ===== SQUARE PRODUCT IMAGE HOLDER ===== */
+.shelf-track .product-card .product-image,
+.product-card .product-image,
+.product-card .product-image-wrap,
+.product-card .image-wrap,
+.product-card .product-img-wrap{
+  display:flex!important;
+  width:100%!important;
+  aspect-ratio:1 / 1!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  flex:0 0 auto!important;
+  overflow:hidden!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+  border-radius:10px!important;
+}
+.shelf-track .product-card .product-image img,
+.product-card .product-image img,
+.product-card .product-image-wrap img,
+.product-card .image-wrap img,
+.product-card .product-img-wrap img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  aspect-ratio:1 / 1!important;
+  object-fit:contain!important;
+  margin:0!important;
+}
