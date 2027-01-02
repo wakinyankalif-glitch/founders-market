@@ -4526,3 +4526,17 @@ body{background:#F2F2F2!important}
     aspect-ratio:4 / 5!important;
   }
 }
+
+
+/* Founders Market cart buttons — shared style across product cards */
+.add-to-cart-btn,.add-to-cart,.fm-card-add,.fm-related-add{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;padding:0 10px!important;border:0!important;border-radius:8px!important;background:#111!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-size:13px!important;line-height:1!important;font-weight:700!important;text-align:center!important;cursor:pointer!important;white-space:nowrap!important}
+.add-to-cart-btn .fm-cart-svg,.add-to-cart .fm-cart-svg,.fm-card-add .fm-cart-svg,.fm-related-add .fm-cart-svg{display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;color:#fff!important}
+.add-to-cart-btn span,.add-to-cart span,.fm-card-add span,.fm-related-add span{display:inline-block!important}
+.add-to-cart-btn.is-added,.add-to-cart.is-added,.fm-card-add.is-added,.fm-related-add.is-added{background:#198754!important;border-color:#198754!important;color:#fff!important}
+.add-to-cart-btn .fm-check-svg,.add-to-cart .fm-check-svg,.fm-card-add .fm-check-svg,.fm-related-add .fm-check-svg{display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;color:#fff!important}
+.topbar .cart-button .cart-icon{display:flex!important;align-items:center!important}
+.topbar .cart-button .cart-icon .fm-cart-svg{width:20px;height:20px;display:block;color:#fff}
+.fm-product-buy.add-to-cart-btn{height:48px!important;min-height:48px!important;font-size:16px!important;padding:0 16px!important}
+.fm-product-buy.add-to-cart-btn .fm-cart-svg{width:20px!important;height:20px!important;flex-basis:20px!important}
+.fm-related-add.add-to-cart-btn{font-size:12px!important}
+
