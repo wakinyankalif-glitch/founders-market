@@ -10,6 +10,7 @@
   const searchEl = document.getElementById("searchInput");
   const sortEl = document.getElementById("sortSelect");
   let promoFilter = "";
+  window.fmClearHomepagePromoFilter = () => { promoFilter = ""; };
   const promoMatchers = {
     phones: /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel/i,
     food: /rice|cooking oil|sunflower oil|vegetable oil|sugar|maize flour|beans|eggs|milk|bread/i,
