@@ -1462,7 +1462,3 @@ marketplaceStyle.textContent += `
 }
 `;
 
-
-// Initialise marketplace after all page scripts are ready.
-document.head.appendChild(marketplaceStyle);
-window.addEventListener("load", () => loadProducts(), { once: true });
