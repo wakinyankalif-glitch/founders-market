@@ -1276,6 +1276,10 @@ closeCart?.addEventListener("click", () => {
 
 async function loadProducts() {
   if (!grid) { console.error("Product grid not found."); return; }
+  // Always start/reload on the full catalogue, not a stale category/search.
+  activeCategory = "All";
+  if (searchInput) searchInput.value = "";
+  if (sortSelect) sortSelect.value = "featured";
   setProductLoading(true);
   let firstBatchShown = false;
   try {
@@ -1313,12 +1317,27 @@ async function loadProducts() {
       throw new Error("Only " + loadedProducts.length + " of " + total + " active products loaded. Please retry.");
     }
 
+    // Food rows are derived from the full active catalogue; they never replace it.
     allProducts = loadedProducts;
     renderCategories();
     renderProducts();
     renderCart();
     setProductLoading(false);
     firstBatchShown = true;
+
+    const countsByCategory = Object.fromEntries(categoryOptions.map(category => [
+      category.name,
+      category.id === "All" ? allProducts.length :
+        allProducts.filter(product => String(product.category_id) === String(category.id)).length
+    ]));
+    console.info("[THE FOUNDERS MARKET] Product inventory", {
+      totalProducts: allProducts.length,
+      categoryCounts: countsByCategory,
+      foodProducts: countsByCategory.Food || 0
+    });
+    window.dispatchEvent(new CustomEvent("fm:products-loaded", {
+      detail: { totalProducts: allProducts.length, categoryCounts: countsByCategory }
+    }));
 
     const directId = new URLSearchParams(location.search).get("product");
     if (directId) openProductDetails(directId);
