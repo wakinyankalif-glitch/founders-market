@@ -1895,3 +1895,70 @@ body {
     box-shadow: 0 5px 16px rgba(11,18,32,.10);
   }
 }
+/* Jumia-style product card upgrades */
+.product-card {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  padding: 8px;
+}
+
+.product-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.fm-discount-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  background: #ffe5e5;
+  color: #e53935;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fm-wishlist-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #e53935;
+  font-size: 23px;
+  cursor: pointer;
+  box-shadow: 0 1px 5px #0002;
+}
+
+.fm-rating {
+  margin: 7px 0;
+  color: #f6a623;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.fm-rating span {
+  color: #f6a623;
+}
+
+.fm-rating small {
+  color: #666;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+.product-info del {
+  display: block;
+  color: #888;
+  font-size: 12px;
+  margin-top: 4px;
+}
