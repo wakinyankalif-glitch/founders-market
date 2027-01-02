@@ -239,6 +239,7 @@
       <article class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
         <div class="product-image">
           ${image ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy" onerror="this.hidden=true">` : `<div class="fm-image-placeholder"><span>IMAGE</span></div>`}
+          <button type="button" class="quick-add-btn" data-quick-add data-product-id="${id}" aria-label="Add ${name} to cart">+</button>
         </div>
         <div class="product-info">
           <h3>${name}</h3>
@@ -333,8 +334,8 @@ function showShelves() {
       </div><div class="shelf-track">${items.slice(0,10).map(card).join("")}</div>
     </section>` : "";
   const homepageAds = [
-    {key:"audio",theme:"navy",title:"EARBUDS & AUDIO",subtitle:"Oraimo, Sony, JBL from UGX 50,000",action:"Shop Audio",image:activePool.find(p=>promoMatchers.audio.test(nameOf(p)))},
-    {key:"fridges",theme:"orange",title:"FRIDGES & FREEZERS",subtitle:"Hisense, LG, Samsung - Pay on Delivery",action:"Shop Appliances",image:activePool.find(p=>/fridge|refrigerator|freezer|microwave|cooker/i.test(nameOf(p)))},
+    {key:"audio",theme:"navy",title:"EARBUDS & AUDIO",subtitle:"Oraimo, Sony, JBL from UGX 50,000",action:"Shop Audio",image:activePool.find(p=>/earbud|earphone/i.test(nameOf(p))) || activePool.find(p=>/headphone|speaker|soundbar|audio/i.test(nameOf(p)))},
+    {key:"fridges",theme:"orange",title:"FRIDGES & FREEZERS",subtitle:"Hisense, LG, Samsung - Pay on Delivery",action:"Shop Appliances",image:activePool.find(p=>/fridge|refrigerator|freezer/i.test(nameOf(p)))},
     {key:"fashion",theme:"purple",title:"FASHION SALE",subtitle:"Shoes, Bags & Clothes from UGX 30,000",action:"Shop Fashion",image:fashionProducts.find(p=>p.image_url)},
     {key:"beauty",theme:"teal",title:"BEAUTY ESSENTIALS",subtitle:"Skincare & Personal Care from UGX 15,000",action:"Shop Beauty",image:beautyProducts.find(p=>p.image_url)},
     {key:"computing",theme:"red",title:"LAPTOPS & COMPUTING",subtitle:"HP, Dell, Lenovo from UGX 850,000",action:"Shop Computing",image:activePool.find(p=>/laptop|notebook|macbook|chromebook/i.test(nameOf(p)))},
@@ -556,6 +557,24 @@ function showShelves() {
   renderProducts = renderHomepage;
   searchEl?.addEventListener("input", renderHomepage);
   sortEl?.addEventListener("change", renderHomepage);
+
+  // Quick-add works on homepage shelves, filtered product grid and Flash Sales.
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".quick-add-btn[data-quick-add]");
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const added = window.fmQuickAddProduct?.(button.dataset.productId);
+    if (added) {
+      button.textContent = "✓";
+      button.classList.add("is-added");
+      window.clearTimeout(button._fmCheckTimer);
+      button._fmCheckTimer = window.setTimeout(() => {
+        button.textContent = "+";
+        button.classList.remove("is-added");
+      }, 1000);
+    }
+  }, true);
 
   function handleWishlistClick(event) {
     const button = event.target.closest(".fm-wishlist-button");
