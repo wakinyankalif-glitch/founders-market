@@ -330,7 +330,10 @@ let homepageRowConfigs = [];
       fashion:"af0fd1b2-4071-43f2-bf71-5765167c3093",
       beauty:"cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2",
       home:"d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a",
-      automotive:"21b2574e-41d9-48f8-aa69-cc0b28e5e194"
+      automotive:"21b2574e-41d9-48f8-aa69-cc0b28e5e194",
+      baby:"609a1abe-e211-4503-bcab-4a1f0b1038d9",
+      sports:"933a0644-7b45-43d2-b24e-ffd8dc6d18cf",
+      accessories:"8275c8f3-e6d8-461b-b042-8ee9a37774dd"
     };
     const name = p => String(p["Fashion"] || "");
     const food = byCategory(ids.food);
@@ -367,7 +370,10 @@ let homepageRowConfigs = [];
       {key:"car-accessories",title:"Car Accessories",subtitle:"Vehicle care, safety & useful accessories",categoryId:ids.automotive,items:byCategory(ids.automotive,accessoryPattern)},
       {key:"home-kitchen",title:"Home & Kitchen",subtitle:"Make every room work better",categoryId:ids.home,items:byCategory(ids.home)},
       {key:"grocery",title:"Grocery",subtitle:"More food, pantry & household essentials",categoryId:ids.food,items:food.filter(p => !foodEssentialIds.has(String(p["Founders Sample Products"])))},
-      {key:"beauty-health",title:"Beauty & Health",subtitle:"Personal care, skincare & wellness",categoryId:ids.beauty,items:byCategory(ids.beauty)}
+      {key:"beauty-health",title:"Beauty & Health",subtitle:"Personal care, skincare & wellness",categoryId:ids.beauty,items:byCategory(ids.beauty)},
+      {key:"baby-kids",title:"Baby & Kids",subtitle:"Baby care, clothes & toys",categoryId:ids.baby,items:byCategory(ids.baby)},
+      {key:"sports-fitness",title:"Sports & Fitness",subtitle:"Gym, football & outdoor",categoryId:ids.sports,items:byCategory(ids.sports)},
+      {key:"bags-watches-accessories",title:"Bags, Watches & Accessories",subtitle:"Bags, watches & sunglasses",categoryId:ids.accessories,items:byCategory(ids.accessories)}
     ];
     // Flash Sales is shown only when there are genuine discounted products.
     const flashProducts = sortHomepageProducts(allProducts.filter(p =>
@@ -410,7 +416,10 @@ let homepageRowConfigs = [];
     const aliases = {
       phones:"phones-tablets", tablets:"phones-tablets", tvs:"tvs-electronics", audio:"tvs-electronics",
       fridges:"tvs-electronics", fashion:"mens-fashion", beauty:"beauty-health", home:"home-kitchen",
-      food:"grocery", computing:"tvs-electronics"
+      food:"grocery", computing:"tvs-electronics",
+      "baby-kids":"baby-kids", baby:"baby-kids",
+      sports:"sports-fitness", "sports-fitness":"sports-fitness",
+      accessories:"bags-watches-accessories", "bags-watches-accessories":"bags-watches-accessories"
     };
     const target = document.getElementById("fm-row-" + (aliases[key] || key));
     if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
