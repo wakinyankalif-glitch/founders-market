@@ -10,7 +10,7 @@
 
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=62">
+  <link rel="stylesheet" href="styles.css?v=63">
 <link rel="stylesheet" href="homepage-shelves.css?v=72">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,49 +69,45 @@
   </aside>
 
   <main id="main-content">
-  <nav class="fm-category-shortcuts" aria-label="Shop popular categories">
-    <button class="fm-category-shortcut" data-category="2b948692-2365-416c-92a6-8546983e0942"><span>💻</span>Laptops</button>
-    <button class="fm-category-shortcut" data-category="2b948692-2365-416c-92a6-8546983e0942"><span>📱</span>Phones</button>
-    <button class="fm-category-shortcut" data-category="af0fd1b2-4071-43f2-bf71-5765167c3093"><span>👕</span>Fashion</button>
-    <button class="fm-category-shortcut" data-category="d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a"><span>🛋️</span>Home</button>
-    <button class="fm-category-shortcut" data-category="cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2"><span>💄</span>Beauty</button>
+  <div class="fm-promo-strip">⚡ FLASH SALE - Up to 40% OFF <span>|</span> Pay on Delivery in Kampala</div>
+  <section class="fm-trust-compact" aria-label="Shopping benefits">
+    <span>💵 Pay on Delivery</span><span>🚀 Fast Delivery</span><span>🛡️ Warranty</span><span>↩️ Easy Returns</span>
+  </section>
+  <section class="fm-hero-wrap" aria-label="Featured advertisements">
+    <div class="fm-hero-carousel" id="fmPromoBanner">
+      <article class="fm-hero-slide is-active" data-slide="0" aria-hidden="false">
+        <div class="fm-hero-copy"><span class="fm-hero-kicker">THE FOUNDERS MARKET</span><h1>MOBILE PHONES SALE</h1><p>Samsung, Tecno, Infinix from <b>UGX 350,000</b></p><button type="button" class="fm-hero-action" data-fm-filter="phones">Shop Now <span>→</span></button></div>
+        <img class="fm-hero-image" data-fm-banner-image="phones" alt="Featured mobile phones" loading="lazy" decoding="async">
+      </article>
+      <article class="fm-hero-slide fm-hero-slide-tv" data-slide="1" aria-hidden="true">
+        <div class="fm-hero-copy"><span class="fm-hero-kicker">HOME ENTERTAINMENT</span><h2>BIG SCREEN TVs</h2><p>43-inch Smart TV from <b>UGX 1,100,000</b></p><button type="button" class="fm-hero-action" data-fm-filter="tvs">Shop TVs <span>→</span></button></div>
+        <img class="fm-hero-image" data-fm-banner-image="tvs" alt="Featured television" loading="lazy" decoding="async">
+      </article>
+      <article class="fm-hero-slide fm-hero-slide-delivery" data-slide="2" aria-hidden="true">
+        <div class="fm-hero-copy"><span class="fm-hero-kicker">SHOP WITH CONFIDENCE</span><h2>PAY ON DELIVERY</h2><p>Kampala &amp; Wakiso - Same Day Delivery</p><button type="button" class="fm-hero-action" data-fm-filter="all">Order Now <span>→</span></button></div>
+        <div class="fm-hero-delivery-art" aria-hidden="true">🛵</div>
+      </article>
+    </div>
+    <div class="fm-hero-dots" role="group" aria-label="Choose advertisement">
+      <button class="fm-hero-dot is-active" type="button" data-slide-to="0" aria-label="Show mobile phones sale" aria-pressed="true"></button>
+      <button class="fm-hero-dot" type="button" data-slide-to="1" aria-label="Show big screen TVs" aria-pressed="false"></button>
+      <button class="fm-hero-dot" type="button" data-slide-to="2" aria-label="Show pay on delivery" aria-pressed="false"></button>
+    </div>
+  </section>
+  <nav class="fm-home-categories" aria-label="Shop popular categories">
+    <button class="fm-home-category" data-fm-filter="phones"><span>📱</span><b>Phones</b></button>
+    <button class="fm-home-category" data-fm-filter="tvs"><span>📺</span><b>TVs</b></button>
+    <button class="fm-home-category" data-fm-filter="audio"><span>🎧</span><b>Audio</b></button>
+    <button class="fm-home-category" data-fm-filter="fridges"><span>🧊</span><b>Fridges</b></button>
+    <button class="fm-home-category" data-fm-filter="fashion"><span>👕</span><b>Fashion</b></button>
+    <button class="fm-home-category" data-fm-filter="beauty"><span>💄</span><b>Beauty</b></button>
+    <button class="fm-home-category" data-fm-filter="home"><span>🛋️</span><b>Home</b></button>
+    <button class="fm-home-category" data-fm-filter="computing"><span>💻</span><b>Computing</b></button>
   </nav>
-  <section class="fm-banner-wrap" aria-label="Marketplace promotions">
-  <div class="fm-delivery-banner" id="fmPromoBanner">
-    <article class="fm-banner-slide is-active" data-slide="0" aria-hidden="false">
-      <div class="fm-banner-copy">
-        <span class="fm-banner-kicker">THE FOUNDERS MARKET</span>
-        <h1>Pay on Delivery<br><strong>in Kampala</strong></h1>
-        <p>Shop with confidence. Our team follows up to confirm your order and delivery.</p>
-        <a href="#shop">Shop Now <span>→</span></a>
-      </div>
-      <div class="fm-delivery-art" aria-hidden="true">🛵<span>📦</span></div>
-    </article>
-    <article class="fm-banner-slide fm-banner-slide-deals" data-slide="1" aria-hidden="true">
-      <div class="fm-banner-copy">
-        <span class="fm-banner-kicker">LIMITED-TIME OFFERS</span>
-        <h1>⚡ Flash Deals<br><strong>Up to 40% Off</strong></h1>
-        <p>Discover exciting offers across THE FOUNDERS MARKET.</p>
-        <a href="#flashDeals">Shop Flash Deals <span>→</span></a>
-      </div>
-      <div class="fm-delivery-art" aria-hidden="true">⚡<span>🏷️</span></div>
-    </article>
-    <article class="fm-banner-slide fm-banner-slide-laptops" data-slide="2" aria-hidden="true">
-      <div class="fm-banner-copy">
-        <span class="fm-banner-kicker">TECH DEALS</span>
-        <h1>Laptops from<br><strong>UGX 850,000</strong></h1>
-        <p>Explore laptops for work, study and entertainment.</p>
-        <a href="#productGrid">Shop Laptops <span>→</span></a>
-      </div>
-      <div class="fm-delivery-art" aria-hidden="true">💻<span>✨</span></div>
-    </article>
-  </div>
-  <div class="fm-banner-dots" role="group" aria-label="Choose promotion slide">
-    <button class="fm-banner-dot is-active" type="button" data-slide-to="0" aria-label="Show Pay on Delivery promotion" aria-pressed="true"></button>
-    <button class="fm-banner-dot" type="button" data-slide-to="1" aria-label="Show Flash Deals promotion" aria-pressed="false"></button>
-    <button class="fm-banner-dot" type="button" data-slide-to="2" aria-label="Show laptop promotion" aria-pressed="false"></button>
-  </div>
-</section>
+  <section class="fm-promo-tiles" aria-label="Popular deals">
+    <button type="button" class="fm-promo-tile fm-promo-phones" data-fm-filter="phones"><span>Phones Deals</span><b>From UGX 350,000</b><i>Shop now →</i></button>
+    <button type="button" class="fm-promo-tile fm-promo-tvs" data-fm-filter="tvs"><span>TV Deals</span><b>From UGX 650,000</b><i>Shop now →</i></button>
+  </section>
 <section id="shop" class="shop-section">
 
 
@@ -138,13 +134,6 @@
     <p class="fm-flash-empty">Special offers will appear here.</p>
   </div>
 </section>
-
-<div class="trust-strip">
-  <div><span>💵</span><b>Pay on Delivery</b><small>Kampala &amp; Wakiso</small></div>
-  <div><span>🚀</span><b>Fast Delivery</b><small>Same day in Kampala</small></div>
-  <div><span>🛡️</span><b>Warranty</b><small>On electronics</small></div>
-  <div><span>↩️</span><b>Easy Returns</b><small>Within 7 days</small></div>
-</div>
 
 <div id="productShelves" class="product-shelves" aria-label="Shop by collection"></div>
       <div class="result-line">
@@ -285,7 +274,7 @@
 
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=198"></script>
-<script src="homepage-shelves.js?v=59"></script>
+<script src="homepage-shelves.js?v=60"></script>
 <script>
 (() => {
   const timer = document.getElementById("flashCountdown");
@@ -311,47 +300,7 @@
 })();
 </script>
 
-<script>
-(() => {
-  const banner = document.getElementById("fmPromoBanner");
-  if (!banner) return;
-  const slides = Array.from(banner.querySelectorAll(".fm-banner-slide"));
-  const dots = Array.from(document.querySelectorAll(".fm-banner-dot"));
-  if (slides.length !== 3 || dots.length !== 3) return;
-  let current = 0;
-  let intervalId;
 
-  const showSlide = index => {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      const active = i === current;
-      slide.classList.toggle("is-active", active);
-      slide.setAttribute("aria-hidden", String(!active));
-    });
-    dots.forEach((dot, i) => {
-      const active = i === current;
-      dot.classList.toggle("is-active", active);
-      dot.setAttribute("aria-pressed", String(active));
-    });
-  };
-  const start = () => {
-    window.clearInterval(intervalId);
-    intervalId = window.setInterval(() => showSlide(current + 1), 4000);
-  };
-  dots.forEach((dot, i) => dot.addEventListener("click", () => {
-    showSlide(i);
-    start();
-  }));
-  banner.addEventListener("mouseenter", () => window.clearInterval(intervalId));
-  banner.addEventListener("mouseleave", start);
-  banner.addEventListener("focusin", () => window.clearInterval(intervalId));
-  banner.addEventListener("focusout", event => {
-    if (!banner.contains(event.relatedTarget)) start();
-  });
-  showSlide(0);
-  start();
-})();
-</script>
 
 <script id="fm-cart-feedback">
 (() => {
