@@ -726,47 +726,46 @@ const previews = [...previewProducts, ...previewProducts];
 
 
 
-// Fill Flash Deals if empty - V3
+// Fill Flash Deals if empty - V4: preserve only real product discounts
 setTimeout(() => {
   const flash = document.getElementById('flashDeals');
   if (!flash || flash.querySelector('.product-card')) return;
 
-  let cards = [...document.querySelectorAll('#productShelves .product-card')].filter(card => {
-    const m = card.innerText.match(/UGX\s*([\d,]+)/);
-    const price = m ? parseInt(m[1].replace(/,/g,'')) : 0;
+  const cards = [...document.querySelectorAll('#productShelves .product-card')].filter(card => {
+    const m = (card.innerText || '').match(/UGX\s*([\d,]+)/);
+    const price = m ? parseInt(m[1].replace(/,/g,''), 10) : 0;
     return price > 50000;
   });
 
-  flash.innerHTML=''; flash.classList.add('product-grid');
-  [20,15,25,10].forEach((d,i)=>{
-    const card = cards[i]; if(!card) return;
+  if (!cards.length) return;
+  flash.innerHTML = '';
+  flash.classList.add('product-grid');
+
+  cards.slice(0, 4).forEach(card => {
     const clone = card.cloneNode(true);
-    clone.style.position='relative';
+    clone.style.position = 'relative';
 
-    // Fix blank image
-    const oImg = card.querySelector('img'), cImg = clone.querySelector('img');
-    if(oImg && cImg){ cImg.src = oImg.currentSrc || oImg.src; cImg.removeAttribute('loading'); }
-
-    const badge=document.createElement('span');
-    badge.textContent=\`-\${d}%\`;
-    badge.style.cssText='position:absolute;top:8px;left:8px;background:#f68b1e;color:#fff;font-size:11px;font-weight:700;padding:3px 6px;border-radius:4px;z-index:2';
-    clone.appendChild(badge);
-
-    // Old price under orange price
-    const m = clone.innerText.match(/UGX\s*([\d,]+)/);
-    if(m){
-      const price=parseInt(m[1].replace(/,/g,''));
-      const old=Math.round(price/(1-d/100)/1000)*1000;
-      const els=[...clone.querySelectorAll('*')].filter(e=>e.children.length===0 && e.textContent.includes('UGX'));
-      if(els[0]){
-        const oldEl=document.createElement('div');
-        oldEl.textContent='UGX '+old.toLocaleString();
-        oldEl.style.cssText='color:#999;text-decoration:line-through;font-size:12px';
-        els[0].after(oldEl);
-      }
+    // Preserve the source product image.
+    const originalImg = card.querySelector('img');
+    const clonedImg = clone.querySelector('img');
+    if (originalImg && clonedImg) {
+      clonedImg.src = originalImg.currentSrc || originalImg.src;
+      clonedImg.removeAttribute('loading');
     }
-    const cb=clone.querySelector('button:last-of-type'), ob=card.querySelector('button:last-of-type');
-    if(cb&&ob) cb.onclick=()=>ob.click();
+
+    // The source card already calculates a real discount from original_price_ugx.
+    // Do not add made-up percentages or calculate a synthetic old price here.
+
+    const clonedButton = clone.querySelector('.add-to-cart') || clone.querySelector('button:last-of-type');
+    const originalButton = card.querySelector('.add-to-cart') || card.querySelector('button:last-of-type');
+    if (clonedButton && originalButton) {
+      clonedButton.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        originalButton.click();
+      });
+    }
+
     flash.appendChild(clone);
   });
-},800);
+}, 800);
