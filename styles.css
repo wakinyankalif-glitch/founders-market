@@ -2225,3 +2225,30 @@ body {
 .wishlist-btn.active,.heart-btn.active{background:#fff0f0 !important;color:#e4002b !important}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#111827;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:999;transition:.3s;opacity:0}
 #toast.show{transform:translateX(-50%);opacity:1}
+
+
+/* Mobile fixed bottom navigation */
+.bottom-nav{display:none}
+@media(max-width:768px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom)) !important}
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:10040;
+    display:flex;align-items:center;justify-content:space-around;
+    min-height:62px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    background:#fff;border-top:1px solid #e8e8e8;
+    box-shadow:0 -3px 14px rgba(0,0,0,.08);
+  }
+  .bottom-nav a{
+    position:relative;flex:1;min-width:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;
+    color:#555;text-decoration:none;font-size:11px;font-weight:600;
+  }
+  .bottom-nav a span{font-size:20px;line-height:23px}
+  .bottom-nav a.active{color:#f68b1e}
+  .bottom-nav a b{
+    position:absolute;top:-2px;left:calc(50% + 9px);
+    min-width:16px;height:16px;padding:0 4px;border-radius:10px;
+    background:#e53935;color:#fff;font-size:10px;line-height:16px;text-align:center;
+  }
+  .bottom-nav a b[hidden]{display:none}
+}
