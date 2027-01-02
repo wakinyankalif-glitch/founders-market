@@ -319,6 +319,8 @@
   flashEl.innerHTML = featured.map(card).join("");
 }
 
+let shelvesRenderedProductCount = -1;
+
 function showShelves() {
   campaignStripIndex = 0;
   campaignUsedIds = new Set();
@@ -770,6 +772,7 @@ function showShelves() {
   gridEl.hidden = true;
   gridEl.innerHTML = "";
   if (resultLineEl) resultLineEl.hidden = true;
+  shelvesRenderedProductCount = allProducts.length;
 }
 
 
@@ -777,17 +780,14 @@ function showShelves() {
     const search = (searchEl?.value || "").toLowerCase().trim();
     let list = [...allProducts];
 
+    // Apply real user filters only. Featured is a sort mode, never a category.
     if (activeCategory !== "All") {
       list = list.filter(p => String(p.category_id) === String(activeCategory));
     }
     if (promoFilter === "food") {
-      list = list.filter(p =>
-        String(p.category_id || "").trim().toLowerCase() === foodCategoryId.toLowerCase()
-      );
-    }
-    if (promoFilter && ["freshHome","phonesAudio","savings","top","beauty","fashion","laptops","laptopBags","laptopMouse","laptopChargers","laptopHeadphones"].includes(promoFilter)) {
+      list = list.filter(p => String(p.category_id || "").trim().toLowerCase() === foodCategoryId.toLowerCase());
+    } else if (promoFilter && ["freshHome","phonesAudio","savings","top","beauty","fashion","laptops","laptopBags","laptopMouse","laptopChargers","laptopHeadphones"].includes(promoFilter)) {
       list = list.filter(p => isEligibleHomepageProduct(p,promoFilter));
-      list = sortHomepageProducts(list);
     }
     if (search) {
       list = list.filter(p =>
@@ -795,28 +795,71 @@ function showShelves() {
         String(p.description || "").toLowerCase().includes(search)
       );
     }
-    if (sortEl?.value === "low") list.sort((a, b) => Number(a.price_ugx || 0) - Number(b.price_ugx || 0));
-    if (sortEl?.value === "high") list.sort((a, b) => Number(b.price_ugx || 0) - Number(a.price_ugx || 0));
 
-    shelvesEl.hidden = true;
-    if (campaignSlot) { campaignSlot.hidden = true; campaignSlot.innerHTML = ""; }
+    const salesOf = p => Number(p.sales_count ?? p.total_sales ?? p.order_count ?? p.orders_count ?? p.sold_count ?? p.units_sold ?? p.purchase_count ?? 0) || 0;
+    const ratingOf = p => Number(p.rating ?? p.average_rating ?? p.avg_rating ?? 0) || 0;
+    if (sortEl?.value === "low") {
+      list.sort((a,b) => Number(a.price_ugx || 0) - Number(b.price_ugx || 0));
+    } else if (sortEl?.value === "high") {
+      list.sort((a,b) => Number(b.price_ugx || 0) - Number(a.price_ugx || 0));
+    } else {
+      list.sort((a,b) =>
+        ratingOf(b) - ratingOf(a) ||
+        salesOf(b) - salesOf(a) ||
+        (Date.parse(b.created_at || "") || 0) - (Date.parse(a.created_at || "") || 0)
+      );
+    }
+
+    // Keep homepage shelves visible regardless of category, search or sort.
+    shelvesEl.hidden = false;
+    if (campaignSlot) campaignSlot.hidden = false;
     gridEl.hidden = false;
     if (resultLineEl) resultLineEl.hidden = false;
     const count = document.getElementById("resultCount");
     if (count) count.textContent = list.length + " products";
-    gridEl.innerHTML = list.length ? list.map(card).join("") : "<p>No matching products found.</p>";
+
+    if (list.length) {
+      gridEl.innerHTML = list.map(card).join("");
+    } else {
+      const hasUserFilter = Boolean(search || activeCategory !== "All" || promoFilter);
+      gridEl.innerHTML = hasUserFilter
+        ? '<div class="fm-no-results"><p>No matching products found.</p><button type="button" data-clear-filters>Clear Filters</button></div>'
+        : '<p class="fm-empty-catalogue">Products are temporarily unavailable. Please refresh.</p>';
+    }
   }
 
   function renderHomepage() {
     renderFlashDeals();
-    if (activeCategory === "All" && !promoFilter && !(searchEl?.value || "").trim()) showShelves();
-    else showGrid();
+    if (shelvesRenderedProductCount !== allProducts.length || !shelvesEl.children.length) showShelves();
+    const hasUserFilter = activeCategory !== "All" || Boolean(promoFilter) || Boolean((searchEl?.value || "").trim());
+    if (hasUserFilter) {
+      showGrid();
+    } else {
+      shelvesEl.hidden = false;
+      gridEl.hidden = true;
+      gridEl.innerHTML = "";
+      if (resultLineEl) resultLineEl.hidden = true;
+      if (campaignSlot) campaignSlot.hidden = false;
+    }
   }
 
   // Replace the global renderer used by category controls and product loading.
   renderProducts = renderHomepage;
   searchEl?.addEventListener("input", renderHomepage);
   sortEl?.addEventListener("change", renderHomepage);
+  gridEl.addEventListener("click", event => {
+    if (!event.target.closest("[data-clear-filters]")) return;
+    activeCategory = "All";
+    promoFilter = "";
+    if (searchEl) searchEl.value = "";
+    if (sortEl) sortEl.value = "featured";
+    renderCategories();
+    renderHomepage();
+  });
+  window.addEventListener("fm:products-loaded", () => {
+    shelvesRenderedProductCount = -1;
+    renderHomepage();
+  });
 
   // Full-width product-card Add to Cart action.
   document.addEventListener("click", event => {
