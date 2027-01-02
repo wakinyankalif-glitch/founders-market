@@ -119,8 +119,15 @@
   };
   const sortPhoneHomepageProducts = items => sortHomepageProducts(items);
   function applyPromoFilter(key) {
-    promoFilter = key === "all" ? "" : key;
-    activeCategory = "All";
+    // Food is a real Supabase category, not a title-keyword-only promotion.
+    // Filter by its exact category UUID so every active Food product is returned.
+    if (key === "food") {
+      activeCategory = foodCategoryId;
+      promoFilter = "";
+    } else {
+      promoFilter = key === "all" ? "" : key;
+      activeCategory = "All";
+    }
     if (searchEl) searchEl.value = "";
     renderCategories();
     renderHomepage();
