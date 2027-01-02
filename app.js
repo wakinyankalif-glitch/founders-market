@@ -1216,72 +1216,54 @@ async function loadProducts() {
   setProductLoading(true);
   let firstBatchShown = false;
   try {
-    // Render a small first batch quickly. The remaining catalogue loads in the background.
+    // Use the Supabase client so API-key handling, headers and pagination
+    // follow the supported SDK path instead of a hand-built REST request.
+    if (!window.supabase?.createClient) throw new Error("Supabase client library did not load.");
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const pageSize = 40;
-    const endpoint = `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active`;
-    const firstController = new AbortController();
-    const firstTimeout = setTimeout(() => firstController.abort(), 20000);
-    let firstResponse;
-    try {
-      firstResponse = await fetch(endpoint, {
-        headers: { apikey: SUPABASE_KEY, Range: `0-${pageSize - 1}`, Prefer: "count=exact" },
-        signal: firstController.signal
-      });
-    } finally {
-      clearTimeout(firstTimeout);
-    }
-    if (!firstResponse.ok) throw new Error(await firstResponse.text());
+    const { data: firstPage, error: firstError, count: totalCount } = await client
+      .from("products")
+      .select("*", { count: "exact" })
+      .eq("Active", "active")
+      .range(0, pageSize - 1);
+    if (firstError) throw firstError;
+    if (!Array.isArray(firstPage)) throw new Error("Supabase returned an unexpected products response.");
 
-    const firstPage = await firstResponse.json();
     allProducts = firstPage;
     renderCategories();
     renderProducts();
     renderCart();
-
-    // Do not keep the full-screen logo visible while the rest of the catalogue downloads.
     setProductLoading(false);
     firstBatchShown = true;
 
-    const contentRange = firstResponse.headers.get("content-range") || "";
-    const totalMatch = contentRange.match(/\/(\d+)$/);
-    const totalCount = totalMatch ? Number(totalMatch[1]) : null;
-
-    if (totalCount !== null && totalCount > firstPage.length) {
+    const total = Number.isFinite(totalCount) ? totalCount : firstPage.length;
+    if (total > firstPage.length) {
       const starts = [];
-      for (let from = pageSize; from < totalCount; from += pageSize) starts.push(from);
+      for (let from = pageSize; from < total; from += pageSize) starts.push(from);
       const pages = await Promise.all(starts.map(async from => {
-        const response = await fetch(endpoint, {
-          headers: { apikey: SUPABASE_KEY, Range: `${from}-${from + pageSize - 1}` }
-        });
-        if (!response.ok) throw new Error(await response.text());
-        return response.json();
+        const { data, error } = await client
+          .from("products")
+          .select("*")
+          .eq("Active", "active")
+          .range(from, from + pageSize - 1);
+        if (error) throw error;
+        return Array.isArray(data) ? data : [];
       }));
       allProducts = [...firstPage, ...pages.flat()];
       renderProducts();
-      const directId=new URLSearchParams(location.search).get("product");if(directId)openProductDetails(directId);
-      renderCart();
-    } else if (totalCount === null && firstPage.length === pageSize) {
-      let from = pageSize;
-      const pages = [];
-      while (true) {
-        const response = await fetch(endpoint, {
-          headers: { apikey: SUPABASE_KEY, Range: `${from}-${from + pageSize - 1}` }
-        });
-        if (!response.ok) throw new Error(await response.text());
-        const page = await response.json();
-        pages.push(...page);
-        if (page.length < pageSize) break;
-        from += pageSize;
-      }
-      allProducts = [...firstPage, ...pages];
-      renderProducts();
-      const directId=new URLSearchParams(location.search).get("product");if(directId)openProductDetails(directId);
       renderCart();
     }
-    console.log("Loaded active products:", allProducts.length);
+
+    const directId = new URLSearchParams(location.search).get("product");
+    if (directId) openProductDetails(directId);
+    console.log("Loaded active products:", allProducts.length, "of", total);
   } catch (error) {
     console.error("Product loading error:", error);
-    if (!allProducts.length) grid.innerHTML = "<p>Products could not be loaded. Please try again.</p>";
+    const detail = String(error?.message || error || "Unknown loading error");
+    if (!allProducts.length) {
+      grid.innerHTML = `<div class="fm-products-load-error"><p>Products could not be loaded.</p><small>${escapeHTML(detail)}</small><button type="button" id="fmRetryProducts">Try Again</button></div>`;
+      document.getElementById("fmRetryProducts")?.addEventListener("click", loadProducts);
+    }
   } finally {
     if (!firstBatchShown) setProductLoading(false);
   }
