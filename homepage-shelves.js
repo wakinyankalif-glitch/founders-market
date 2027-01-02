@@ -96,7 +96,7 @@
 
         ${image
           ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy">`
-          : `<div class="product-no-image">Image unavailable</div>`}
+          : `<div class="fm-image-placeholder"><span>IMAGE TODO</span><strong>${name}</strong></div>`}
 
         <button class="fm-wishlist-button${isSaved ? " is-saved" : ""}"
           type="button" data-wishlist-id="${id}"
