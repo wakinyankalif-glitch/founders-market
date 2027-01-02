@@ -3305,3 +3305,155 @@ main, #shop{width:100%;max-width:1200px;margin:0 auto;padding:0}
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
   }
 }
+
+
+/* Phase 3 — auto-sliding promotional banner and Jumia-style category rail */
+.fm-category-shortcuts {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start;
+  gap: 13px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  padding: 11px 12px 13px !important;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.fm-category-shortcuts::-webkit-scrollbar { display: none; }
+.fm-category-shortcut {
+  display: flex !important;
+  flex: 0 0 66px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px !important;
+  min-width: 66px;
+  padding: 0 !important;
+  border: 0;
+  background: transparent;
+  color: #172238;
+  font-size: 11px !important;
+  font-weight: 750;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+.fm-category-shortcut span {
+  display: grid;
+  place-items: center;
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 50%;
+  background: #f0f3fa;
+  box-shadow: inset 0 0 0 1px #e6eaf2;
+  font-size: 27px !important;
+}
+.fm-banner-wrap {
+  margin: 12px 12px 16px;
+}
+.fm-delivery-banner {
+  position: relative;
+  display: block !important;
+  min-height: 174px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 15px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(115deg,#40118d 0%,#6334bb 58%,#ff7900 100%);
+}
+.fm-banner-slide {
+  display: none;
+  min-height: 174px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 17px;
+  animation: fmBannerIn .35s ease both;
+}
+.fm-banner-slide.is-active { display: flex; }
+.fm-banner-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 74%;
+}
+.fm-banner-slide h1 {
+  margin: 5px 0;
+  color: #fff;
+  font-size: clamp(23px,6vw,34px);
+  line-height: 1.05;
+  font-weight: 900;
+}
+.fm-banner-slide h1 strong { color: #ffd32a; }
+.fm-banner-slide p {
+  margin: 7px 0 10px;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.fm-banner-slide a {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 22px;
+  background: #ffc400;
+  color: #171717;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 900;
+}
+.fm-banner-slide-deals { background: linear-gradient(115deg,#a92812,#f36a00 62%,#ffb000); }
+.fm-banner-slide-laptops { background: linear-gradient(115deg,#082b55,#1269a5 62%,#17a4ad); }
+.fm-banner-slide .fm-delivery-art {
+  position: relative;
+  flex: 0 0 auto;
+  font-size: 61px;
+  line-height: 1;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 5px 5px #0004);
+}
+.fm-banner-slide .fm-delivery-art span {
+  position: absolute;
+  right: -4px;
+  bottom: -5px;
+  font-size: 30px;
+}
+.fm-banner-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 0 0;
+}
+.fm-banner-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c8cbd2;
+  cursor: pointer;
+  transition: width .2s ease, background .2s ease;
+}
+.fm-banner-dot.is-active {
+  width: 20px;
+  border-radius: 8px;
+  background: #f47700;
+}
+@keyframes fmBannerIn {
+  from { opacity: .55; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (max-width: 480px) {
+  .fm-banner-wrap { margin: 9px 9px 12px; }
+  .fm-banner-slide { min-height: 158px; padding: 14px 13px; }
+  .fm-banner-copy { max-width: 76%; }
+  .fm-banner-slide .fm-delivery-art { font-size: 49px; }
+  .fm-banner-slide .fm-delivery-art span { font-size: 25px; }
+  .fm-category-shortcut { flex-basis: 62px; min-width: 62px; }
+  .fm-category-shortcut span { width: 50px !important; height: 50px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-banner-slide { animation: none; }
+}
