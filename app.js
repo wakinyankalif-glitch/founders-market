@@ -29,6 +29,8 @@ const checkoutButton = document.getElementById("checkoutButton");
 
 const refreshButton = document.getElementById("refreshProducts");
 
+const FM_CART_ICON = "<svg class=\"fm-cart-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"10\" cy=\"20\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"20\" r=\"1.5\" fill=\"currentColor\"/></svg>";
+
 // Full-screen Founders Market opening splash; dismisses on first products or after 1.2s.
 const productLoadingIndicator = document.createElement("div");
 productLoadingIndicator.id = "fmProductLoading";
@@ -497,7 +499,7 @@ function openProductDetails(productId) {
           </div>
           <div class="fm-product-stock ${stockQty > 0 ? "" : "is-request"}">${escapeHTML(stockText)}</div>
           <div class="fm-product-actions">
-            <button type="button" class="fm-product-buy" id="fmProductBuy">${supplierOrder ? "Request a Quote" : "Add to Shopping Bag"}</button>
+            <button type="button" class="fm-product-buy add-to-cart-btn" id="fmProductBuy">${supplierOrder ? "Request a Quote" : `${FM_CART_ICON}<span>Add to Cart</span>`}</button>
             <button type="button" class="fm-product-cart" id="fmProductAdd">${supplierOrder ? "Contact Seller" : "Order Now"}</button>
           </div>
           <div class="fm-product-delivery">
@@ -526,7 +528,7 @@ function openProductDetails(productId) {
                 <p class="fm-related-price">${itemSupplier ? "Price on request" : formatUGX(item.price_ugx)}</p>
                 <div class="fm-related-actions">
                   <button type="button" class="fm-related-view" data-product-id="${itemId}">View Product</button>
-                  <button type="button" class="fm-related-add" data-product-id="${itemId}" data-supplier="${itemSupplier}">${itemSupplier ? "Request Quote" : "Add to Bag"}</button>
+                  <button type="button" class="fm-related-add add-to-cart-btn" data-product-id="${itemId}" data-supplier="${itemSupplier}">${itemSupplier ? "Request Quote" : `${FM_CART_ICON}<span>Add to Cart</span>`}</button>
                 </div>
               </article>`;
           }).join("")}
@@ -538,9 +540,8 @@ function openProductDetails(productId) {
   detailsViewer.style.display = "block";
 
   const addProductToBag = () => {
-    closeProductDetails();
-    if (supplierOrder) requestSupplierQuote(productId);
-    else addToCart(productId);
+    if (supplierOrder) { requestSupplierQuote(productId); return; }
+    window.fmSetAddedButton?.(document.getElementById("fmProductBuy"), productId, "Add to Cart");
   };
   document.getElementById("fmProductBuy")?.addEventListener("click", addProductToBag);
   document.getElementById("fmProductAdd")?.addEventListener("click", () => {
@@ -586,9 +587,7 @@ detailsContent.addEventListener("click", event => {
     if (addButton.dataset.supplier === "true") {
       requestSupplierQuote(relatedId);
     } else {
-      addToCart(relatedId, false);
-      addButton.textContent = "Added to Bag ✓";
-      addButton.classList.add("is-added");
+      window.fmSetAddedButton?.(addButton, relatedId, "Add to Cart");
     }
   }
 });
@@ -869,12 +868,8 @@ function renderProducts() {
           </strong>
           ${discountPercent && !supplierOrder ? `<del class="fm-card-old-price">${formatUGX(originalPrice)}</del>` : ""}
 
-          <button
-            class="add-to-cart"
-            data-product-id="${id}"
-            data-supplier="${supplierOrder}"
-          >
-            ${supplierOrder ? "Request Supplier Quote" : "Add to Cart"}
+          <button type="button" class="add-to-cart add-to-cart-btn" data-product-id="${id}" data-supplier="${supplierOrder}">
+            ${supplierOrder ? "Request Supplier Quote" : `${FM_CART_ICON}<span>Add to Cart</span>`}
           </button>
 
           <button
@@ -1055,11 +1050,11 @@ window.fmQuickAddProduct = function(productId) {
 window.fmSetAddedButton = function(button, productId, defaultLabel = "Add to Cart") {
   const added = window.fmQuickAddProduct?.(productId);
   if (!added || !button) return !!added;
-  button.textContent = "✓ Added";
+  button.innerHTML = `<svg class="fm-check-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Added</span>`;
   button.classList.add("is-added");
   window.clearTimeout(button._fmAddedTimer);
   button._fmAddedTimer = window.setTimeout(() => {
-    button.textContent = defaultLabel;
+    button.innerHTML = `${FM_CART_ICON}<span>${defaultLabel}</span>`;
     button.classList.remove("is-added");
   }, 1500);
   return true;
