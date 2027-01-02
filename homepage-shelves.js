@@ -945,7 +945,7 @@ function showShelves() {
   shelvesEl.addEventListener("keydown", event => {
     if ((event.key !== "Enter" && event.key !== " ") || !event.target.matches("[data-product-id][role='link']")) return;
     event.preventDefault();
-    openProductQuickView(event.target.dataset.productId);
+    openProductDetails(event.target.dataset.productId);
   });
 
   // IN-FLOW ADVERTISING: independent products, filtered against the live catalogue.
