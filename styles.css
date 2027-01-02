@@ -3008,3 +3008,7 @@ body.fm-quick-view-open .bottom-nav{visibility:hidden!important;pointer-events:n
     scroll-margin-top:148px!important;
   }
 }
+
+/* Product detail bottom actions: black Add to Cart and orange Buy Now. */
+#productDetailsViewer .fm-product-buy{background:#111!important;border-color:#111!important;color:#fff!important}
+#productDetailsViewer .fm-product-cart{background:#F68B1E!important;border-color:#F68B1E!important;color:#fff!important}
