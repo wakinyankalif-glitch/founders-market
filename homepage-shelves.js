@@ -22,6 +22,30 @@
     freshHome: /sofa|chair|table|bed|mattress|cabinet|kitchen|sink|cookware|pot|pan|blender|kettle|curtain|wardrobe|shelf|furniture|dining|dresser|vanity|laundry|shoe storage/i,
     phonesAudio: /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel|earbud|earphone|headphone|speaker|soundbar|audio|subwoofer|stereo|airpods|buds|microphone/i,
     savings: /television|smart tv|led tv|oled|qled|\btv\b|fridge|refrigerator|freezer|cooker|microwave|oven|stove/i,
+    "shoes": /shoe|sneaker|trainer|heel|sandal|boot/i,
+    "bags": /bag|handbag|backpack|purse/i,
+    "watches": /watch|wristwatch/i,
+    "sunglasses": /sunglasses|eyewear/i,
+    "cooking-oil": /cooking oil|sunflower oil|vegetable oil|olive oil/i,
+    "baby-food": /cerelac|baby food|infant cereal|formula/i,
+    "meat": /beef|chicken|goat|pork|meat|liver|mince/i,
+    "drinks": /juice|water|soda|drink|beverage|milk/i,
+    "earbuds": /earbud|earphone|headphone|airpods/i,
+    "phone-cases": /phone case|phone cover|mobile case/i,
+    "chargers": /charger|charging cable|power adapter/i,
+    "smart-watch": /smartwatch|smart watch|fitness watch/i,
+    "soundbar": /soundbar|home theatre|speaker/i,
+    "tv-stand": /tv stand|television stand|media console/i,
+    "fridge": /fridge|refrigerator|freezer/i,
+    "cooker": /cooker|stove|oven|hot plate/i,
+    "sofa": /sofa|couch|settee/i,
+    "bed": /bed frame|bed|mattress/i,
+    "dining": /dining table|dining set|dining chair/i,
+    "curtains": /curtain|drape/i,
+    "skincare": /skincare|skin care|lotion|serum|cream|cleanser/i,
+    "perfume": /perfume|fragrance|body spray/i,
+    "hair": /hair|shampoo|conditioner|wig|braid|curler/i,
+    "makeup": /makeup|cosmetic|lipstick|foundation|mascara/i,
     top: /./i
   };
   const homeCategoryId = "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a";
@@ -341,18 +365,78 @@ function showShelves() {
       </div><div class="shelf-track">${items.slice(0,10).map(card).join("")}</div>
     </section>` : "";
   const firstNamedProduct = pattern => activePool.find(p => pattern.test(nameOf(p)) && p.image_url);
-  const homepageAds = [
-    {key:"audio",theme:"navy",title:"EARBUDS & AUDIO",category:"AUDIO",subtitle:"Oraimo, Sony, JBL from UGX 50,000",action:"Shop Now",image:firstNamedProduct(/earbuds?|earphones?/i) || firstNamedProduct(/headphones?/i)},
-    {key:"fridges",theme:"orange",title:"FRIDGES & FREEZERS",category:"APPLIANCES",subtitle:"Hisense, LG, Samsung - Pay on Delivery",action:"Shop Now",image:firstNamedProduct(/fridge|refrigerator/i) || activePool.find(p=>/freezer/i.test(nameOf(p)) && !/chest/i.test(nameOf(p)) && p.image_url)},
-    {key:"fashion",theme:"purple",title:"FASHION SALE",category:"FASHION",subtitle:"Shoes, Bags & Clothes from UGX 30,000",action:"Shop Now",image:fashionProducts.find(p=>p.image_url)},
-    {key:"beauty",theme:"teal",title:"BEAUTY ESSENTIALS",category:"BEAUTY",subtitle:"Skincare & Personal Care from UGX 15,000",action:"Shop Now",image:beautyProducts.find(p=>p.image_url)},
-    {key:"computing",theme:"red",title:"LAPTOPS & COMPUTING",category:"COMPUTING",subtitle:"HP, Dell, Lenovo from UGX 850,000",action:"Shop Now",image:firstNamedProduct(/laptop|notebook|macbook|chromebook/i)},
-    {key:"all",theme:"green",title:"PAY ON DELIVERY",category:"DELIVERY",subtitle:"Kampala, Wakiso, Mukono - Order on WhatsApp",action:"Order Now",image:activePool.find(p=>p.image_url)}
-  ];
-  const renderHomepageAd = ad => {
-    const image = ad.image?.image_url ? `<img class="fm-category-ad-image" src="${esc(ad.image.image_url)}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true">` : "";
-    return `<a class="fm-category-ad fm-category-ad-${ad.theme}" href="#productGrid" data-fm-ad-filter="${ad.key}" aria-label="${esc(ad.title)}. ${esc(ad.subtitle)}. ${esc(ad.action)}">
-      <span class="fm-category-ad-copy"><span class="fm-category-ad-label">AD · ${esc(ad.category)}</span><strong>${esc(ad.title)}</strong><small>${esc(ad.subtitle)}</small><span class="fm-category-ad-action">${esc(ad.action)} <b>→</b></span></span>${image}</a>`;
+  const adDefinitions = {
+    fashion: [
+      ["Shoes","shoes","shoe|sneaker|trainer|heel|sandal|boot"],
+      ["Bags","bags","bag|handbag|backpack|purse"],
+      ["Watches","watches","watch|wristwatch"],
+      ["Sunglasses","sunglasses","sunglasses|eyewear"]
+    ],
+    grocery: [
+      ["Cooking Oil","cooking-oil","cooking oil|sunflower oil|vegetable oil|olive oil"],
+      ["Baby Food","baby-food","cerelac|baby food|infant cereal|formula"],
+      ["Meat","meat","beef|chicken|goat|pork|meat|liver|mince"],
+      ["Drinks","drinks","juice|water|soda|drink|beverage|milk"]
+    ],
+    phones: [
+      ["Earbuds","earbuds","earbud|earphone|headphone|airpods"],
+      ["Phone Cases","phone-cases","phone case|phone cover|mobile case"],
+      ["Chargers","chargers","charger|charging cable|power adapter"],
+      ["Smart Watch","smart-watch","smartwatch|smart watch|fitness watch"]
+    ],
+    tvs: [
+      ["Soundbar","soundbar","soundbar|home theatre|speaker"],
+      ["TV Stand","tv-stand","tv stand|television stand|media console"],
+      ["Fridge","fridge","fridge|refrigerator|freezer"],
+      ["Cooker","cooker","cooker|stove|oven|hot plate"]
+    ],
+    home: [
+      ["Sofa","sofa","sofa|couch|settee"],
+      ["Bed","bed","bed frame|bed|mattress"],
+      ["Dining","dining","dining table|dining set|dining chair"],
+      ["Curtains","curtains","curtain|drape"]
+    ],
+    beauty: [
+      ["Skincare","skincare","skincare|skin care|lotion|serum|cream|cleanser"],
+      ["Perfume","perfume","perfume|fragrance|body spray"],
+      ["Hair","hair","hair|shampoo|conditioner|wig|braid|curler"],
+      ["Makeup","makeup","makeup|cosmetic|lipstick|foundation|mascara"]
+    ]
+  };
+  const adRows = {
+    fashion: adDefinitions.fashion,
+    grocery: adDefinitions.grocery,
+    phones: adDefinitions.phones,
+    tvs: adDefinitions.tvs,
+    home: adDefinitions.home,
+    beauty: adDefinitions.beauty
+  };
+  const findSquareAdProduct = (key, pattern) => {
+    const matcher = new RegExp(pattern, "i");
+    const candidates = activePool.filter(p => matcher.test(nameOf(p)));
+    const categoryByKey = {
+      fashion:"af0fd1b2-4071-43f2-bf71-5765167c3093",
+      grocery:foodId,
+      phones:electronicsId,
+      tvs:electronicsId,
+      home:"d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a",
+      beauty:beautyId
+    };
+    return candidates.find(p => String(p.category_id) === categoryByKey[key]) || candidates[0] || null;
+  };
+  const renderSquareAd = (ad, sectionKey) => {
+    const product = findSquareAdProduct(sectionKey, ad[2]);
+    if (!product?.image_url) return "";
+    const filterKey = ad[1];
+    return `<a class="fm-square-ad" href="#productGrid" data-fm-ad-filter="${filterKey}" aria-label="Shop ${esc(ad[0])}">
+      <img class="fm-square-ad-image" src="${esc(product.image_url)}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.closest('.fm-square-ad').hidden=true">
+      <span class="fm-square-ad-ad">AD</span>
+      <span class="fm-square-ad-copy"><strong>${esc(ad[0])}</strong><small>from UGX 50,000</small><b>Shop</b></span>
+    </a>`;
+  };
+  const renderSquareAdRow = (key) => {
+    const tiles = (adRows[key] || []).map(ad => renderSquareAd(ad,key)).join("");
+    return tiles ? `<div class="fm-square-ad-row" aria-label="Sponsored ${key} categories">${tiles}</div>` : "";
   };
   // Assign each catalogue product to the first matching homepage section only.
   // Priority follows the visible section order; no product can repeat in a later row.
@@ -371,7 +455,7 @@ function showShelves() {
     {title:"Home",subtitle:"New Year Essentials • Make home feel better",categoryId:"d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a",items:uniqueSectionItems(homeCategoryProducts)},
     {title:"Beauty",subtitle:"New Year Essentials • Everyday self-care",categoryId:beautyId,items:uniqueSectionItems(beautyProducts)}
   ];
-  const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.categoryId,row.items)+renderHomepageAd(homepageAds[index])).join("");
+  const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.categoryId,row.items)+renderSquareAdRow(["fashion","grocery","tvs","phones","home","beauty"][index])).join("");
   shelvesEl.innerHTML = shelfMarkup;
 
 
