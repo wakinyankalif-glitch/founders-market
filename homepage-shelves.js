@@ -91,15 +91,20 @@
     if (/earbud|earphone|headphone|speaker|soundbar|audio|subwoofer|stereo|airpods|buds|microphone/i.test(name)) return 0;
     return 0;
   };
-  const sortHomepageProducts = items => [...items].sort((a,b) =>
-    popularityScore(b)-popularityScore(a) || Number(a.price_ugx||0)-Number(b.price_ugx||0) || homepageName(a).localeCompare(homepageName(b))
-  );
-  const sortPhoneHomepageProducts = items => [...items].sort((a,b) =>
-    phoneBrandPriority(b)-phoneBrandPriority(a) ||
-    Number(b.price_ugx||0)-Number(a.price_ugx||0) ||
-    popularityScore(b)-popularityScore(a) ||
-    homepageName(a).localeCompare(homepageName(b))
-  );
+  // Prefer newest catalogue records; use a Fisher–Yates shuffle when timestamps are absent.
+  const sortHomepageProducts = items => {
+    const copy = [...items];
+    const stamp = p => Date.parse(p.created_at || p.updated_at || "") || 0;
+    if (copy.some(p => stamp(p) > 0)) {
+      return copy.sort((a,b) => stamp(b)-stamp(a));
+    }
+    for (let i=copy.length-1;i>0;i--) {
+      const j=Math.floor(Math.random()*(i+1));
+      [copy[i],copy[j]]=[copy[j],copy[i]];
+    }
+    return copy;
+  };
+  const sortPhoneHomepageProducts = items => sortHomepageProducts(items);
   function applyPromoFilter(key) {
     promoFilter = key === "all" ? "" : key;
     activeCategory = "All";
@@ -277,7 +282,7 @@
   function renderFlashDeals() {
   if (!flashEl) return;
 
-  const featured = allProducts
+  const featured = sortHomepageProducts(allProducts
     .filter(product => {
       const active = String(product.Active || "").toLowerCase() === "active";
       const eligible = product.fulfillment_type !== "supplier_order";
@@ -286,8 +291,7 @@
       const manuallySelected = product.is_flash_sale === true ||
         product.flash_sale_selected === true || product.flash_sale === true;
       return active && eligible && price > 0 && oldPrice > price && (oldPrice > price || manuallySelected);
-    })
-    .slice(0, 4);
+    })).slice(0, 20);
 
   const flashSection = flashEl.closest(".fm-flash-section");
   if (!featured.length) {
@@ -346,23 +350,37 @@ function showShelves() {
       !excludedHomepageTerms.test(nameOf(p));
   });
   const sectionProducts = key => sortHomepageProducts(activePool.filter(p => isEligibleHomepageProduct(p,key)));
+  // This catalogue record currently points to a mismatched handbag image.
+  // Keep it out of homepage shelves until its product image is corrected.
+  const homepageImageMismatchIds = new Set(["80c72e90-e94d-4171-8b5d-a6cae09e2964"]);
   const categoryProducts = categoryId => sortHomepageProducts(
-    activePool.filter(product => String(product.category_id) === String(categoryId))
+    activePool.filter(product =>
+      String(product.category_id) === String(categoryId) &&
+      !homepageImageMismatchIds.has(String(product["Founders Sample Products"]))
+    )
   );
   const electronicsProducts = categoryProducts(electronicsId);
   const fashionProducts = categoryProducts("af0fd1b2-4071-43f2-bf71-5765167c3093");
   const groceryProducts = categoryProducts(foodId);
-  const televisionProducts = electronicsProducts.filter(product => /television|\btv\b|smart tv|led tv|oled|qled/i.test(nameOf(product)));
-  const phoneProducts = sortPhoneHomepageProducts(electronicsProducts.filter(product =>
-    /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel/i.test(nameOf(product))
-  ));
+  const isPhoneProduct = product =>
+    /phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel/i.test(nameOf(product));
+  const phoneProducts = sortPhoneHomepageProducts(electronicsProducts.filter(isPhoneProduct));
+  // The TVs/Electronics row uses the remaining Electronics catalogue, avoiding repeats with Phones.
+  const televisionProducts = sortHomepageProducts(electronicsProducts.filter(product => !isPhoneProduct(product)));
   const homeCategoryProducts = categoryProducts("d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a");
   const beautyProducts = categoryProducts(beautyId);
+  const viewAllCard = categoryId => `
+    <article class="product-card fm-view-all-card" data-view-all-category="${categoryId}" role="button" tabindex="0" aria-label="View all products">
+      <div class="product-image fm-view-all-image" style="display:flex;align-items:center;justify-content:center;background:#fff7ed">
+        <span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#F68B1E;color:#fff;font-size:36px;font-weight:700">→</span>
+      </div>
+      <div class="product-info"><h3>View All</h3><strong class="fm-card-price">Explore all products</strong></div>
+    </article>`;
   const section = (title, subtitle, categoryId, items) => items.length ? `
     <section class="product-shelf fm-home-row">
       <div class="fm-home-row-heading"><div class="fm-home-row-copy"><h3 class="fm-home-row-title">${title}</h3>${subtitle ? `<p class="fm-home-row-subtitle">${subtitle}</p>` : ""}</div>
         <button class="shelf-explore fm-home-arrow" type="button" data-shelf-category="${categoryId}" aria-label="See all ${title}">→</button>
-      </div><div class="shelf-track">${items.slice(0,10).map(card).join("")}</div>
+      </div><div class="shelf-track">${items.slice(0,20).map(card).join("")}${viewAllCard(categoryId)}</div>
     </section>` : "";
   const firstNamedProduct = pattern => activePool.find(p => pattern.test(nameOf(p)) && p.image_url);
   const adDefinitions = {
@@ -450,8 +468,8 @@ function showShelves() {
   const rowData = [
     {title:"Fit Looks",subtitle:"New Year Essentials • Fresh styles",categoryId:"af0fd1b2-4071-43f2-bf71-5765167c3093",items:uniqueSectionItems(fashionProducts)},
     {title:"Grocery",subtitle:"New Year Essentials • Everyday favourites",categoryId:foodId,items:uniqueSectionItems(groceryProducts)},
-    {title:"Big Screen TVs",subtitle:"New Year Essentials • Upgrade your entertainment",categoryId:electronicsId,items:uniqueSectionItems(televisionProducts)},
     {title:"Phones",subtitle:"New Year Essentials • Stay connected",categoryId:electronicsId,items:uniqueSectionItems(phoneProducts)},
+    {title:"TVs & Electronics",subtitle:"New Year Essentials • Upgrade your technology",categoryId:electronicsId,items:uniqueSectionItems(televisionProducts)},
     {title:"Home",subtitle:"New Year Essentials • Make home feel better",categoryId:"d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a",items:uniqueSectionItems(homeCategoryProducts)},
     {title:"Beauty",subtitle:"New Year Essentials • Everyday self-care",categoryId:beautyId,items:uniqueSectionItems(beautyProducts)}
   ];
@@ -825,6 +843,18 @@ function showShelves() {
     if (homeFilter) {
       activeCategory = "All"; promoFilter = homeFilter.dataset.homeFilter || "";
       if (searchEl) searchEl.value = "";
+      renderHomepage();
+      document.getElementById("shop")?.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
+    const viewAll = event.target.closest("[data-view-all-category]");
+    if (viewAll) {
+      event.preventDefault();
+      event.stopPropagation();
+      activeCategory = viewAll.dataset.viewAllCategory;
+      promoFilter = "";
+      if (searchEl) searchEl.value = "";
+      renderCategories();
       renderHomepage();
       document.getElementById("shop")?.scrollIntoView({behavior:"smooth",block:"start"});
       return;
