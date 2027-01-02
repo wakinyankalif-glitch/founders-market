@@ -2781,3 +2781,36 @@ body.fm-quick-view-open .bottom-nav{visibility:hidden!important;pointer-events:n
 }
 .fm-flash-deals>.product-card{min-width:0}
 .fm-flash-section[hidden]{display:none!important}
+
+
+/* Jan 2 2027 — larger product photos in the marketplace catalogue */
+#productGrid .product-card .product-image,
+.product-grid .product-card .product-image{
+  height:280px!important;
+  min-height:280px!important;
+  padding:5px!important;
+  overflow:hidden!important;
+}
+#productGrid .product-card .product-image img,
+.product-grid .product-card .product-image img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+@media(max-width:800px){
+  #productGrid .product-card .product-image,
+  .product-grid .product-card .product-image{
+    height:240px!important;
+    min-height:240px!important;
+    padding:4px!important;
+  }
+}
+@media(max-width:520px){
+  #productGrid .product-card .product-image,
+  .product-grid .product-card .product-image{
+    height:225px!important;
+    min-height:225px!important;
+    padding:3px!important;
+  }
+}
