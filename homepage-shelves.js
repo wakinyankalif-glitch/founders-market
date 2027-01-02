@@ -226,6 +226,7 @@ function showShelves() {
   const productPool = allProducts.filter(p =>
     String(p.Active || "").toLowerCase() === "active" && p.image_url
   );
+  setHeroProductImages();
 
   // Curated homepage adverts: one attractive, active, image-ready catalogue product
   // from each requested category. No old generic/random advert rotation.
@@ -589,15 +590,6 @@ const previews = [...previewProducts, ...previewProducts];
   // Capture taps on banner product images and open the matching product page.
   if (!shelvesEl.dataset.imageTapCaptureReady) {
     shelvesEl.addEventListener("click", event => {
-    const recommendation = event.target.closest("[data-recommendation]");
-    if (recommendation) {
-      activeCategory = "All";
-      promoFilter = "";
-      if (searchEl) searchEl.value = "";
-      showGrid();
-      document.getElementById("shop")?.scrollIntoView({behavior:"smooth",block:"start"});
-      return;
-    }
       const image = event.target.closest(".banner-product-previews img.product-preview");
       if (!image) return;
       const productCard = image.closest("[data-product-id]");
@@ -744,6 +736,15 @@ const previews = [...previewProducts, ...previewProducts];
   });
 
   shelvesEl.addEventListener("click", event => {
+    const recommendation = event.target.closest("[data-recommendation]");
+    if (recommendation) {
+      activeCategory = "All";
+      promoFilter = "";
+      if (searchEl) searchEl.value = "";
+      showGrid();
+      document.getElementById("shop")?.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
     if (handleWishlistClick(event)) return;
     const explore = event.target.closest(".shelf-explore");
     const details = event.target.closest(".view-details");
