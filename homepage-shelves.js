@@ -18,7 +18,9 @@
     fashion: /shirt|dress|shoe|sneaker|jean|trouser|fashion|bag|watch|clothing/i,
     beauty: /beauty|makeup|cosmetic|skincare|lotion|perfume|hair|skin care/i,
     home: /sink|cabinet|sofa|chair|table|bed|mattress|kitchen|home|furniture|curtain/i,
-    computing: /laptop|notebook|macbook|chromebook|computer|desktop|monitor|keyboard|mouse|tablet|printer/i
+    computing: /laptop|notebook|macbook|chromebook|computer|desktop|monitor|keyboard|mouse|tablet|printer/i,
+    freshHome:/./i, phonesAudio:/phone|iphone|galaxy|redmi|infinix|tecno|itel|nokia|oppo|vivo|honor|huawei|motorola|oneplus|xiaomi|realme|pixel|speaker|headphone|earbud|earphone|soundbar|audio|subwoofer|stereo/i,
+    savings:/television|\\btv\\b|smart tv|led tv|oled|qled|microwave|fridge|refrigerator|freezer|cooker|oven|stove/i, top:/./i
   };
   function applyPromoFilter(key) {
     promoFilter = key === "all" ? "" : key;
@@ -174,29 +176,26 @@
     const name = esc(product["Fashion"] || "Product");
     const image = esc(product.image_url || "");
     const price = Number(product.price_ugx || 0);
-    const oldPrice = Number(product.original_price_ugx || product.oldPrice || 0);
+    const oldPrice = Number(product.original_price_ugx || 0);
     const discount = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
+    const rating = Number(product.rating ?? product.average_rating ?? product.avg_rating ?? 0);
+    const reviewCount = Number(product.review_count ?? product.reviews_count ?? product.rating_count ?? 0);
+    const hasRating = Number.isFinite(rating) && rating > 0 && Number.isFinite(reviewCount) && reviewCount > 0;
     return `
       <article class="product-card" data-product-id="${id}" role="link" tabindex="0" aria-label="View ${name}">
         <div class="product-image">
-          ${discount && !supplier ? `<span class="fm-discount-badge">-${discount}%</span>` : ""}
-          ${image
-            ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy" onerror="this.hidden=true">`
-            : `<div class="fm-image-placeholder"><span>IMAGE</span></div>`}
+          ${image ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy" onerror="this.hidden=true">` : `<div class="fm-image-placeholder"><span>IMAGE</span></div>`}
           <button class="add-to-cart fm-card-add" type="button" data-product-id="${id}" data-supplier="${supplier}" aria-label="${supplier ? "Request supplier quote" : "Add to cart"}">${supplier ? "↗" : "+"}</button>
         </div>
         <div class="product-info">
           <h3>${name}</h3>
-          <div class="fm-rating" aria-label="Rated 4.5 out of 5"><span>★★★★★</span> <small>(4.5)</small></div>
+          ${hasRating ? `<div class="fm-rating" aria-label="Rated ${rating.toFixed(1)} out of 5"><span>★</span> <small>${rating.toFixed(1)} (${reviewCount.toLocaleString("en-US")})</small></div>` : ""}
           <strong class="fm-card-price">${supplier ? "Price on request" : "UGX " + price.toLocaleString("en-US")}</strong>
-          <div class="fm-card-price-meta">
-            ${oldPrice > price && !supplier ? `<del>UGX ${oldPrice.toLocaleString("en-US")}</del><span class="fm-card-discount">-${discount}%</span>` : ""}
-          </div>
+          <div class="fm-card-price-meta">${oldPrice > price && !supplier ? `<del>UGX ${oldPrice.toLocaleString("en-US")}</del><span class="fm-card-discount">-${discount}%</span>` : ""}</div>
         </div>
       </article>`;
   }
-  
-function renderFlashDeals() {
+  function renderFlashDeals() {
   if (!flashEl) return;
 
   const featured = allProducts
@@ -285,201 +284,45 @@ function showShelves() {
       </div>
       <div class="shelf-track fm-recommendation-track">${items.map(card).join("")}</div>
     </section>` : "";
-  const visible = shelves.map(shelf => ({
-    ...shelf,
-    products: allProducts.filter(p =>
-      String(p.category_id) === shelf.id &&
-      (!shelf.test || shelf.test(String(p["Fashion"] || "")))
-    ).slice(0, 4)
-  })).filter(shelf => shelf.products.length);
-
-const bannerStyles = {
-  "Mobile Phones": "mobile-phones",
-  "Food & Groceries": "food-groceries",
-  "Fashion": "fashion",
-  "More Electronics": "more-electronics",
-  "Laptops": "laptops",
-  "Televisions": "televisions",
-  "Home & Living": "home-living",
-  "Agriculture": "agriculture",
-  "Beauty": "beauty",
-  "Books & Stationery": "books-stationery",
-  "Sports": "sports",
-  "Baby & Kids": "baby-kids",
-  "Toys & Games": "toys-games"
-};
-
-function categoryBanner(shelf) {
-  const products = shelf.products.filter(p =>
-    String(p.Active || "").toLowerCase() === "active" && p.image_url
-  );
-
-  if (!products.length) return "";
-
-  const previewProducts = products.slice(0, 4);
-const previews = [...previewProducts, ...previewProducts];
-
-  return `
-    <div class="promo-section category-promo">
-      <section class="promo-banner category-banner ${bannerStyles[shelf.title]}">
-        <div class="promo-heading">
-          <div>
-            <span class="shelf-kicker">THE FOUNDERS MARKET COLLECTION</span>
-            <h3>${esc(shelf.title)}</h3>
-            <p>${esc(shelf.subtitle)}</p>
-          </div>
-          <span class="promo-decoration">✦</span>
-        </div>
-
-        <div class="banner-product-previews">
-          ${previews.map(p => `
-            <div class="banner-mini-product" data-product-id="${esc(p["Founders Sample Products"])}" role="link" tabindex="0" aria-label="View ${esc(p["Fashion"] || "Product")}">
-              <img class="product-preview" src="${esc(p.image_url)}"
-                   alt="${esc(p["Fashion"] || "Product")}"
-                   loading="lazy">
-              <span>${esc(p["Fashion"] || "Product")}</span>
-              <strong>${p.fulfillment_type === "supplier_order" ? "Price on request" : "UGX " + Number(p.price_ugx || 0).toLocaleString("en-US")}</strong>
-              <button class="add-to-cart banner-mini-add" data-product-id="${esc(p["Founders Sample Products"])}">
-                ${p.fulfillment_type === "supplier_order" ? "Request Quote" : "Add to Cart"}
-              </button>
-            </div>
-          `).join("")}
-        </div>
-      </section>
-
-      <div class="promo-products">
-        ${products.slice(0, 8).map(card).join("")}
-      </div>
-    </div>`;
-}
-  // Place six live catalogue advert cards directly under "Shop by category".
-  campaignStripIndex = (new Date().getDay() + 6) % 7;
-  if (campaignSlot) {
-    campaignSlot.hidden = true;
-    campaignSlot.innerHTML = "";
-    if (!campaignSlot.dataset.adClickReady) {
-      campaignSlot.addEventListener("click", event => {
-        const view = event.target.closest(".fm-inline-ad-view");
-        const add = event.target.closest(".fm-inline-ad-add");
-        if (!view && !add) return;
-        event.preventDefault();
-        event.stopPropagation();
-        const button = view || add;
-        const productId = button.dataset.productId;
-        const product = allProducts.find(p => String(p["Founders Sample Products"]) === String(productId));
-        if (!product) return;
-        if (add && product.fulfillment_type === "supplier_order") requestSupplierQuote(productId);
-        else openProductDetails(productId);
-      });
-      campaignSlot.dataset.adClickReady = "true";
-    }
-  }
-  const adProduct = (pattern, categoryId) => productPool.find(p =>
-    (!categoryId || String(p.category_id) === categoryId) &&
-    pattern.test(nameOf(p)) && p.image_url
-  ) || productPool.find(p => pattern.test(nameOf(p)) && p.image_url) || null;
-
+  const homeCategoryId = "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a";
+  const fashionCategoryId = "af0fd1b2-4071-43f2-bf71-5765167c3093";
+  const beautyCategoryId = "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2";
+  const electronicsCategoryId = "2b948692-2365-416c-92a6-8546983e0942";
+  const homeProducts = activePool.filter(p => String(p.category_id) === homeCategoryId);
+  const phoneAudioProducts = activePool.filter(p => String(p.category_id) === electronicsCategoryId && promoMatchers.phonesAudio.test(nameOf(p) + " " + String(p.description || "")));
+  const savingsProducts = activePool.filter(p => String(p.category_id) === electronicsCategoryId && promoMatchers.savings.test(nameOf(p) + " " + String(p.description || "")));
+  const beautyProducts = activePool.filter(p => String(p.category_id) === beautyCategoryId);
+  const fashionProducts = activePool.filter(p => String(p.category_id) === fashionCategoryId);
+  const section = (title, subtitle, key, items) => items.length ? `
+    <section class="product-shelf fm-home-row">
+      <div class="shelf-heading"><div class="fm-home-row-copy"><h3>${title}</h3>${subtitle ? `<p>${subtitle}</p>` : ""}</div>
+        <button class="shelf-explore fm-home-arrow" type="button" data-home-filter="${key}" aria-label="See all ${title}">→</button>
+      </div><div class="shelf-track">${items.slice(0,12).map(card).join("")}</div>
+    </section>` : "";
   const homepageAds = [
-    {
-      after: "Mobile Phones", key: "audio", theme: "navy",
-      title: "EARBUDS & AUDIO",
-      subtitle: "Oraimo, Sony, JBL from UGX 50,000",
-      action: "Shop Audio",
-      image: adProduct(/earbud|earphone|headphone|speaker|soundbar|audio|subwoofer/i, electronicsId)
-    },
-    {
-      after: "Televisions", key: "fridges", theme: "orange",
-      title: "FRIDGES & FREEZERS",
-      subtitle: "Hisense, LG, Samsung - Pay on Delivery",
-      action: "Shop Appliances",
-      image: adProduct(/fridge|refrigerator|freezer/i, electronicsId)
-    },
-    {
-      after: "Home & Living", key: "fashion", theme: "purple",
-      title: "FASHION SALE",
-      subtitle: "Shoes, Bags & Clothes from UGX 30,000",
-      action: "Shop Fashion",
-      image: adProduct(/shoe|sneaker|dress|shirt|bag|jean|trouser|clothing|fashion/i, "af0fd1b2-4071-43f2-bf71-5765167c3093")
-    },
-    {
-      after: "Fashion", key: "beauty", theme: "teal",
-      title: "BEAUTY ESSENTIALS",
-      subtitle: "Skincare & Personal Care from UGX 15,000",
-      action: "Shop Beauty",
-      image: adProduct(/skincare|skin care|lotion|beauty|cosmetic|makeup|perfume|hair care/i, "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2")
-    },
-    {
-      after: "Beauty", key: "computing", theme: "red",
-      title: "LAPTOPS & COMPUTING",
-      subtitle: "HP, Dell, Lenovo from UGX 850,000",
-      action: "Shop Computing",
-      image: adProduct(/laptop|notebook|macbook|chromebook|desktop|computer|monitor|printer/i, electronicsId)
-    },
-    {
-      after: "Beauty", key: "all", theme: "green",
-      title: "PAY ON DELIVERY",
-      subtitle: "Kampala, Wakiso, Mukono - Order on WhatsApp",
-      action: "Order Now",
-      image: adProduct(/fridge|refrigerator|freezer|washing machine|microwave|sofa|mattress/i) || productPool[0] || null
-    }
+    {key:"audio",theme:"navy",title:"EARBUDS & AUDIO",subtitle:"Oraimo, Sony, JBL from UGX 50,000",action:"Shop Audio",image:activePool.find(p=>promoMatchers.audio.test(nameOf(p)))},
+    {key:"fridges",theme:"orange",title:"FRIDGES & FREEZERS",subtitle:"Hisense, LG, Samsung - Pay on Delivery",action:"Shop Appliances",image:activePool.find(p=>/fridge|refrigerator|freezer|microwave|cooker/i.test(nameOf(p)))},
+    {key:"fashion",theme:"purple",title:"FASHION SALE",subtitle:"Shoes, Bags & Clothes from UGX 30,000",action:"Shop Fashion",image:fashionProducts.find(p=>p.image_url)},
+    {key:"beauty",theme:"teal",title:"BEAUTY ESSENTIALS",subtitle:"Skincare & Personal Care from UGX 15,000",action:"Shop Beauty",image:beautyProducts.find(p=>p.image_url)},
+    {key:"computing",theme:"red",title:"LAPTOPS & COMPUTING",subtitle:"HP, Dell, Lenovo from UGX 850,000",action:"Shop Computing",image:activePool.find(p=>/laptop|notebook|macbook|chromebook/i.test(nameOf(p)))},
+    {key:"all",theme:"green",title:"PAY ON DELIVERY",subtitle:"Kampala, Wakiso, Mukono - Order on WhatsApp",action:"Order Now",image:activePool.find(p=>p.image_url)}
   ];
-
   const renderHomepageAd = ad => {
-    const image = ad.image && ad.image.image_url
-      ? `<img class="fm-category-ad-image" src="${esc(ad.image.image_url)}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true">`
-      : "";
-    return `
-      <a class="fm-category-ad fm-category-ad-${ad.theme}" href="#productGrid" data-fm-ad-filter="${ad.key}" aria-label="${esc(ad.title)}. ${esc(ad.subtitle)}. ${esc(ad.action)}">
-        <span class="fm-category-ad-copy">
-          <strong>${esc(ad.title)}</strong>
-          <small>${esc(ad.subtitle)}</small>
-          <span class="fm-category-ad-action">${esc(ad.action)} <b>→</b></span>
-        </span>
-        ${image}
-      </a>`;
+    const image = ad.image?.image_url ? `<img class="fm-category-ad-image" src="${esc(ad.image.image_url)}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true">` : "";
+    return `<a class="fm-category-ad fm-category-ad-${ad.theme}" href="#productGrid" data-fm-ad-filter="${ad.key}" aria-label="${esc(ad.title)}. ${esc(ad.subtitle)}. ${esc(ad.action)}">
+      <span class="fm-category-ad-copy"><strong>${esc(ad.title)}</strong><small>${esc(ad.subtitle)}</small><span class="fm-category-ad-action">${esc(ad.action)} <b>→</b></span></span>${image}</a>`;
   };
+  const rowData = [
+    {title:"Fresh Home Finds",subtitle:"New Year Essentials",key:"freshHome",items:homeProducts},
+    {title:"Upgrade Your Phone for Less",subtitle:"New Year Essentials",key:"phonesAudio",items:phoneAudioProducts},
+    {title:"Exclusive Savings – Limited Time Only",subtitle:"",key:"savings",items:savingsProducts},
+    {title:"Top Selling Items",subtitle:"Customer Favourites",key:"top",items:topSellingPicks},
+    {title:"Beauty & Personal Care",subtitle:"Glow for Less",key:"beauty",items:beautyProducts},
+    {title:"Fashion Deals",subtitle:"New Styles Daily",key:"fashion",items:fashionProducts}
+  ];
+  const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.key,row.items)+renderHomepageAd(homepageAds[index])).join("");
+  shelvesEl.innerHTML = shelfMarkup;
 
-  const renderBrandStrip = () => `
-    <nav class="fm-brand-strip" aria-label="Shop by brand">
-      <strong>TOP BRANDS</strong>
-      ${["Samsung","Tecno","Infinix","LG","Hisense","Oraimo"].map(brand =>
-        `<button type="button" data-fm-brand="${brand}">${brand}</button>`
-      ).join("")}
-    </nav>`;
-
-  const renderedAdKeys = new Set();
-  const shelfMarkup = [
-    recommendationShelf("Based on your search", basedOnSearch, "based"),
-    recommendationShelf("Top selling items", topSellingPicks, "top")
-  ].join("") + visible.map((shelf, i) => {
-    let markup = `
-      <section class="product-shelf">
-        <div class="shelf-heading">
-          <div><h3>${esc(shelf.title)}</h3></div>
-          <button class="shelf-explore" data-shelf-category="${esc(shelf.id)}">
-            Explore all <span>→</span>
-          </button>
-        </div>
-        <div class="shelf-track" id="fm-shelf-${i}">
-          ${shelf.products.map(card).join("")}
-        </div>
-      </section>`;
-    homepageAds.filter(ad => ad.after === shelf.title).forEach(ad => {
-      markup += renderHomepageAd(ad);
-      renderedAdKeys.add(ad.key + ":" + ad.title);
-      if (shelf.title === "Televisions") markup += renderBrandStrip();
-    });
-    return markup;
-  }).join("");
-
-  // Keep every campaign visible even when its related product shelf has no active items.
-  const remainingAds = homepageAds.filter(ad => !renderedAdKeys.has(ad.key + ":" + ad.title));
-  const remainingMarkup = remainingAds.map(ad => {
-    let markup = renderHomepageAd(ad);
-    if (ad.title === "FRIDGES & FREEZERS") markup += renderBrandStrip();
-    return markup;
-  }).join("");
-  shelvesEl.innerHTML = shelfMarkup + remainingMarkup;
 
 
   // Auto-move the compact advert tiles continuously; pause while customers touch, drag or scroll.
@@ -639,8 +482,14 @@ const previews = [...previewProducts, ...previewProducts];
     if (activeCategory !== "All") {
       list = list.filter(p => String(p.category_id) === String(activeCategory));
     }
-    if (promoFilter && promoMatchers[promoFilter]) {
-      list = list.filter(p => promoMatchers[promoFilter].test(String(p["Fashion"] || "") + " " + String(p.description || "")));
+    if (promoFilter && promoFilter !== "top" && promoMatchers[promoFilter]) {
+      const textOf = p => String(p["Fashion"] || "") + " " + String(p.description || "");
+      if (promoFilter === "freshHome") list = list.filter(p => String(p.category_id) === "d8c4198d-ea8c-4efb-860c-3a6c6c4faa4a");
+      else if (promoFilter === "beauty") list = list.filter(p => String(p.category_id) === "cb5247cc-9f19-4b1c-8e6b-b12c74ac3fa2");
+      else if (promoFilter === "fashion") list = list.filter(p => String(p.category_id) === "af0fd1b2-4071-43f2-bf71-5765167c3093");
+      else if (promoFilter === "phonesAudio") list = list.filter(p => String(p.category_id) === "2b948692-2365-416c-92a6-8546983e0942" && promoMatchers.phonesAudio.test(textOf(p)));
+      else if (promoFilter === "savings") list = list.filter(p => String(p.category_id) === "2b948692-2365-416c-92a6-8546983e0942" && promoMatchers.savings.test(textOf(p)));
+      else list = list.filter(p => promoMatchers[promoFilter].test(textOf(p)));
     }
     if (search) {
       list = list.filter(p =>
@@ -737,16 +586,15 @@ const previews = [...previewProducts, ...previewProducts];
   });
 
   shelvesEl.addEventListener("click", event => {
-    const recommendation = event.target.closest("[data-recommendation]");
-    if (recommendation) {
-      activeCategory = "All";
-      promoFilter = "";
+    if (handleWishlistClick(event)) return;
+    const homeFilter = event.target.closest("[data-home-filter]");
+    if (homeFilter) {
+      activeCategory = "All"; promoFilter = homeFilter.dataset.homeFilter || "";
       if (searchEl) searchEl.value = "";
-      showGrid();
+      renderHomepage();
       document.getElementById("shop")?.scrollIntoView({behavior:"smooth",block:"start"});
       return;
     }
-    if (handleWishlistClick(event)) return;
     const explore = event.target.closest(".shelf-explore");
     const details = event.target.closest(".view-details");
     const add = event.target.closest(".add-to-cart");
