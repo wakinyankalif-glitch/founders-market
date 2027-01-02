@@ -4082,3 +4082,190 @@ body{background:#F2F2F2!important}
   -webkit-appearance:none!important;
 }
 .product-card .quick-add-btn.is-added{background:#16803c!important;color:#fff!important}
+
+
+/* FOUNDERS MARKET — portrait 4:5 mobile homepage category shelves */
+#productShelves{
+  background:#f3f4f6!important;
+}
+#productShelves .fm-home-row{
+  background:#fff!important;
+  border-radius:12px!important;
+  margin:0 0 12px!important;
+  padding:10px 0 8px!important;
+}
+#productShelves .fm-home-row-heading{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  padding:0 12px!important;
+  margin:0!important;
+}
+#productShelves .fm-home-row .fm-home-row-title{
+  color:#0A1931!important;
+  font-size:18px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+}
+#productShelves .fm-home-row .fm-home-row-subtitle{
+  color:#6b7280!important;
+  font-size:12px!important;
+  margin:3px 0 0!important;
+}
+#productShelves .fm-home-row .fm-home-arrow{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  height:30px!important;
+  min-width:34px!important;
+  border:0!important;
+  border-radius:18px!important;
+  background:#F68B1E!important;
+  color:#fff!important;
+  font-size:20px!important;
+  font-weight:700!important;
+}
+#productShelves .fm-home-row .shelf-track{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  padding:12px!important;
+  margin:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scroll-snap-type:x mandatory!important;
+  -webkit-overflow-scrolling:touch!important;
+  scrollbar-width:none!important;
+}
+#productShelves .fm-home-row .shelf-track::-webkit-scrollbar{display:none!important}
+#productShelves .fm-home-row .shelf-track > .product-card{
+  position:relative!important;
+  display:flex!important;
+  flex:0 0 32%!important;
+  width:32%!important;
+  min-width:118px!important;
+  max-width:140px!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  border:1px solid #edf0f3!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  box-sizing:border-box!important;
+  scroll-snap-align:start!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card > .product-image{
+  position:relative!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:4 / 5!important;
+  overflow:hidden!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  padding:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card > .product-image > img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  transform:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card > .product-info{
+  display:flex!important;
+  flex:1 0 auto!important;
+  flex-direction:column!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:6px 2px!important;
+  margin:0!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+  gap:3px!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card .product-info h3{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+  min-height:30px!important;
+  margin:0!important;
+  color:#111827!important;
+  font-size:12.5px!important;
+  line-height:1.2!important;
+  font-weight:600!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card .fm-rating{
+  display:flex!important;
+  align-items:center!important;
+  gap:3px!important;
+  color:#F68B1E!important;
+  font-size:10px!important;
+  line-height:1.1!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card .fm-rating span{
+  color:#F68B1E!important;
+  font-size:11px!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card .fm-rating small{
+  color:#6b7280!important;
+  font-size:10px!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card .fm-card-price{
+  display:block!important;
+  margin:1px 0 0!important;
+  color:#111!important;
+  font-size:14px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card .fm-card-price-meta{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:5px!important;
+  margin:0!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card .fm-card-price-meta del{
+  color:#888!important;
+  font-size:11px!important;
+}
+#productShelves .fm-home-row .shelf-track > .product-card .fm-card-discount{
+  display:inline-flex!important;
+  align-items:center!important;
+  border-radius:4px!important;
+  padding:2px 4px!important;
+  background:#e7f6ec!important;
+  color:#16803c!important;
+  font-size:10px!important;
+  font-weight:700!important;
+}
+/* Keep quick-add inside the portrait image at the requested corner. */
+#productShelves .fm-home-row .quick-add-btn{
+  top:6px!important;
+  right:6px!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+}
