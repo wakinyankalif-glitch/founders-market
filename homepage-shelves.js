@@ -71,7 +71,8 @@
     const price = Number(p.price_ugx || 0);
     if (String(p.Active || "").toLowerCase() !== "active" || !p.image_url ||
         !String(p.image_url).trim() || !Number.isFinite(price) ||
-        price < 10000 || price > 5000000 || !name || excludedHomepageTerms.test(name)) return false;
+        (key === "laptops" ? price <= 0 : price < 10000 || price > 5000000) ||
+        !name || excludedHomepageTerms.test(name)) return false;
     if (key === "laptops") return String(p.category_id) === electronicsCategoryId && promoMatchers.laptops.test(name) && !/desktop|monitor|printer|scanner|server|backpack|tablet|tower/i.test(name);
     if (key === "laptopBags") return String(p.category_id) === electronicsCategoryId && promoMatchers.laptopBags.test(name);
     if (key === "laptopMouse") return String(p.category_id) === electronicsCategoryId && promoMatchers.laptopMouse.test(name);
