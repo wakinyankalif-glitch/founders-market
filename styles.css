@@ -2236,3 +2236,77 @@ body{padding-bottom:72px !important}
 #bottomCartCount{position:absolute;top:6px;right:calc(50% - 22px);background:#f68b1e;color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 #bottomCartCount[hidden]{display:none}
 @media(min-width:768px){.bottom-nav{display:none}body{padding-bottom:0 !important}}
+
+
+/* ===== JUMIA-STYLE CATEGORY SHELVES AND PRODUCT BADGES ===== */
+#productShelves .product-shelf,
+.market-section {
+  background:#fff !important;
+  margin:10px 0 !important;
+  padding:0 12px 16px !important;
+  border-radius:0;
+}
+#productShelves .shelf-heading,
+.market-section > h2,
+.section-head {
+  background:linear-gradient(90deg,#0b1220,#1e3a5f);
+  color:#fff !important;
+  margin:0 -12px 14px !important;
+  padding:12px 14px !important;
+  font-size:17px !important;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+#productShelves .shelf-heading h3 {
+  color:#fff !important;
+  margin:0 !important;
+  font-size:17px !important;
+}
+#productShelves .shelf-explore,
+.market-section > h2 a,
+.section-head a,
+.market-section a[href*="Explore"] {
+  color:#ffb25e !important;
+  font-size:13px !important;
+  text-decoration:none !important;
+  font-weight:600 !important;
+}
+.market-section > div:first-child a {color:#ffb25e !important}
+
+/* Keep old prices readable */
+.product-card del,
+.product-card s,
+.product-card .old-price,
+.product-card .fm-card-old-price,
+.old-price {
+  color:#777 !important;
+  font-size:12px !important;
+  text-decoration:line-through !important;
+}
+
+/* Wishlist: white by default, orange when saved */
+.product-card .fm-wishlist-button,
+.product-card .wishlist-btn,
+.product-card .heart-btn {
+  background:#fff !important;
+  color:#f68b1e !important;
+  border:1px solid #ffe1c2 !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.08) !important;
+}
+.product-card .fm-wishlist-button.is-saved,
+.product-card .wishlist-btn.active,
+.product-card .heart-btn.active {
+  background:#fff0df !important;
+  color:#e87512 !important;
+  border-color:#f68b1e !important;
+}
+
+/* Actual Founders Market discount badge */
+.fm-discount-badge,
+.discount-badge {
+  background:#f68b1e !important;
+  color:#fff !important;
+  font-weight:800 !important;
+  border-radius:4px !important;
+}
