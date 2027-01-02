@@ -504,9 +504,10 @@ const previews = [...previewProducts, ...previewProducts];
     });
   });
 
+  // Capture wishlist taps before the main app's product-card click handler.
   gridEl.addEventListener("click", event => {
     if (handleWishlistClick(event)) return;
-  });
+  }, true);
 
   shelvesEl.addEventListener("keydown", event => {
     if ((event.key !== "Enter" && event.key !== " ") || !event.target.matches("[data-product-id][role='link']")) return;
