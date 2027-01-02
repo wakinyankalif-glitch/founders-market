@@ -267,7 +267,7 @@
   const FM_SHELF_CART_ICON = "<svg class=\"fm-cart-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"10\" cy=\"20\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"20\" r=\"1.5\" fill=\"currentColor\"/></svg>";
   function card(product) {
     const supplier = product.fulfillment_type === "supplier_order";
-    const id = esc(product.id);
+    const id = esc(product["Founders Sample Products"]);
     const name = esc(product["Fashion"] || "Product");
     const image = esc(product.image_url || "");
     const price = Number(product.price_ugx || 0);
@@ -344,7 +344,7 @@ function showShelves() {
   const uniqueAds = [];
   const seenAdIds = new Set();
   curatedAds.forEach(item => {
-    const productId = String(item.product.id);
+    const productId = String(item.product["Founders Sample Products"]);
     if (!seenAdIds.has(productId)) {
       seenAdIds.add(productId);
       uniqueAds.push({ ...item.product, _fmAdCategory: item.category });
@@ -352,7 +352,7 @@ function showShelves() {
   });
   weeklyCatalogCampaigns = weekdayNames.map(day => ({ day, products: uniqueAds }));
   advertisedProductIds = new Set(weeklyCatalogCampaigns.flatMap(day =>
-    day.products.map(p => String(p.id))
+    day.products.map(p => String(p["Founders Sample Products"]))
   ));
 
   const activePool = allProducts.filter(p => {
@@ -368,7 +368,7 @@ function showShelves() {
   const categoryProducts = categoryId => sortHomepageProducts(
     activePool.filter(product =>
       String(product.category_id) === String(categoryId) &&
-      !homepageImageMismatchIds.has(String(product.id))
+      !homepageImageMismatchIds.has(String(product["Founders Sample Products"]))
     )
   );
   const electronicsProducts = categoryProducts(electronicsId);
@@ -484,7 +484,7 @@ function showShelves() {
   // Priority follows the visible section order; no product can repeat in a later row.
   const usedHomepageProductIds = new Set();
   const uniqueSectionItems = items => items.filter(product => {
-    const id = String(product.id || "");
+    const id = String(product["Founders Sample Products"] || "");
     if (!id || usedHomepageProductIds.has(id)) return false;
     usedHomepageProductIds.add(id);
     return true;
@@ -1090,7 +1090,7 @@ function showShelves() {
         </div>
         <div class="fm-inline-ad-track" tabindex="0" aria-label="${weekday.day} individual product advertisements">
           ${weekday.products.slice(0, 6).map((p, itemIndex) => {
-            const id = esc(p.id);
+            const id = esc(p["Founders Sample Products"]);
             const name = esc(p["Fashion"] || "Product");
             const price = p.fulfillment_type === "supplier_order" ? "Price on request" : "UGX " + Number(p.price_ugx || 0).toLocaleString("en-US");
             return `
