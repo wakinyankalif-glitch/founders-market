@@ -457,6 +457,15 @@ function showShelves() {
   ];
   const shelfMarkup = rowData.map((row,index)=>section(row.title,row.subtitle,row.categoryId,row.items)+renderSquareAdRow(["fashion","grocery","tvs","phones","home","beauty"][index])).join("");
   shelvesEl.innerHTML = shelfMarkup;
+  if (!shelvesEl.dataset.squareAdClickReady) {
+    shelvesEl.addEventListener("click", event => {
+      const ad = event.target.closest(".fm-square-ad[data-fm-ad-filter]");
+      if (!ad) return;
+      event.preventDefault();
+      applyPromoFilter(ad.dataset.fmAdFilter);
+    });
+    shelvesEl.dataset.squareAdClickReady = "true";
+  }
 
 
 
