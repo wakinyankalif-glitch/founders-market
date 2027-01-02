@@ -3148,3 +3148,34 @@ main, #shop{width:100%;max-width:1200px;margin:0 auto;padding:0}
   object-fit:contain!important;
   margin:0!important;
 }
+
+/* ===== FORCE THE OUTER WHITE IMAGE HOLDER TO A SQUARE ===== */
+.shelf-track .product-card > .product-image,
+.product-card > .product-image{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:clamp(145px, 42vw, 220px)!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:1 / 1!important;
+  padding:8px!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  border-radius:10px!important;
+}
+.shelf-track .product-card > .product-image > img,
+.product-card > .product-image > img{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+}
+@media(min-width:760px){
+  .shelf-track .product-card > .product-image,
+  .product-card > .product-image{
+    height:clamp(180px, 20vw, 220px)!important;
+  }
+}
