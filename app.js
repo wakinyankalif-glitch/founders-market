@@ -1218,7 +1218,7 @@ async function loadProducts() {
   try {
     // Render a small first batch quickly. The remaining catalogue loads in the background.
     const pageSize = 40;
-    const endpoint = `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active&order=id.asc`;
+    const endpoint = `${SUPABASE_URL}/rest/v1/products?select=*&Active=eq.active`;
     const firstController = new AbortController();
     const firstTimeout = setTimeout(() => firstController.abort(), 20000);
     let firstResponse;
