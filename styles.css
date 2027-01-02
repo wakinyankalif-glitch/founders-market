@@ -2345,3 +2345,14 @@ body{padding-bottom:72px !important}
 .product-card:active{transform:scale(.98)}
 .product-card button:active{transform:scale(.97)}
 .product-card,.product-card button{transition:transform .15s ease}
+
+
+/* Trust strip below Flash Deals */
+.trust-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:#fff;margin:10px 0;padding:14px 6px;gap:6px;
+}
+.trust-strip div{text-align:center;display:flex;flex-direction:column;gap:2px}
+.trust-strip span{font-size:22px}
+.trust-strip b{font-size:11px;color:#111;line-height:1.2}
+.trust-strip small{font-size:10px;color:#777;line-height:1.2}
