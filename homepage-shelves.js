@@ -91,7 +91,7 @@
       tabindex="0" aria-label="View ${name}">
       <div class="product-image">
 
-        ${discount ? `<span class="fm-discount-badge">-${discount}%</span>` : ""}
+        ${discount && !supplier ? `<span class="fm-discount-badge">-${discount}%</span>` : ""}
 
         ${image
           ? `<img class="product-preview" src="${image}" alt="${name}" loading="lazy">`
