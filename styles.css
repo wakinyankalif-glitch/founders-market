@@ -2310,3 +2310,38 @@ body{padding-bottom:72px !important}
   font-weight:800 !important;
   border-radius:4px !important;
 }
+
+
+/* ===== PRODUCT CARD ALIGNMENT POLISH ===== */
+.product-card{
+  border:1px solid #f0f0f0 !important;
+  border-radius:12px !important;
+  padding:10px !important;
+  box-shadow:0 1px 4px rgba(0,0,0,.04);
+}
+.product-card img{
+  background:#f7f7f8 !important;
+  border-radius:8px;
+  padding:8px;
+  box-sizing:border-box;
+}
+/* Title always 2 lines high, so price aligns */
+.product-card h3,.product-title{
+  min-height:36px !important;
+  max-height:36px;
+  overflow:hidden;
+  font-size:13.5px !important;
+  line-height:1.35 !important;
+  margin:10px 0 6px !important;
+}
+/* Price bigger and bolder */
+.product-card .price,.product-price{
+  font-size:16px !important;
+  font-weight:800 !important;
+  color:#111 !important;
+  margin:0 !important;
+}
+/* Press effect like app */
+.product-card:active{transform:scale(.98)}
+.product-card button:active{transform:scale(.97)}
+.product-card,.product-card button{transition:transform .15s ease}
